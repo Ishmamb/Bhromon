@@ -37,24 +37,30 @@ local database file, so you do not need XAMPP, MySQL Server, PHP, or an API key.
 
 The start command generates the Prisma client and creates the SQLite schema.
 On the first run, the Express server imports the bundled initial catalogue and
-two demo accounts into the database. Subsequent starts read the database and
+optionally provisions demo accounts configured locally. Subsequent starts read the database and
 do not re-import or erase existing records. An internet connection is needed
 for the initial npm installation and online map tiles.
 
-Optional configuration: copy `.env.example` to `.env` and change the JWT
+Optional configuration: copy `.env.example` to `.env` and set a private JWT
 secret and port. The default database is `prisma/bhromon.sqlite`.
 
 ## 3. Demo accounts (local classroom demo only)
 
-| Account | Email | Password |
-| --- | --- | --- |
-| Traveler | traveler@banglavoyage.com | Voyage2026! |
-| Admin | admin@banglavoyage.com | Admin2026! |
+For normal use, register a traveler account from My Journey. To enable optional
+pre-seeded classroom accounts, copy `.env.example` to `.env` and set your own
+distinct passwords (at least eight characters) in these variables:
 
-These are the pre-existing intended demo accounts, not production credentials.
-The new registration form also creates accounts with bcrypt-hashed passwords.
-Do not deploy the demo publicly with these known passwords or the fallback
-JWT secret.
+| Account | Email | Configure locally |
+| --- | --- | --- |
+| Traveler | traveler@banglavoyage.com | `BHROMON_DEMO_TRAVELER_PASSWORD` |
+| Admin | admin@banglavoyage.com | `BHROMON_DEMO_ADMIN_PASSWORD` |
+
+Restart the server after configuration. Accounts are created only when missing;
+the server does not overwrite existing account passwords. The demo buttons fill
+the email address; enter your chosen password manually. Never commit `.env`.
+Set `JWT_SECRET` to a private random value for sessions to persist across restarts.
+If it is omitted, the local server generates an ephemeral secret and sign-in
+sessions expire when the server restarts. No fixed credentials are shipped.
 
 ## 4. Suggested first-update demonstration
 
@@ -90,7 +96,7 @@ server/
   db.ts                    Prisma data access and SQLite transactions
   data/
     initial.json           One-time seed fixture (not runtime storage)
-    seedData.ts            Seed constants and hashed demo accounts
+    seedData.ts            Seed constants and optional local demo accounts
 prisma/
   schema.prisma            SQLite schema, models and foreign keys
   bhromon.sqlite           Generated on first run; excluded from source ZIP

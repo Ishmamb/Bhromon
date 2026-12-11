@@ -1,0 +1,186 @@
+// SQLite database for the React + Express application.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Division {
+  id String @id
+  name String @unique
+  nameBn String
+  sortOrder Int @default(0)
+  districts District[]
+}
+
+model District {
+  id String @id
+  name String @unique
+  nameBn String
+  divisionId String
+  lat Float
+  lng Float
+  mainAttraction String
+  mainAttractionBn String
+  about String
+  aboutBn String
+  bestTime String
+  howToReach String
+  transportCost String
+  accommodation String
+  emergency String
+  nearbyDistricts Json
+  imageUrl String
+  sortOrder Int @default(0)
+  division Division @relation(fields: [divisionId], references: [id])
+  destinations Destination[]
+  foods FoodProduct[]
+  @@index([divisionId])
+}
+
+model Destination {
+  id String @id
+  name String
+  nameBn String
+  districtId String
+  category String
+  description String
+  descriptionBn String
+  lat Float
+  lng Float
+  imageUrl String
+  bestTime String
+  estimatedCostBdt Int
+  entryFeeBdt Int
+  nearbyHotels String
+  nearbyRestaurants String
+  transportInfo String
+  safetyNotes String
+  openingHours String
+  isPopular Boolean
+  isHiddenGem Boolean
+  published Boolean
+  upazila String?
+  wikimediaUrl String?
+  googlePhotosUrl String?
+  notes String?
+  sortOrder Int @default(0)
+  district District @relation(fields: [districtId], references: [id])
+  @@index([districtId])
+}
+
+model FoodProduct {
+  id String @id
+  name String
+  nameBn String
+  type String
+  districtId String
+  description String
+  imageUrl String
+  recognition String?
+  catalogId String?
+  sortOrder Int @default(0)
+  district District @relation(fields: [districtId], references: [id])
+  @@index([districtId])
+}
+
+// Track data-only releases so catalog items are not re-created after admin deletion.
+model CatalogMigration {
+  id String @id
+  appliedAt DateTime @default(now())
+}
+
+model Train {
+  id String @id
+  name String
+  nameBn String
+  trainNumber String
+  fromStation String
+  toStation String
+  departureTime String
+  arrivalTime String
+  durationMins Int
+  weeklyOff String
+  seatClasses String
+  fareBdt Int
+  sortOrder Int @default(0)
+}
+
+model QuizQuestion {
+  id String @id
+  mode String
+  question String
+  questionBn String
+  options Json
+  correctAnswer String
+  explanation String
+  imageUrl String?
+  districtName String?
+  lat Float?
+  lng Float?
+  sortOrder Int @default(0)
+}
+
+model Article {
+  id String @id
+  title String
+  titleBn String
+  author String
+  category String
+  readingTime Int
+  coverImage String
+  excerpt String
+  content String
+  published Boolean
+  createdAt String
+  sortOrder Int @default(0)
+}
+
+model User {
+  id String @id
+  email String @unique
+  name String
+  passwordHash String
+  role String
+  preferredLang String
+  savedDestinationIds Json
+  savedFoodIds Json
+  visitedDistrictIds Json
+  visitedCountryCodes Json
+  passportStamps Json
+  sortOrder Int @default(0)
+  trips Trip[]
+}
+
+model Trip {
+  id String @id
+  userId String
+  title String
+  startLocation String
+  days Int
+  people Int
+  budgetBdt Int
+  travelStyle String
+  transportMode String
+  totalEstimatedBdt Int
+  destinationIds Json
+  createdAt String
+  sortOrder Int @default(0)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+}
+
+model QuizAttempt {
+  id String @id
+  userId String
+  userName String
+  mode String
+  score Int
+  totalQuestions Int
+  createdAt String
+  sortOrder Int @default(0)
+}
+

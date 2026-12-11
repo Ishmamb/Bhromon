@@ -1,0 +1,1022 @@
+{
+ "Dhaka": {
+  "division": "Dhaka",
+  "spots": [
+   {
+    "name": "Lalbagh Fort",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Lalbagh+Fort+Dhaka+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Lalbagh+Fort+Dhaka+Bangladesh"
+   },
+   {
+    "name": "Ahsan Manzil",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Ahsan+Manzil+Dhaka+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Ahsan+Manzil+Dhaka+Bangladesh"
+   },
+   {
+    "name": "National Parliament House",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=National+Parliament+House+Dhaka+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=National+Parliament+House+Dhaka+Bangladesh"
+   }
+  ]
+ },
+ "Gazipur": {
+  "division": "Dhaka",
+  "spots": [
+   {
+    "name": "Bhawal National Park",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Bhawal+National+Park+Gazipur+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Bhawal+National+Park+Gazipur+Bangladesh"
+   },
+   {
+    "name": "Bangabandhu Safari Park",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Bangabandhu+Safari+Park+Gazipur+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Bangabandhu+Safari+Park+Gazipur+Bangladesh"
+   }
+  ]
+ },
+ "Narayanganj": {
+  "division": "Dhaka",
+  "spots": [
+   {
+    "name": "Sonargaon (Panam Nagar)",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Sonargaon+%28Panam+Nagar%29+Narayanganj+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Sonargaon+%28Panam+Nagar%29+Narayanganj+Bangladesh"
+   },
+   {
+    "name": "Hajiganj Fort",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Hajiganj+Fort+Narayanganj+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Hajiganj+Fort+Narayanganj+Bangladesh"
+   }
+  ]
+ },
+ "Munshiganj": {
+  "division": "Dhaka",
+  "spots": [
+   {
+    "name": "Idrakpur Fort",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Idrakpur+Fort+Munshiganj+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Idrakpur+Fort+Munshiganj+Bangladesh"
+   },
+   {
+    "name": "Bajrayogini Village",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Bajrayogini+Village+Munshiganj+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Bajrayogini+Village+Munshiganj+Bangladesh"
+   }
+  ]
+ },
+ "Manikganj": {
+  "division": "Dhaka",
+  "spots": [
+   {
+    "name": "Baliati Palace",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Baliati+Palace+Manikganj+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Baliati+Palace+Manikganj+Bangladesh"
+   },
+   {
+    "name": "Teota Zamindar Bari",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Teota+Zamindar+Bari+Manikganj+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Teota+Zamindar+Bari+Manikganj+Bangladesh"
+   }
+  ]
+ },
+ "Narsingdi": {
+  "division": "Dhaka",
+  "spots": [
+   {
+    "name": "Wari-Bateshwar Ruins",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Wari-Bateshwar+Ruins+Narsingdi+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Wari-Bateshwar+Ruins+Narsingdi+Bangladesh"
+   },
+   {
+    "name": "Panchdona",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Panchdona+Narsingdi+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Panchdona+Narsingdi+Bangladesh"
+   }
+  ]
+ },
+ "Tangail": {
+  "division": "Dhaka",
+  "spots": [
+   {
+    "name": "Atia Mosque",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Atia+Mosque+Tangail+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Atia+Mosque+Tangail+Bangladesh"
+   },
+   {
+    "name": "Mahera Zamindar Bari",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Mahera+Zamindar+Bari+Tangail+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Mahera+Zamindar+Bari+Tangail+Bangladesh"
+   }
+  ]
+ },
+ "Kishoreganj": {
+  "division": "Dhaka",
+  "spots": [
+   {
+    "name": "Egarasindur Fort",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Egarasindur+Fort+Kishoreganj+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Egarasindur+Fort+Kishoreganj+Bangladesh"
+   },
+   {
+    "name": "Mithamain Haor",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Mithamain+Haor+Kishoreganj+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Mithamain+Haor+Kishoreganj+Bangladesh"
+   }
+  ]
+ },
+ "Faridpur": {
+  "division": "Dhaka",
+  "spots": [
+   {
+    "name": "Kanaipur Zamindar Bari",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Kanaipur+Zamindar+Bari+Faridpur+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Kanaipur+Zamindar+Bari+Faridpur+Bangladesh"
+   },
+   {
+    "name": "Padma River Char",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Padma+River+Char+Faridpur+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Padma+River+Char+Faridpur+Bangladesh"
+   }
+  ]
+ },
+ "Gopalganj": {
+  "division": "Dhaka",
+  "spots": [
+   {
+    "name": "Bangabandhu Mausoleum (Tungipara)",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Bangabandhu+Mausoleum+%28Tungipara%29+Gopalganj+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Bangabandhu+Mausoleum+%28Tungipara%29+Gopalganj+Bangladesh"
+   },
+   {
+    "name": "Orakandi Thakur Bari",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Orakandi+Thakur+Bari+Gopalganj+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Orakandi+Thakur+Bari+Gopalganj+Bangladesh"
+   }
+  ]
+ },
+ "Madaripur": {
+  "division": "Dhaka",
+  "spots": [
+   {
+    "name": "Shakuni Lake",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Shakuni+Lake+Madaripur+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Shakuni+Lake+Madaripur+Bangladesh"
+   },
+   {
+    "name": "Padma River",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Padma+River+Madaripur+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Padma+River+Madaripur+Bangladesh"
+   }
+  ]
+ },
+ "Rajbari": {
+  "division": "Dhaka",
+  "spots": [
+   {
+    "name": "Pangsha Zamindar Bari",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Pangsha+Zamindar+Bari+Rajbari+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Pangsha+Zamindar+Bari+Rajbari+Bangladesh"
+   },
+   {
+    "name": "Goalanda Ghat",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Goalanda+Ghat+Rajbari+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Goalanda+Ghat+Rajbari+Bangladesh"
+   }
+  ]
+ },
+ "Shariatpur": {
+  "division": "Dhaka",
+  "spots": [
+   {
+    "name": "Zanjira Palace",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Zanjira+Palace+Shariatpur+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Zanjira+Palace+Shariatpur+Bangladesh"
+   },
+   {
+    "name": "Naria Padma Riverside",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Naria+Padma+Riverside+Shariatpur+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Naria+Padma+Riverside+Shariatpur+Bangladesh"
+   }
+  ]
+ },
+ "Chattogram": {
+  "division": "Chattogram",
+  "spots": [
+   {
+    "name": "Patenga Sea Beach",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Patenga+Sea+Beach+Chattogram+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Patenga+Sea+Beach+Chattogram+Bangladesh"
+   },
+   {
+    "name": "Chattogram War Cemetery",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Chattogram+War+Cemetery+Chattogram+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Chattogram+War+Cemetery+Chattogram+Bangladesh"
+   },
+   {
+    "name": "Foy's Lake",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Foy%27s+Lake+Chattogram+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Foy%27s+Lake+Chattogram+Bangladesh"
+   }
+  ]
+ },
+ "Cox's Bazar": {
+  "division": "Chattogram",
+  "spots": [
+   {
+    "name": "Cox's Bazar Sea Beach",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Cox%27s+Bazar+Sea+Beach+Cox%27s+Bazar+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Cox%27s+Bazar+Sea+Beach+Cox%27s+Bazar+Bangladesh"
+   },
+   {
+    "name": "Inani Beach",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Inani+Beach+Cox%27s+Bazar+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Inani+Beach+Cox%27s+Bazar+Bangladesh"
+   },
+   {
+    "name": "Himchari National Park",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Himchari+National+Park+Cox%27s+Bazar+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Himchari+National+Park+Cox%27s+Bazar+Bangladesh"
+   },
+   {
+    "name": "Saint Martin's Island",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Saint+Martin%27s+Island+Cox%27s+Bazar+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Saint+Martin%27s+Island+Cox%27s+Bazar+Bangladesh"
+   }
+  ]
+ },
+ "Bandarban": {
+  "division": "Chattogram",
+  "spots": [
+   {
+    "name": "Nilgiri Hills",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Nilgiri+Hills+Bandarban+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Nilgiri+Hills+Bandarban+Bangladesh"
+   },
+   {
+    "name": "Nafakhum Waterfall",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Nafakhum+Waterfall+Bandarban+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Nafakhum+Waterfall+Bandarban+Bangladesh"
+   },
+   {
+    "name": "Boga Lake",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Boga+Lake+Bandarban+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Boga+Lake+Bandarban+Bangladesh"
+   },
+   {
+    "name": "Golden Temple Bandarban",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Golden+Temple+Bandarban+Bandarban+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Golden+Temple+Bandarban+Bandarban+Bangladesh"
+   }
+  ]
+ },
+ "Rangamati": {
+  "division": "Chattogram",
+  "spots": [
+   {
+    "name": "Kaptai Lake",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Kaptai+Lake+Rangamati+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Kaptai+Lake+Rangamati+Bangladesh"
+   },
+   {
+    "name": "Hanging Bridge Rangamati",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Hanging+Bridge+Rangamati+Rangamati+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Hanging+Bridge+Rangamati+Rangamati+Bangladesh"
+   },
+   {
+    "name": "Sajek Valley",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Sajek+Valley+Rangamati+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Sajek+Valley+Rangamati+Bangladesh"
+   },
+   {
+    "name": "Shuvolong Waterfall",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Shuvolong+Waterfall+Rangamati+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Shuvolong+Waterfall+Rangamati+Bangladesh"
+   }
+  ]
+ },
+ "Khagrachhari": {
+  "division": "Chattogram",
+  "spots": [
+   {
+    "name": "Alutila Cave",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Alutila+Cave+Khagrachhari+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Alutila+Cave+Khagrachhari+Bangladesh"
+   },
+   {
+    "name": "Richhang Waterfall",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Richhang+Waterfall+Khagrachhari+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Richhang+Waterfall+Khagrachhari+Bangladesh"
+   }
+  ]
+ },
+ "Comilla": {
+  "division": "Chattogram",
+  "spots": [
+   {
+    "name": "Shalban Vihara",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Shalban+Vihara+Comilla+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Shalban+Vihara+Comilla+Bangladesh"
+   },
+   {
+    "name": "Mainamati",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Mainamati+Comilla+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Mainamati+Comilla+Bangladesh"
+   },
+   {
+    "name": "Kotila Mura",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Kotila+Mura+Comilla+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Kotila+Mura+Comilla+Bangladesh"
+   }
+  ]
+ },
+ "Feni": {
+  "division": "Chattogram",
+  "spots": [
+   {
+    "name": "Muhuri Irrigation Project",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Muhuri+Irrigation+Project+Feni+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Muhuri+Irrigation+Project+Feni+Bangladesh"
+   }
+  ]
+ },
+ "Noakhali": {
+  "division": "Chattogram",
+  "spots": [
+   {
+    "name": "Nijhum Dwip",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Nijhum+Dwip+Noakhali+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Nijhum+Dwip+Noakhali+Bangladesh"
+   },
+   {
+    "name": "Gandhi Ashram Joyag",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Gandhi+Ashram+Joyag+Noakhali+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Gandhi+Ashram+Joyag+Noakhali+Bangladesh"
+   }
+  ]
+ },
+ "Lakshmipur": {
+  "division": "Chattogram",
+  "spots": [
+   {
+    "name": "Char Alexander",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Char+Alexander+Lakshmipur+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Char+Alexander+Lakshmipur+Bangladesh"
+   },
+   {
+    "name": "Meghna River Bank",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Meghna+River+Bank+Lakshmipur+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Meghna+River+Bank+Lakshmipur+Bangladesh"
+   }
+  ]
+ },
+ "Chandpur": {
+  "division": "Chattogram",
+  "spots": [
+   {
+    "name": "Padma-Meghna Confluence Chandpur",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Padma-Meghna+Confluence+Chandpur+Chandpur+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Padma-Meghna+Confluence+Chandpur+Chandpur+Bangladesh"
+   },
+   {
+    "name": "Chandpur River Port",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Chandpur+River+Port+Chandpur+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Chandpur+River+Port+Chandpur+Bangladesh"
+   }
+  ]
+ },
+ "Brahmanbaria": {
+  "division": "Chattogram",
+  "spots": [
+   {
+    "name": "Ustad Alauddin Khan House",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Ustad+Alauddin+Khan+House+Brahmanbaria+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Ustad+Alauddin+Khan+House+Brahmanbaria+Bangladesh"
+   },
+   {
+    "name": "Titas River",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Titas+River+Brahmanbaria+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Titas+River+Brahmanbaria+Bangladesh"
+   }
+  ]
+ },
+ "Rajshahi": {
+  "division": "Rajshahi",
+  "spots": [
+   {
+    "name": "Varendra Research Museum",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Varendra+Research+Museum+Rajshahi+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Varendra+Research+Museum+Rajshahi+Bangladesh"
+   },
+   {
+    "name": "Padma Garden",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Padma+Garden+Rajshahi+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Padma+Garden+Rajshahi+Bangladesh"
+   },
+   {
+    "name": "Puthia Temple Complex",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Puthia+Temple+Complex+Rajshahi+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Puthia+Temple+Complex+Rajshahi+Bangladesh"
+   },
+   {
+    "name": "Shah Makhdum Dargah",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Shah+Makhdum+Dargah+Rajshahi+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Shah+Makhdum+Dargah+Rajshahi+Bangladesh"
+   }
+  ]
+ },
+ "Bogura": {
+  "division": "Rajshahi",
+  "spots": [
+   {
+    "name": "Mahasthangarh",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Mahasthangarh+Bogura+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Mahasthangarh+Bogura+Bangladesh"
+   },
+   {
+    "name": "Behula Lakhindar Basor Ghar",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Behula+Lakhindar+Basor+Ghar+Bogura+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Behula+Lakhindar+Basor+Ghar+Bogura+Bangladesh"
+   }
+  ]
+ },
+ "Pabna": {
+  "division": "Rajshahi",
+  "spots": [
+   {
+    "name": "Hardinge Bridge",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Hardinge+Bridge+Pabna+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Hardinge+Bridge+Pabna+Bangladesh"
+   },
+   {
+    "name": "Satsang Ashram Hemayetpur",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Satsang+Ashram+Hemayetpur+Pabna+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Satsang+Ashram+Hemayetpur+Pabna+Bangladesh"
+   }
+  ]
+ },
+ "Sirajganj": {
+  "division": "Rajshahi",
+  "spots": [
+   {
+    "name": "Bangabandhu Jamuna Bridge",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Bangabandhu+Jamuna+Bridge+Sirajganj+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Bangabandhu+Jamuna+Bridge+Sirajganj+Bangladesh"
+   },
+   {
+    "name": "Rabindra Kachari Bari Shahzadpur",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Rabindra+Kachari+Bari+Shahzadpur+Sirajganj+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Rabindra+Kachari+Bari+Shahzadpur+Sirajganj+Bangladesh"
+   }
+  ]
+ },
+ "Natore": {
+  "division": "Rajshahi",
+  "spots": [
+   {
+    "name": "Natore Rajbari",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Natore+Rajbari+Natore+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Natore+Rajbari+Natore+Bangladesh"
+   },
+   {
+    "name": "Dighapatia Palace",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Dighapatia+Palace+Natore+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Dighapatia+Palace+Natore+Bangladesh"
+   }
+  ]
+ },
+ "Naogaon": {
+  "division": "Rajshahi",
+  "spots": [
+   {
+    "name": "Paharpur Buddhist Vihara",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Paharpur+Buddhist+Vihara+Naogaon+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Paharpur+Buddhist+Vihara+Naogaon+Bangladesh"
+   },
+   {
+    "name": "Kusumba Mosque",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Kusumba+Mosque+Naogaon+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Kusumba+Mosque+Naogaon+Bangladesh"
+   }
+  ]
+ },
+ "Chapainawabganj": {
+  "division": "Rajshahi",
+  "spots": [
+   {
+    "name": "Choto Sona Mosque",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Choto+Sona+Mosque+Chapainawabganj+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Choto+Sona+Mosque+Chapainawabganj+Bangladesh"
+   },
+   {
+    "name": "Kansat Mosque",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Kansat+Mosque+Chapainawabganj+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Kansat+Mosque+Chapainawabganj+Bangladesh"
+   }
+  ]
+ },
+ "Joypurhat": {
+  "division": "Rajshahi",
+  "spots": [
+   {
+    "name": "Bagjana Heritage Sites",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Bagjana+Heritage+Sites+Joypurhat+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Bagjana+Heritage+Sites+Joypurhat+Bangladesh"
+   }
+  ]
+ },
+ "Khulna": {
+  "division": "Khulna",
+  "spots": [
+   {
+    "name": "Karamjal Sundarbans",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Karamjal+Sundarbans+Khulna+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Karamjal+Sundarbans+Khulna+Bangladesh"
+   },
+   {
+    "name": "Rupsha Bridge",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Rupsha+Bridge+Khulna+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Rupsha+Bridge+Khulna+Bangladesh"
+   },
+   {
+    "name": "Dakshin Dihi Rabindranath Tagore House",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Dakshin+Dihi+Rabindranath+Tagore+House+Khulna+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Dakshin+Dihi+Rabindranath+Tagore+House+Khulna+Bangladesh"
+   }
+  ]
+ },
+ "Bagerhat": {
+  "division": "Khulna",
+  "spots": [
+   {
+    "name": "Sixty Dome Mosque (Shat Gombuj)",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Sixty+Dome+Mosque+%28Shat+Gombuj%29+Bagerhat+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Sixty+Dome+Mosque+%28Shat+Gombuj%29+Bagerhat+Bangladesh"
+   },
+   {
+    "name": "Khan Jahan Ali Tomb",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Khan+Jahan+Ali+Tomb+Bagerhat+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Khan+Jahan+Ali+Tomb+Bagerhat+Bangladesh"
+   },
+   {
+    "name": "Mongla Sundarbans",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Mongla+Sundarbans+Bagerhat+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Mongla+Sundarbans+Bagerhat+Bangladesh"
+   }
+  ]
+ },
+ "Satkhira": {
+  "division": "Khulna",
+  "spots": [
+   {
+    "name": "Burigoalini Sundarbans",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Burigoalini+Sundarbans+Satkhira+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Burigoalini+Sundarbans+Satkhira+Bangladesh"
+   },
+   {
+    "name": "Jessoreshwari Temple Ishwaripur",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Jessoreshwari+Temple+Ishwaripur+Satkhira+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Jessoreshwari+Temple+Ishwaripur+Satkhira+Bangladesh"
+   }
+  ]
+ },
+ "Jessore": {
+  "division": "Khulna",
+  "spots": [
+   {
+    "name": "Michael Madhusudan Dutt House Sagardari",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Michael+Madhusudan+Dutt+House+Sagardari+Jessore+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Michael+Madhusudan+Dutt+House+Sagardari+Jessore+Bangladesh"
+   }
+  ]
+ },
+ "Jhenaidah": {
+  "division": "Khulna",
+  "spots": [
+   {
+    "name": "Kotchandpur Heritage Sites",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Kotchandpur+Heritage+Sites+Jhenaidah+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Kotchandpur+Heritage+Sites+Jhenaidah+Bangladesh"
+   }
+  ]
+ },
+ "Magura": {
+  "division": "Khulna",
+  "spots": [
+   {
+    "name": "Madhumati River Magura",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Madhumati+River+Magura+Magura+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Madhumati+River+Magura+Magura+Bangladesh"
+   }
+  ]
+ },
+ "Narail": {
+  "division": "Khulna",
+  "spots": [
+   {
+    "name": "Naldi Zamindar Bari",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Naldi+Zamindar+Bari+Narail+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Naldi+Zamindar+Bari+Narail+Bangladesh"
+   },
+   {
+    "name": "Chitra River Narail",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Chitra+River+Narail+Narail+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Chitra+River+Narail+Narail+Bangladesh"
+   }
+  ]
+ },
+ "Kushtia": {
+  "division": "Khulna",
+  "spots": [
+   {
+    "name": "Shilaidaha Kuthibari",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Shilaidaha+Kuthibari+Kushtia+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Shilaidaha+Kuthibari+Kushtia+Bangladesh"
+   },
+   {
+    "name": "Lalon Akhra Cheuriya",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Lalon+Akhra+Cheuriya+Kushtia+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Lalon+Akhra+Cheuriya+Kushtia+Bangladesh"
+   },
+   {
+    "name": "Rabindra Kuthibari",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Rabindra+Kuthibari+Kushtia+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Rabindra+Kuthibari+Kushtia+Bangladesh"
+   }
+  ]
+ },
+ "Chuadanga": {
+  "division": "Khulna",
+  "spots": [
+   {
+    "name": "Darshana Chuadanga",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Darshana+Chuadanga+Chuadanga+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Darshana+Chuadanga+Chuadanga+Bangladesh"
+   }
+  ]
+ },
+ "Meherpur": {
+  "division": "Khulna",
+  "spots": [
+   {
+    "name": "Mujibnagar Memorial Complex",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Mujibnagar+Memorial+Complex+Meherpur+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Mujibnagar+Memorial+Complex+Meherpur+Bangladesh"
+   },
+   {
+    "name": "Mujibnagar Amrakanan",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Mujibnagar+Amrakanan+Meherpur+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Mujibnagar+Amrakanan+Meherpur+Bangladesh"
+   }
+  ]
+ },
+ "Barishal": {
+  "division": "Barishal",
+  "spots": [
+   {
+    "name": "Durga Sagar Dighi",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Durga+Sagar+Dighi+Barishal+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Durga+Sagar+Dighi+Barishal+Bangladesh"
+   },
+   {
+    "name": "Guthia Mosque",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Guthia+Mosque+Barishal+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Guthia+Mosque+Barishal+Bangladesh"
+   },
+   {
+    "name": "Kirtankhola River",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Kirtankhola+River+Barishal+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Kirtankhola+River+Barishal+Bangladesh"
+   },
+   {
+    "name": "Bibichini Mosque",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Bibichini+Mosque+Barishal+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Bibichini+Mosque+Barishal+Bangladesh"
+   },
+   {
+    "name": "Madhabpasha Lake",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Madhabpasha+Lake+Barishal+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Madhabpasha+Lake+Barishal+Bangladesh"
+   }
+  ]
+ },
+ "Bhola": {
+  "division": "Barishal",
+  "spots": [
+   {
+    "name": "Char Kukri Mukri",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Char+Kukri+Mukri+Bhola+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Char+Kukri+Mukri+Bhola+Bangladesh"
+   },
+   {
+    "name": "Bhola Island",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Bhola+Island+Bhola+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Bhola+Island+Bhola+Bangladesh"
+   }
+  ]
+ },
+ "Patuakhali": {
+  "division": "Barishal",
+  "spots": [
+   {
+    "name": "Kuakata Sea Beach",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Kuakata+Sea+Beach+Patuakhali+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Kuakata+Sea+Beach+Patuakhali+Bangladesh"
+   },
+   {
+    "name": "Rakhine Village Kuakata",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Rakhine+Village+Kuakata+Patuakhali+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Rakhine+Village+Kuakata+Patuakhali+Bangladesh"
+   }
+  ]
+ },
+ "Pirojpur": {
+  "division": "Barishal",
+  "spots": [
+   {
+    "name": "Floating Guava Market Bhimruli",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Floating+Guava+Market+Bhimruli+Pirojpur+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Floating+Guava+Market+Bhimruli+Pirojpur+Bangladesh"
+   }
+  ]
+ },
+ "Jhalokati": {
+  "division": "Barishal",
+  "spots": [
+   {
+    "name": "Gabkhan Channel Jhalokati",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Gabkhan+Channel+Jhalokati+Jhalokati+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Gabkhan+Channel+Jhalokati+Jhalokati+Bangladesh"
+   }
+  ]
+ },
+ "Barguna": {
+  "division": "Barishal",
+  "spots": [
+   {
+    "name": "Tengragiri Wildlife Sanctuary",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Tengragiri+Wildlife+Sanctuary+Barguna+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Tengragiri+Wildlife+Sanctuary+Barguna+Bangladesh"
+   }
+  ]
+ },
+ "Sylhet": {
+  "division": "Sylhet",
+  "spots": [
+   {
+    "name": "Ratargul Swamp Forest",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Ratargul+Swamp+Forest+Sylhet+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Ratargul+Swamp+Forest+Sylhet+Bangladesh"
+   },
+   {
+    "name": "Jaflong",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Jaflong+Sylhet+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Jaflong+Sylhet+Bangladesh"
+   },
+   {
+    "name": "Shahjalal Dargah",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Shahjalal+Dargah+Sylhet+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Shahjalal+Dargah+Sylhet+Bangladesh"
+   },
+   {
+    "name": "Lalakhal",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Lalakhal+Sylhet+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Lalakhal+Sylhet+Bangladesh"
+   },
+   {
+    "name": "Bisnakandi",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Bisnakandi+Sylhet+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Bisnakandi+Sylhet+Bangladesh"
+   },
+   {
+    "name": "Bholaganj",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Bholaganj+Sylhet+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Bholaganj+Sylhet+Bangladesh"
+   }
+  ]
+ },
+ "Moulvibazar": {
+  "division": "Sylhet",
+  "spots": [
+   {
+    "name": "Lawachara National Park",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Lawachara+National+Park+Moulvibazar+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Lawachara+National+Park+Moulvibazar+Bangladesh"
+   },
+   {
+    "name": "Madhabkunda Waterfall",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Madhabkunda+Waterfall+Moulvibazar+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Madhabkunda+Waterfall+Moulvibazar+Bangladesh"
+   },
+   {
+    "name": "Srimangal Tea Gardens",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Srimangal+Tea+Gardens+Moulvibazar+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Srimangal+Tea+Gardens+Moulvibazar+Bangladesh"
+   },
+   {
+    "name": "Lakkatura Tea Estate",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Lakkatura+Tea+Estate+Moulvibazar+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Lakkatura+Tea+Estate+Moulvibazar+Bangladesh"
+   }
+  ]
+ },
+ "Habiganj": {
+  "division": "Sylhet",
+  "spots": [
+   {
+    "name": "Satchari National Park",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Satchari+National+Park+Habiganj+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Satchari+National+Park+Habiganj+Bangladesh"
+   },
+   {
+    "name": "Rema-Kalenga Wildlife Sanctuary",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Rema-Kalenga+Wildlife+Sanctuary+Habiganj+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Rema-Kalenga+Wildlife+Sanctuary+Habiganj+Bangladesh"
+   }
+  ]
+ },
+ "Sunamganj": {
+  "division": "Sylhet",
+  "spots": [
+   {
+    "name": "Tanguar Haor",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Tanguar+Haor+Sunamganj+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Tanguar+Haor+Sunamganj+Bangladesh"
+   },
+   {
+    "name": "Niladri Lake",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Niladri+Lake+Sunamganj+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Niladri+Lake+Sunamganj+Bangladesh"
+   }
+  ]
+ },
+ "Rangpur": {
+  "division": "Rangpur",
+  "spots": [
+   {
+    "name": "Tajhat Palace",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Tajhat+Palace+Rangpur+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Tajhat+Palace+Rangpur+Bangladesh"
+   },
+   {
+    "name": "Vinnya Jagat Theme Park",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Vinnya+Jagat+Theme+Park+Rangpur+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Vinnya+Jagat+Theme+Park+Rangpur+Bangladesh"
+   }
+  ]
+ },
+ "Dinajpur": {
+  "division": "Rangpur",
+  "spots": [
+   {
+    "name": "Kantajew Temple",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Kantajew+Temple+Dinajpur+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Kantajew+Temple+Dinajpur+Bangladesh"
+   },
+   {
+    "name": "Ramsagar National Park",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Ramsagar+National+Park+Dinajpur+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Ramsagar+National+Park+Dinajpur+Bangladesh"
+   },
+   {
+    "name": "Nayabad Mosque",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Nayabad+Mosque+Dinajpur+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Nayabad+Mosque+Dinajpur+Bangladesh"
+   }
+  ]
+ },
+ "Thakurgaon": {
+  "division": "Rangpur",
+  "spots": [
+   {
+    "name": "Jagadal Zamindar Bari",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Jagadal+Zamindar+Bari+Thakurgaon+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Jagadal+Zamindar+Bari+Thakurgaon+Bangladesh"
+   }
+  ]
+ },
+ "Panchagarh": {
+  "division": "Rangpur",
+  "spots": [
+   {
+    "name": "Banglabandha Zero Point",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Banglabandha+Zero+Point+Panchagarh+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Banglabandha+Zero+Point+Panchagarh+Bangladesh"
+   },
+   {
+    "name": "Panchagarh Tea Garden",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Panchagarh+Tea+Garden+Panchagarh+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Panchagarh+Tea+Garden+Panchagarh+Bangladesh"
+   }
+  ]
+ },
+ "Nilphamari": {
+  "division": "Rangpur",
+  "spots": [
+   {
+    "name": "Teesta Barrage Doani",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Teesta+Barrage+Doani+Nilphamari+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Teesta+Barrage+Doani+Nilphamari+Bangladesh"
+   }
+  ]
+ },
+ "Lalmonirhat": {
+  "division": "Rangpur",
+  "spots": [
+   {
+    "name": "Tin Bigha Corridor Dahagram",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Tin+Bigha+Corridor+Dahagram+Lalmonirhat+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Tin+Bigha+Corridor+Dahagram+Lalmonirhat+Bangladesh"
+   }
+  ]
+ },
+ "Kurigram": {
+  "division": "Rangpur",
+  "spots": [
+   {
+    "name": "Chilmari River Port",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Chilmari+River+Port+Kurigram+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Chilmari+River+Port+Kurigram+Bangladesh"
+   },
+   {
+    "name": "Brahmaputra Char Kurigram",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Brahmaputra+Char+Kurigram+Kurigram+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Brahmaputra+Char+Kurigram+Kurigram+Bangladesh"
+   }
+  ]
+ },
+ "Gaibandha": {
+  "division": "Rangpur",
+  "spots": [
+   {
+    "name": "Brahmaputra Char Gaibandha",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Brahmaputra+Char+Gaibandha+Gaibandha+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Brahmaputra+Char+Gaibandha+Gaibandha+Bangladesh"
+   }
+  ]
+ },
+ "Mymensingh": {
+  "division": "Mymensingh",
+  "spots": [
+   {
+    "name": "Shashi Lodge",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Shashi+Lodge+Mymensingh+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Shashi+Lodge+Mymensingh+Bangladesh"
+   },
+   {
+    "name": "Muktagacha Zamindar Bari",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Muktagacha+Zamindar+Bari+Mymensingh+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Muktagacha+Zamindar+Bari+Mymensingh+Bangladesh"
+   },
+   {
+    "name": "Alexandra Castle",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Alexandra+Castle+Mymensingh+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Alexandra+Castle+Mymensingh+Bangladesh"
+   }
+  ]
+ },
+ "Jamalpur": {
+  "division": "Mymensingh",
+  "spots": [
+   {
+    "name": "Jamalpur Gandhi Ashram",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Jamalpur+Gandhi+Ashram+Jamalpur+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Jamalpur+Gandhi+Ashram+Jamalpur+Bangladesh"
+   },
+   {
+    "name": "Dewanganj Jamuna Char",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Dewanganj+Jamuna+Char+Jamalpur+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Dewanganj+Jamuna+Char+Jamalpur+Bangladesh"
+   }
+  ]
+ },
+ "Netrokona": {
+  "division": "Mymensingh",
+  "spots": [
+   {
+    "name": "Birishiri Chinamati Lake",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Birishiri+Chinamati+Lake+Netrokona+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Birishiri+Chinamati+Lake+Netrokona+Bangladesh"
+   },
+   {
+    "name": "Kangsha River",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Kangsha+River+Netrokona+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Kangsha+River+Netrokona+Bangladesh"
+   }
+  ]
+ },
+ "Sherpur": {
+  "division": "Mymensingh",
+  "spots": [
+   {
+    "name": "Gajni Eco Park",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Gajni+Eco+Park+Sherpur+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Gajni+Eco+Park+Sherpur+Bangladesh"
+   },
+   {
+    "name": "Garo Hills Sherpur",
+    "photo_wikimedia": "https://commons.wikimedia.org/w/index.php?search=Garo+Hills+Sherpur+Sherpur+Bangladesh&ns6=1",
+    "photo_google": "https://www.google.com/search?tbm=isch&q=Garo+Hills+Sherpur+Sherpur+Bangladesh"
+   }
+  ]
+ }
+}

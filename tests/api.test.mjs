@@ -1,0 +1,163 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { randomBytes } from 'node:crypto';
+import { spawn, execFileSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { once } from 'node:events';
+import { setTimeout as wait } from 'node:timers/promises';
+import { PrismaClient } from '@prisma/client';
+
+// The test creates a separate SQLite file, never modifies the demo database.
+test('React REST API, registration, trip and bookmark persistence across restart', {timeout: 60000}, async () => {
+  const dir = mkdtempSync(path.join(process.cwd(), '.bv-test-'));
+  writeFileSync(path.join(dir, 'test.sqlite'), '');
+  const travelerPassword = randomBytes(24).toString('hex');
+  const adminPassword = randomBytes(24).toString('hex');
+  const registrationPassword = randomBytes(24).toString('hex');
+  const env = {...process.env, DATABASE_URL: 'file:' + path.join(dir, 'test.sqlite'), PORT:'3197',
+    JWT_SECRET: randomBytes(32).toString('hex'),
+    BHROMON_DEMO_TRAVELER_PASSWORD: travelerPassword,
+    BHROMON_DEMO_ADMIN_PASSWORD: adminPassword};
+  const base = 'http://127.0.0.1:' + env.PORT;
+  let child;
+  let log = '';
+  const start = async () => {
+    child = spawn(process.execPath, ['--import', 'tsx', 'server.ts', '--production'], {env, stdio:['ignore','pipe','pipe']});
+    child.stdout.on('data', d => {log += d;});
+    child.stderr.on('data', d => {log += d;});
+    for (let i=0;i<100;i++) {
+      if (child.exitCode !== null) throw Error(log);
+      try { if ((await fetch(base+'/api/divisions')).ok) return; } catch {}
+      await wait(100);
+    }
+    throw Error('Server unavailable: '+log);
+  };
+  const stop = async () => {
+    if (child && child.exitCode === null && child.signalCode === null) {
+      const exited = once(child,'exit');
+      child.kill();
+      await exited;
+    }
+  };
+  const request = async (url, method='GET', body, token) => {
+    const r = await fetch(base+url,{method, headers:{'Content-Type':'application/json', ...(token?{Authorization:'Bearer '+token}:{})}, ...(body?{body:JSON.stringify(body)}:{})});
+    const result = await r.json();
+    assert.ok(r.ok, JSON.stringify(result));
+    return result;
+  };
+  try {
+    execFileSync(process.execPath,['node_modules/prisma/build/index.js','db','push','--skip-generate'],{env});
+    await start();
+    assert.equal((await request('/api/districts')).length,64);
+    assert.equal((await request('/api/divisions')).length,8);
+    const dests = await request('/api/destinations');
+    assert.ok(dests.length >= 200);
+    const dhaka = (await request('/api/districts')).find(d=>d.id==='dist-dhaka');
+    assert.ok(dhaka.imageUrl.startsWith('/public/images/places/'));
+    assert.ok(dests.every(d=>d.imageUrl.startsWith('/public/images/places/')));
+    const firstPhoto = await fetch(base + dests[0].imageUrl);
+    assert.equal(firstPhoto.status, 200);
+    assert.ok(firstPhoto.headers.get('Content-Type').startsWith('image/'));
+    const credits = await fetch(base + '/public/photo-credits.html');
+    assert.ok((await credits.text()).includes('Bhromon · Place photo credits'));
+    assert.ok((await request('/api/trains')).length > 0);
+    const foods = await request('/api/foods');
+    assert.equal(foods.length, 206);
+    assert.equal(new Set(foods.map(f=>f.districtId)).size, 64);
+    assert.equal(new Set(foods.map(f=>f.id)).size, 206);
+    for (const district of await request('/api/districts')) {
+      const items = foods.filter(f=>f.districtId===district.id);
+      assert.ok(items.some(f=>f.type==='Fruits'));
+      assert.ok(items.some(f=>['Famous Food','Sweets'].includes(f.type)));
+      assert.ok(items.some(f=>['Traditional Products','Handicrafts','Clothing'].includes(f.type)));
+    }
+    const filtered = await request('/api/foods?districtId=dist-dhaka&type=Fruits');
+    assert.ok(filtered.length && filtered.every(f=>f.districtId==='dist-dhaka' && f.type==='Fruits'));
+    assert.ok((await request('/api/foods?q=ঢাকা')).some(f=>f.districtId==='dist-dhaka'));
+    for (const url of new Set(foods.map(f=>f.imageUrl))) {
+      const photo = await fetch(base + url);
+      assert.equal(photo.status, 200, url);
+      assert.match(photo.headers.get('Content-Type'), /^image\//, url);
+      await photo.arrayBuffer();
+    }
+    assert.ok((await (await fetch(base+'/public/food-photo-credits.html')).text()).includes('Bhromon · Food photo credits'));
+    assert.ok((await request('/api/search?q=Sylhet')).districts.length);
+    const page = await fetch(base);
+    assert.ok((await page.text()).includes('id="root"'));
+    const image = await fetch(base+'/public/images/real/hero_bangladesh.jpg');
+    assert.equal(image.status, 200);
+    assert.equal((await fetch(base+'/api/user/trips')).status,401);
+    const demo = await request('/api/auth/login','POST',{email:'traveler@banglavoyage.com',password:travelerPassword});
+    assert.equal(demo.user.role,'USER');
+    const registration = await request('/api/auth/register','POST',{email:'test@example.com',name:'Test User',password:registrationPassword});
+    const token = registration.token;
+    assert.equal(registration.user.passwordHash,undefined);
+    assert.equal(registration.user.visitedCountryCodes,undefined);
+    assert.deepEqual(registration.user.visitedDistrictIds,[]);
+    assert.deepEqual(registration.user.passportStamps,[]);
+    assert.equal((await fetch(base+'/api/countries')).status,404);
+    assert.equal((await fetch(base+'/api/user/visited-countries/BD',{method:'POST',headers:{Authorization:'Bearer '+token}})).status,404);
+    assert.equal((await fetch(base+'/api/user/visited-districts/not-a-district',{method:'POST',headers:{Authorization:'Bearer '+token}})).status,404);
+    const visit = await request('/api/user/visited-districts/dist-sylhet','POST',{},token);
+    assert.deepEqual(visit.visitedDistrictIds,['dist-sylhet']);
+    assert.equal(visit.passportStamps.length,1);
+    assert.deepEqual((await request('/api/user/visited-districts/dist-sylhet','POST',{},token)).visitedDistrictIds,[]);
+    const recheck = await request('/api/user/visited-districts/dist-sylhet','POST',{},token);
+    assert.equal(recheck.passportStamps.length,1);
+    const bookmark = await request('/api/user/saved-destinations/'+dests[0].id,'POST',{},token);
+    assert.ok(bookmark.savedDestinationIds.includes(dests[0].id));
+    const foodBookmark = await request('/api/user/saved-foods/food-1','POST',{},token);
+    assert.ok(foodBookmark.savedFoodIds.includes('food-1'));
+    const trip = await request('/api/user/trips','POST',{title:'Test Trip',startLocation:'Dhaka',destinationIds:[dests[0].id]},token);
+    // Direct ORM check, independent of the HTTP API/read cache.
+    const client = new PrismaClient({datasourceUrl:env.DATABASE_URL});
+    assert.equal((await client.trip.findUnique({where:{id:trip.id}})).title,'Test Trip');
+    assert.ok((await client.user.findUnique({where:{id:registration.user.id}})).savedDestinationIds.includes(dests[0].id));
+    await client.user.update({where:{id:registration.user.id},data:{visitedCountryCodes:['BD','IN']}});
+    // Simulate upgrading an existing SQLite file from the previous release.
+    await client.destination.update({where:{id:dests[0].id},data:{imageUrl:'/public/images/real/dest_coxs_bazar.jpg'}});
+    await client.district.update({where:{id:'dist-dhaka'},data:{imageUrl:'/public/images/real/dest_fort_mughal.jpg'}});
+    // A custom image chosen by the admin must not be overwritten.
+    const custom = dests[1];
+    await client.destination.update({where:{id:custom.id},data:{imageUrl:'/public/images/custom/my-photo.jpg'}});
+    // Simulate the older 30-row food catalogue and absence of its migration marker.
+    await client.foodProduct.deleteMany({where:{id:{startsWith:'local-'}}});
+    await client.foodProduct.update({where:{id:'food-1'},data:{imageUrl:'/public/images/real/food_sweets.jpg',recognition:null,catalogId:null}});
+    await client.foodProduct.update({where:{id:'food-2'},data:{imageUrl:'/public/images/custom/doi.jpg'}});
+    const customFood = {...foods[0], id:'custom-food', name:'Custom item'};
+    delete customFood.districtName; delete customFood.districtNameBn;
+    await client.foodProduct.create({data:{...customFood,sortOrder:300,catalogId:null}});
+    await client.catalogMigration.deleteMany();
+    await client.$disconnect();
+    await stop();
+    await start();
+    const login = await request('/api/auth/login','POST',{email:'test@example.com',password:registrationPassword});
+    assert.ok(login.user.savedDestinationIds.includes(dests[0].id));
+    assert.ok(login.user.savedFoodIds.includes('food-1'));
+    assert.deepEqual(login.user.visitedDistrictIds,['dist-sylhet']);
+    assert.equal(login.user.passportStamps.length,1);
+    assert.equal(login.user.visitedCountryCodes,undefined);
+    const upgradedFoods = await request('/api/foods');
+    assert.equal(upgradedFoods.length,207);
+    assert.equal(upgradedFoods.find(f=>f.id==='food-1').imageUrl,foods.find(f=>f.id==='food-1').imageUrl);
+    assert.equal(upgradedFoods.find(f=>f.id==='food-2').imageUrl,'/public/images/custom/doi.jpg');
+    assert.ok(upgradedFoods.some(f=>f.id==='custom-food'));
+    await stop(); await start();
+    assert.equal((await request('/api/foods')).length,207);
+    assert.equal((await request('/api/destinations/'+dests[0].id)).imageUrl,dests[0].imageUrl);
+    assert.equal((await request('/api/districts/dist-dhaka')).imageUrl,dhaka.imageUrl);
+    assert.equal((await request('/api/destinations/'+custom.id)).imageUrl,'/public/images/custom/my-photo.jpg');
+    assert.ok((await request('/api/user/trips','GET',undefined,login.token)).some(t=>t.id===trip.id));
+    await request('/api/user/trips/'+trip.id,'DELETE',undefined,login.token);
+    assert.equal((await request('/api/user/trips','GET',undefined,login.token)).length,0);
+    const admin = await request('/api/auth/login','POST',{email:'admin@banglavoyage.com',password:adminPassword});
+    const created = await request('/api/admin/destinations','POST',{name:'Test Place',districtId:'dist-dhaka',category:'Historical'},admin.token);
+    await request('/api/admin/destinations/'+created.id,'PATCH',{name:'Updated Place'},admin.token);
+    assert.equal((await request('/api/destinations/'+created.id)).name,'Updated Place');
+    await request('/api/admin/destinations/'+created.id,'DELETE',undefined,admin.token);
+  } finally {
+    await stop();
+    rmSync(dir,{recursive:true,force:true});
+  }
+});
