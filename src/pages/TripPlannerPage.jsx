@@ -42,6 +42,9 @@ export const TripPlannerPage = ({ lang, districts, destinations, user, onTripSav
         transportMode,
         optimize,
     ]);
+    const { costs } = itinerary;
+    const hasDestinations = selectedDestinations.length > 0;
+    const bdt = (amount) => `৳${amount.toLocaleString('en-BD')}`;
     const toggleDestination = (id) => {
         setSelectedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
     };
@@ -57,6 +60,7 @@ export const TripPlannerPage = ({ lang, districts, destinations, user, onTripSav
         });
     };
     const handleSaveTrip = async () => {
+        if (!hasDestinations) return;
         if (!user) {
             onNotify('Please sign in on the My Journey page to save your trip.');
             return;
@@ -105,7 +109,7 @@ export const TripPlannerPage = ({ lang, districts, destinations, user, onTripSav
             <Printer className="w-4 h-4"/>
             <span>Print / PDF</span>
           </button>
-          <button type="button" onClick={handleSaveTrip} disabled={saving} className="px-4 py-2 bg-[#006A4E] text-white rounded-xl text-xs font-semibold hover:bg-[#00553E] flex items-center gap-1.5 cursor-pointer disabled:opacity-50">
+          <button type="button" onClick={handleSaveTrip} disabled={saving || !hasDestinations} className="px-4 py-2 bg-[#006A4E] text-white rounded-xl text-xs font-semibold hover:bg-[#00553E] flex items-center gap-1.5 cursor-pointer disabled:opacity-50">
             <Save className="w-4 h-4"/>
             <span>{saving ? 'Saving...' : 'Save Trip'}</span>
           </button>
@@ -154,11 +158,11 @@ export const TripPlannerPage = ({ lang, districts, destinations, user, onTripSav
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">3. How many days?</label>
-              <input type="number" min={1} max={15} value={days} onChange={(e) => setDays(Math.max(1, Number(e.target.value)))} className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm font-mono-tabular"/>
+              <input type="number" min={1} max={15} value={days} onChange={(e) => setDays(Math.max(1, Math.min(15, Math.floor(Number(e.target.value)))))} className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm font-mono-tabular"/>
             </div>
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">4. How many people?</label>
-              <input type="number" min={1} max={20} value={people} onChange={(e) => setPeople(Math.max(1, Number(e.target.value)))} className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm font-mono-tabular"/>
+              <input type="number" min={1} max={20} value={people} onChange={(e) => setPeople(Math.max(1, Math.min(20, Math.floor(Number(e.target.value)))))} className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm font-mono-tabular"/>
             </div>
           </div>
 
@@ -209,54 +213,63 @@ export const TripPlannerPage = ({ lang, districts, destinations, user, onTripSav
         {/* Right: Generated Itinerary & Cost Breakdown */}
         <div className="lg:col-span-7 space-y-6">
           {/* Cost Summary */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-6">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-bold text-slate-900">{tripTitle}</h2>
-              <span className={`text-xs font-semibold px-2.5 py-1 rounded-lg ${itinerary.costs.withinBudget
-            ? 'bg-emerald-50 text-[#006A4E]'
-            : 'bg-rose-50 text-[#F42A41]'}`}>
-                {itinerary.costs.withinBudget ? 'Within Budget' : 'Over Budget'}
-              </span>
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-lg font-bold text-slate-900">Estimated Trip Cost</h2>
+                <p className="text-xs text-slate-500">{days} days · {people} travelers · {travelStyle}</p>
+              </div>
+              {hasDestinations && <span className={`text-xs font-semibold px-2.5 py-1 rounded-lg ${costs.withinBudget ? 'bg-emerald-50 text-[#006A4E]' : 'bg-rose-50 text-[#F42A41]'}`}>
+                {costs.withinBudget ? 'Within Budget' : 'Over Budget'}
+              </span>}
             </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm">
-              <div>
-                <div className="text-xs text-slate-500">Transport ({transportMode})</div>
-                <div className="font-bold font-mono-tabular text-slate-900">
-                  ৳{itinerary.costs.transportBdt.toLocaleString()}
-                </div>
+            {hasDestinations ? <>
+              <div className="bg-emerald-50 rounded-xl p-4 space-y-2">
+                <div className="text-xs text-slate-600">Recommended budget for the whole group</div>
+                <div className="text-2xl font-extrabold font-mono-tabular text-[#006A4E]">{bdt(costs.totalBdt)}</div>
+                <div className="text-sm text-slate-700">Estimated range: <strong>{bdt(costs.lowBdt)} – {bdt(costs.highBdt)}</strong></div>
+                <div className="text-xs text-slate-600">{bdt(costs.perPersonBdt)} per person · includes a 10% contingency</div>
               </div>
-              <div>
-                <div className="text-xs text-slate-500">Hotel ({Math.max(0, days - 1)} nights)</div>
-                <div className="font-bold font-mono-tabular text-slate-900">
-                  ৳{itinerary.costs.hotelBdt.toLocaleString()}
-                </div>
+              <div className="space-y-2">
+                {[
+                  [`Transport (${transportMode})`, costs.transportBdt],
+                  ['Local transport', costs.localTransportBdt],
+                  [`Hotel (${costs.assumptions.rooms} rooms × ${costs.assumptions.nights} nights)`, costs.hotelBdt],
+                  [`Food (${people} travelers × ${days} days)`, costs.foodBdt],
+                  ['Entry fees', costs.entryFeesBdt],
+                  ['Contingency (10%)', costs.contingencyBdt],
+                ].map(([label, amount]) => (
+                  <div key={label} className="flex justify-between items-center gap-3 text-sm py-1.5 border-b border-slate-100">
+                    <span className="text-slate-600">{label}</span>
+                    <span className="font-semibold font-mono-tabular text-slate-900 whitespace-nowrap">{bdt(amount)}</span>
+                  </div>
+                ))}
               </div>
-              <div>
-                <div className="text-xs text-slate-500">Food ({people} people)</div>
-                <div className="font-bold font-mono-tabular text-slate-900">
-                  ৳{itinerary.costs.foodBdt.toLocaleString()}
+              <div className="space-y-2">
+                <div className="flex flex-wrap justify-between items-center gap-2 text-xs">
+                  <span className="text-slate-500">Your group budget: {bdt(budgetBdt)}</span>
+                  <strong className={costs.withinBudget ? 'text-[#006A4E]' : 'text-rose-600'}>
+                    {bdt(Math.abs(costs.budgetDifferenceBdt))} {costs.withinBudget ? 'remaining' : 'over budget'}
+                  </strong>
                 </div>
-              </div>
-              <div>
-                <div className="text-xs text-slate-500">Entry Fees</div>
-                <div className="font-bold font-mono-tabular text-slate-900">
-                  ৳{itinerary.costs.entryFeesBdt.toLocaleString()}
+                <div className="h-2 rounded-full bg-slate-100 overflow-hidden" role="progressbar" aria-label="Estimated share of budget" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(100, Math.round(costs.totalBdt / budgetBdt * 100))}>
+                  <div className={`h-full rounded-full ${costs.withinBudget ? 'bg-[#006A4E]' : 'bg-rose-500'}`} style={{width: `${Math.min(100, costs.totalBdt / budgetBdt * 100)}%`}}/>
                 </div>
+                {costs.withinBudget && costs.highBdt > budgetBdt && <p className="text-xs text-amber-700">The higher-cost scenario may exceed your budget.</p>}
               </div>
-              <div>
-                <div className="text-xs text-slate-500">Total Estimated</div>
-                <div className="text-base font-extrabold font-mono-tabular text-[#006A4E]">
-                  ৳{itinerary.costs.totalBdt.toLocaleString()}
-                </div>
-              </div>
-              <div>
-                <div className="text-xs text-slate-500">Cost Per Person</div>
-                <div className="font-bold font-mono-tabular text-slate-900">
-                  ৳{itinerary.costs.perPersonBdt.toLocaleString()}
-                </div>
-              </div>
-            </div>
+              <details className="text-xs text-slate-600">
+                <summary className="font-semibold text-slate-700 cursor-pointer">How is this estimate calculated?</summary>
+                <ul className="space-y-1 mt-2 list-disc pl-4">
+                  <li>Approx. {itinerary.totalDistanceKm.toLocaleString()} km round trip, using straight-line distance × {costs.assumptions.distanceFactor} to allow for indirect routes.</li>
+                  <li>{bdt(costs.assumptions.ratePerKm)} per km {transportMode === 'Car' ? `per car (${costs.assumptions.vehicles} cars, up to 4 people each)` : 'per person'}.</li>
+                  <li>{bdt(costs.assumptions.hotelPerRoom)} per room per night (2 people per room).</li>
+                  <li>{bdt(costs.assumptions.foodPerPerson)} per person per day for meals.</li>
+                  {transportMode !== 'Car' && <li>{bdt(costs.assumptions.localPerPerson)} per person per day for local transport.</li>}
+                  {costs.assumptions.unknownFeeCount > 0 && <li>Unknown entry fees have a ৳50 per-person allowance per place.</li>}
+                </ul>
+              </details>
+              <p className="text-xs text-slate-500 leading-relaxed">Planning estimates only, using assumed rates rather than live prices. Actual fares, accommodation and route distances may vary with season, availability and destination.</p>
+            </> : <p className="text-sm text-slate-500">Select at least one destination to calculate your trip cost.</p>}
           </div>
 
           {/* Manual Reorder Strip */}
@@ -283,7 +296,7 @@ export const TripPlannerPage = ({ lang, districts, destinations, user, onTripSav
 
           {/* Day-by-Day Itinerary */}
           <div className="space-y-4">
-            {itinerary.dayPlans.map((plan) => (<div key={plan.day} className="bg-white border border-slate-200 rounded-2xl p-5">
+            {hasDestinations && itinerary.dayPlans.map((plan) => (<div key={plan.day} className="bg-white border border-slate-200 rounded-2xl p-5">
                 <div className="flex items-center justify-between mb-3">
                   <h3 className="text-base font-bold text-slate-900">{plan.title}</h3>
                   <span className="text-xs font-mono-tabular text-slate-500">

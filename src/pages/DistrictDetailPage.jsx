@@ -107,10 +107,7 @@ export const DistrictDetailPage = ({ districtId, lang, user, onToggleVisited, on
                         </p>
                       </div>
                     </div>
-                    <div className="px-4 py-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                      <span className="font-mono-tabular text-slate-600">
-                        Est. ৳{dest.estimatedCostBdt.toLocaleString()}
-                      </span>
+                    <div className="px-4 py-3 border-t border-slate-100 flex items-center justify-end text-xs">
                       <button type="button" onClick={() => onNavigate('destination', dest.id)} className="font-semibold text-[#006A4E] hover:underline cursor-pointer">
                         {t.viewGuide} →
                       </button>

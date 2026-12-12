@@ -85,13 +85,7 @@ export const DestinationDetailPage = ({ destinationId, lang, user, onToggleSave,
           </p>
 
           {/* Key Metrics */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-slate-100">
-            <div>
-              <div className="text-xs text-slate-500">Estimated Cost</div>
-              <div className="text-base font-bold font-mono-tabular text-slate-900 mt-0.5">
-                ৳{data.estimatedCostBdt.toLocaleString()}
-              </div>
-            </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-100">
             <div>
               <div className="text-xs text-slate-500">Entry Fee</div>
               <div className="text-base font-bold font-mono-tabular text-slate-900 mt-0.5">

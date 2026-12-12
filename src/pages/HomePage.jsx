@@ -104,10 +104,7 @@ export const HomePage = ({ lang, destinations, foods, onNavigate, onQuickSearch,
                     {lang === 'bn' ? dest.descriptionBn : dest.description}
                   </p>
                 </div>
-                <div className="flex items-center justify-between pt-3 border-t border-slate-100">
-                  <span className="text-xs font-mono-tabular font-semibold text-slate-700">
-                    Est. ৳{dest.estimatedCostBdt.toLocaleString()}
-                  </span>
+                <div className="flex items-center justify-end pt-3 border-t border-slate-100">
                   <button type="button" onClick={() => onNavigate('destination', dest.id)} className="text-xs font-semibold text-[#006A4E] hover:underline cursor-pointer">
                     {t.viewGuide} →
                   </button>

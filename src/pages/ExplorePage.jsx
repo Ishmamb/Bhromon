@@ -169,10 +169,7 @@ export const ExplorePage = ({ lang, divisions, districts, destinations, initialQ
                         {lang === 'bn' ? dest.descriptionBn : dest.description}
                       </p>
                     </div>
-                    <div className="flex items-center justify-between mt-4 pt-3 border-t border-slate-100 text-xs">
-                      <span className="font-mono-tabular font-semibold text-slate-700">
-                        Est. ৳{dest.estimatedCostBdt.toLocaleString()}
-                      </span>
+                    <div className="flex items-center justify-end mt-4 pt-3 border-t border-slate-100 text-xs">
                       <span className="font-semibold text-[#006A4E] flex items-center gap-1">
                         <MapPin className="w-3.5 h-3.5"/>
                         {t.viewGuide}

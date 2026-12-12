@@ -34,12 +34,58 @@ export function optimizeRoute(startLat, startLng, points) {
     }
     return ordered;
 }
+// Planning assumptions in BDT, not live fares or hotel quotations.
+// Public transport is priced per traveler; car rental/fuel per vehicle.
+const COST_PROFILES = {
+    Budget: { hotelPerRoom: 1400, foodPerPerson: 500, localPerPerson: 150 },
+    Standard: { hotelPerRoom: 2200, foodPerPerson: 750, localPerPerson: 250 },
+    Comfortable: { hotelPerRoom: 3500, foodPerPerson: 1200, localPerPerson: 400 },
+};
+const TRANSPORT_PROFILES = {
+    Train: { ratePerKm: 3.5, distanceFactor: 1.25, speedKmh: 55 },
+    Bus: { ratePerKm: 4, distanceFactor: 1.3, speedKmh: 42 },
+    Car: { ratePerKm: 18, distanceFactor: 1.3, speedKmh: 50 },
+    Mixed: { ratePerKm: 6.5, distanceFactor: 1.3, speedKmh: 48 },
+};
+
+export function estimateTripCosts(config, distanceKm, destinations) {
+    const people = Math.max(1, Math.floor(config.people));
+    const days = Math.max(1, Math.floor(config.days));
+    const style = COST_PROFILES[config.travelStyle] || COST_PROFILES.Standard;
+    const transport = TRANSPORT_PROFILES[config.transportMode] || TRANSPORT_PROFILES.Mixed;
+    const isCar = config.transportMode === 'Car';
+    const vehicles = isCar ? Math.ceil(people / 4) : 0;
+    const nights = days - 1;
+    const rooms = Math.ceil(people / 2);
+    const hasTrip = destinations.length > 0;
+    const transportBdt = hasTrip ? Math.round(distanceKm * transport.ratePerKm * (isCar ? vehicles : people)) : 0;
+    const localTransportBdt = hasTrip && !isCar ? days * people * style.localPerPerson : 0;
+    const hotelBdt = hasTrip ? nights * rooms * style.hotelPerRoom : 0;
+    const foodBdt = hasTrip ? days * people * style.foodPerPerson : 0;
+    const entryFeesBdt = destinations.reduce((sum, dest) => sum + (dest.entryFeeBdt ?? 50) * people, 0);
+    const subtotalBdt = transportBdt + localTransportBdt + hotelBdt + foodBdt + entryFeesBdt;
+    const contingencyBdt = Math.ceil(subtotalBdt * 0.1);
+    const totalBdt = subtotalBdt + contingencyBdt;
+    // A planning allowance, not a statistical confidence interval.
+    const lowBdt = Math.round((subtotalBdt - entryFeesBdt) * 0.85 + entryFeesBdt);
+    const highBdt = Math.max(totalBdt, Math.ceil((subtotalBdt - entryFeesBdt) * 1.3 + entryFeesBdt));
+    return {
+        transportBdt, localTransportBdt, hotelBdt, foodBdt, entryFeesBdt,
+        subtotalBdt, contingencyBdt, totalBdt, lowBdt, highBdt,
+        perPersonBdt: Math.round(totalBdt / people),
+        withinBudget: totalBdt <= config.budgetBdt,
+        budgetDifferenceBdt: config.budgetBdt - totalBdt,
+        assumptions: { ...style, ratePerKm: transport.ratePerKm, distanceFactor: transport.distanceFactor,
+            nights, rooms, vehicles, unknownFeeCount: destinations.filter(d => d.entryFeeBdt == null).length },
+    };
+}
+
 export function generateItinerary(config) {
     const orderedDestinations = config.optimize
         ? optimizeRoute(config.startLat, config.startLng, config.destinations)
         : [...config.destinations];
-    const days = Math.max(1, config.days);
-    const people = Math.max(1, config.people);
+    const days = Math.max(1, Math.floor(config.days));
+    const transport = TRANSPORT_PROFILES[config.transportMode] || TRANSPORT_PROFILES.Mixed;
     const dayPlans = [];
     const perDayCount = Math.ceil(orderedDestinations.length / days);
     let prevLat = config.startLat;
@@ -57,16 +103,10 @@ export function generateItinerary(config) {
         if (d === days) {
             dayDist += calculateDistanceKm(prevLat, prevLng, config.startLat, config.startLng);
         }
-        dayDist = Math.round(dayDist * 10) / 10;
+        // Straight-line geography is adjusted to approximate real travel distance.
+        dayDist = Math.round(dayDist * transport.distanceFactor * 10) / 10;
         totalDistanceKm += dayDist;
-        const speedKmh = config.transportMode === 'Train'
-            ? 55
-            : config.transportMode === 'Car'
-                ? 50
-                : config.transportMode === 'Bus'
-                    ? 42
-                    : 48;
-        const travelTimeHours = Math.round((dayDist / speedKmh) * 10) / 10;
+        const travelTimeHours = Math.round((dayDist / transport.speedKmh) * 10) / 10;
         let title = `Day ${d}: Exploring`;
         if (d === 1 && stops.length > 0) {
             title = `Day 1: ${config.startLocation} → ${stops[0].districtName || stops[0].name}`;
@@ -86,34 +126,10 @@ export function generateItinerary(config) {
         });
     }
     totalDistanceKm = Math.round(totalDistanceKm * 10) / 10;
-    const styleMultiplier = config.travelStyle === 'Budget' ? 0.75 : config.travelStyle === 'Comfortable' ? 1.6 : 1.0;
-    const transportRatePerKm = config.transportMode === 'Train'
-        ? 3.5
-        : config.transportMode === 'Bus'
-            ? 4.0
-            : config.transportMode === 'Car'
-                ? 14.0
-                : 6.5;
-    const transportBdt = Math.round(totalDistanceKm * transportRatePerKm * (config.transportMode === 'Car' ? 1 : people));
-    const nights = Math.max(0, days - 1);
-    const rooms = Math.ceil(people / 2);
-    const hotelBdt = Math.round(nights * rooms * 2200 * styleMultiplier);
-    const foodBdt = Math.round(days * people * 750 * styleMultiplier);
-    const entryFeesBdt = orderedDestinations.reduce((sum, dest) => sum + (dest.entryFeeBdt ?? 50) * people, 0);
-    const totalBdt = transportBdt + hotelBdt + foodBdt + entryFeesBdt;
-    const perPersonBdt = Math.round(totalBdt / people);
     return {
         orderedDestinations,
         dayPlans,
-        costs: {
-            transportBdt,
-            hotelBdt,
-            foodBdt,
-            entryFeesBdt,
-            totalBdt,
-            perPersonBdt,
-            withinBudget: totalBdt <= config.budgetBdt,
-        },
+        costs: estimateTripCosts(config, totalDistanceKm, orderedDestinations),
         totalDistanceKm,
     };
 }

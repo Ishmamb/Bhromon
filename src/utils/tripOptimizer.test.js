@@ -56,3 +56,44 @@ test('free entry fees set by an administrator stay free in the trip planner', ()
     });
     assert.equal(trip.costs.entryFeesBdt, 0);
 });
+
+const exampleTrip = {
+    startLocation: 'Dhaka', startLat: 23.81, startLng: 90.41,
+    destinations: [{ id: '1', name: 'Test place', lat: 24.8, lng: 91.4, entryFeeBdt: 100 }],
+    days: 3, people: 2, budgetBdt: 30000, travelStyle: 'Standard', transportMode: 'Bus', optimize: false,
+};
+
+test('trip estimate includes local travel, overnight rooms and contingency', () => {
+    const { costs, totalDistanceKm } = generateItinerary(exampleTrip);
+    assert.equal(costs.hotelBdt, 4400);
+    assert.equal(costs.foodBdt, 4500);
+    assert.equal(costs.localTransportBdt, 1500);
+    assert.equal(costs.entryFeesBdt, 200);
+    assert.equal(costs.transportBdt, Math.round(totalDistanceKm * 4 * 2));
+    assert.equal(costs.contingencyBdt, Math.ceil(costs.subtotalBdt * 0.1));
+    assert.equal(costs.totalBdt, costs.subtotalBdt + costs.contingencyBdt);
+    assert.ok(costs.lowBdt <= costs.totalBdt && costs.totalBdt <= costs.highBdt);
+    assert.equal(costs.budgetDifferenceBdt, exampleTrip.budgetBdt - costs.totalBdt);
+});
+
+test('car cost accounts for passenger capacity and day trips have no hotel cost', () => {
+    const trip = (people) => generateItinerary({...exampleTrip, people, days: 1, transportMode: 'Car'}).costs;
+    assert.equal(trip(4).transportBdt, trip(1).transportBdt);
+    assert.ok(Math.abs(trip(5).transportBdt - 2 * trip(4).transportBdt) <= 1);
+    assert.equal(trip(5).assumptions.vehicles, 2);
+    assert.equal(trip(5).hotelBdt, 0);
+    assert.equal(trip(5).localTransportBdt, 0);
+});
+
+test('style, route allowance, and empty destination selection affect estimates correctly', () => {
+    const budget = generateItinerary({...exampleTrip, travelStyle: 'Budget'});
+    const standard = generateItinerary(exampleTrip);
+    const comfortable = generateItinerary({...exampleTrip, travelStyle: 'Comfortable'});
+    assert.ok(budget.costs.totalBdt < standard.costs.totalBdt);
+    assert.ok(standard.costs.totalBdt < comfortable.costs.totalBdt);
+    const { startLat, startLng, destinations: [stop] } = exampleTrip;
+    assert.ok(standard.totalDistanceKm > 2 * calculateDistanceKm(startLat, startLng, stop.lat, stop.lng));
+    const empty = generateItinerary({...exampleTrip, destinations: []});
+    assert.equal(empty.costs.totalBdt, 0);
+    assert.equal(empty.totalDistanceKm, 0);
+});
