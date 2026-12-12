@@ -145,6 +145,8 @@ model User {
   name String
   passwordHash String
   role String
+  isSuspended Boolean @default(false)
+  sessionVersion Int @default(0)
   preferredLang String
   savedDestinationIds Json
   savedFoodIds Json

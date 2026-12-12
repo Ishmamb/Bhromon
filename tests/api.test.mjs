@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
 import { spawn, execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { once } from 'node:events';
 import { setTimeout as wait } from 'node:timers/promises';
@@ -16,7 +16,7 @@ test('React REST API, registration, trip and bookmark persistence across restart
   const adminPassword = randomBytes(24).toString('hex');
   const registrationPassword = randomBytes(24).toString('hex');
   const env = {...process.env, DATABASE_URL: 'file:' + path.join(dir, 'test.sqlite'), PORT:'3197',
-    JWT_SECRET: randomBytes(32).toString('hex'),
+    JWT_SECRET: randomBytes(32).toString('hex'), BHROMON_UPLOAD_DIR: path.join(dir, 'uploads'),
     BHROMON_DEMO_TRAVELER_PASSWORD: travelerPassword,
     BHROMON_DEMO_ADMIN_PASSWORD: adminPassword};
   const base = 'http://127.0.0.1:' + env.PORT;
@@ -178,10 +178,69 @@ test('React REST API, registration, trip and bookmark persistence across restart
     assert.equal(overview.quizQuestions,undefined);
     assert.equal((await fetch(base+'/api/admin/articles',{method:'POST',headers:{Authorization:'Bearer '+admin.token,'Content-Type':'application/json'},body:JSON.stringify({title:'Retired'})})).status,404);
     assert.equal((await fetch(base+'/api/admin/foods',{method:'POST',headers:{Authorization:'Bearer '+admin.token,'Content-Type':'application/json'},body:JSON.stringify({name:'Old fruit',districtId:'dist-dhaka',type:'Fruits'})})).status,400);
+    assert.equal(typeof overview.trips, 'number');
+    assert.equal(overview.publishedDestinations + overview.drafts, overview.destinations);
+    const adminHeaders = { Authorization: 'Bearer ' + admin.token, 'Content-Type': 'application/json' };
+    const normalHeaders = { Authorization: 'Bearer ' + afterRestart.token, 'Content-Type': 'application/json' };
+    assert.equal((await fetch(base+'/api/admin/destinations',{headers:normalHeaders})).status,403);
+    assert.equal((await fetch(base+'/api/admin/users',{headers:normalHeaders})).status,403);
+    assert.equal((await fetch(base+'/api/admin/destinations',{method:'POST',headers:adminHeaders,body:JSON.stringify({name:'Invalid',districtId:'does-not-exist',category:'Nature'})})).status,400);
     const created = await request('/api/admin/destinations','POST',{name:'Test Place',districtId:'dist-dhaka',category:'Historical'},admin.token);
-    await request('/api/admin/destinations/'+created.id,'PATCH',{name:'Updated Place'},admin.token);
+    assert.ok(created.imageUrl.includes('photoContext='));
+    const photoBytes = readFileSync('public/images/places/dest-12.webp');
+    const uploadOptions = token => ({method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'image/webp'},body:photoBytes});
+    assert.equal((await fetch(base+'/api/admin/images',uploadOptions(afterRestart.token))).status,403);
+    assert.equal((await fetch(base+'/api/admin/images',{method:'POST',headers:{Authorization:'Bearer '+admin.token,'Content-Type':'image/webp'},body:'not an image'})).status,400);
+    const uploaded = await fetch(base+'/api/admin/images',uploadOptions(admin.token));
+    assert.equal(uploaded.status,201);
+    const { imageUrl } = await uploaded.json();
+    const imageResponse = await fetch(base+imageUrl);
+    assert.equal(imageResponse.status,200);
+    assert.equal(imageResponse.headers.get('content-type'),'image/webp');
+    assert.deepEqual(Buffer.from(await imageResponse.arrayBuffer()),photoBytes);
+    await request('/api/admin/destinations/'+created.id,'PATCH',{name:'Updated Place',description:'Updated info',entryFeeBdt:0,isPopular:true,isHiddenGem:true,imageUrl},admin.token);
+    const published = await request('/api/destinations/'+created.id);
+    assert.equal(published.name,'Updated Place');
+    assert.equal(published.entryFeeBdt,0);
+    assert.equal(published.isPopular,true);
+    assert.equal(published.imageUrl,imageUrl);
+    await request('/api/admin/destinations/'+created.id,'PATCH',{published:false},admin.token);
+    assert.equal((await fetch(base+'/api/destinations/'+created.id)).status,404);
+    assert.equal((await fetch(base+'/api/destinations?id='+created.id)).status,404);
+    assert.ok(!(await request('/api/destinations')).some(d=>d.id===created.id));
+    assert.ok((await request('/api/admin/destinations','GET',undefined,admin.token)).some(d=>d.id===created.id && d.published===false));
+    const food = await request('/api/admin/foods','POST',{name:'Test Food',districtId:'dist-dhaka',type:'Sweets'},admin.token);
+    await request('/api/admin/foods/'+food.id,'PATCH',{name:'Edited Food',description:'New description',type:'Traditional Products',imageUrl},admin.token);
+    assert.equal((await request('/api/foods?id='+food.id)).name,'Edited Food');
+    assert.equal((await fetch(base+'/api/admin/foods/'+food.id,{method:'PATCH',headers:adminHeaders,body:JSON.stringify({type:'Fruits'})})).status,400);
+    const adminUsers = await request('/api/admin/users','GET',undefined,admin.token);
+    assert.ok(adminUsers.every(u=>u.passwordHash===undefined && u.sessionVersion===undefined));
+    assert.equal((await fetch(base+'/api/admin/users/'+admin.user.id,{method:'PATCH',headers:adminHeaders,body:JSON.stringify({isSuspended:true})})).status,400);
+    assert.equal((await fetch(base+'/api/admin/users/'+registration.user.id,{method:'PATCH',headers:normalHeaders,body:JSON.stringify({role:'ADMIN'})})).status,403);
+    await request('/api/admin/users/'+registration.user.id,'PATCH',{isSuspended:true},admin.token);
+    assert.equal((await fetch(base+'/api/user/trips',{headers:normalHeaders})).status,401);
+    assert.equal((await fetch(base+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:'test@example.com',password:registrationPassword})})).status,403);
+    // Restart to verify persistence of edits, draft status, images, and suspended accounts.
+    await stop();
+    await start();
+    assert.ok((await request('/api/admin/destinations','GET',undefined,admin.token)).some(d=>d.id===created.id && !d.published && d.imageUrl===imageUrl));
+    assert.equal((await request('/api/foods?id='+food.id)).description,'New description');
+    assert.equal((await fetch(base+imageUrl)).status,200);
+    assert.ok((await request('/api/admin/users','GET',undefined,admin.token)).find(u=>u.id===registration.user.id).isSuspended);
+    await request('/api/admin/users/'+registration.user.id,'PATCH',{isSuspended:false,role:'ADMIN'},admin.token);
+    assert.equal((await fetch(base+'/api/admin/overview',{headers:normalHeaders})).status,403);
+    const promoted = await request('/api/auth/login','POST',{email:'test@example.com',password:registrationPassword});
+    assert.equal(promoted.user.role,'ADMIN');
+    assert.ok((await request('/api/admin/overview','GET',undefined,promoted.token)).admins >= 2);
+    await request('/api/admin/users/'+registration.user.id,'PATCH',{role:'USER'},admin.token);
+    assert.equal((await fetch(base+'/api/admin/overview',{headers:{Authorization:'Bearer '+promoted.token}})).status,403);
+    const reactivated = await request('/api/auth/login','POST',{email:'test@example.com',password:registrationPassword});
+    assert.equal(reactivated.user.role,'USER');
+    await request('/api/admin/destinations/'+created.id,'PATCH',{published:true},admin.token);
     assert.equal((await request('/api/destinations/'+created.id)).name,'Updated Place');
     await request('/api/admin/destinations/'+created.id,'DELETE',undefined,admin.token);
+    await request('/api/admin/foods/'+food.id,'DELETE',undefined,admin.token);
+    assert.equal((await fetch(base+'/api/foods?id='+food.id)).status,404);
   } finally {
     await stop();
     rmSync(dir,{recursive:true,force:true});

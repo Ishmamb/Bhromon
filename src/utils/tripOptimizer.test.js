@@ -47,3 +47,12 @@ test('calculateTravelStats computes visited districts and completed divisions', 
     assert.equal(stats.percentage, 67);
     assert.equal(stats.divisionsCompleted, 1);
 });
+
+test('free entry fees set by an administrator stay free in the trip planner', () => {
+    const trip = generateItinerary({
+        startLocation: 'Dhaka', startLat: 23.81, startLng: 90.41,
+        destinations: [{ id: 'free', name: 'Free place', lat: 23.8, lng: 90.4, entryFeeBdt: 0 }],
+        days: 1, people: 2, budgetBdt: 20000, travelStyle: 'Standard', transportMode: 'Bus', optimize: false,
+    });
+    assert.equal(trip.costs.entryFeesBdt, 0);
+});

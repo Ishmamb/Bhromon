@@ -8,7 +8,7 @@ import { TripPlannerPage } from './pages/TripPlannerPage.jsx';
 import { MapsPage } from './pages/MapsPage.jsx';
 import { FoodPage } from './pages/FoodPage.jsx';
 import { ProfilePage } from './pages/ProfilePage.jsx';
-import { AdminPage } from './pages/AdminPage.jsx';
+const AdminPage = React.lazy(() => import('./pages/AdminPage.jsx').then(module => ({ default: module.AdminPage })));
 export default function App() {
     const [page, setPage] = useState('home');
     const [paramId, setParamId] = useState('');
@@ -21,7 +21,6 @@ export default function App() {
     const [districts, setDistricts] = useState([]);
     const [destinations, setDestinations] = useState([]);
     const [foods, setFoods] = useState([]);
-    const [trains, setTrains] = useState([]);
     const [user, setUser] = useState(null);
     const [toast, setToast] = useState(null);
     const notify = useCallback((msg) => {
@@ -32,12 +31,11 @@ export default function App() {
     }, []);
     const loadAllData = useCallback(async () => {
         try {
-            const [divRes, distRes, destRes, foodRes, trainRes, meRes] = await Promise.all([
+            const [divRes, distRes, destRes, foodRes, meRes] = await Promise.all([
                 fetch('/api/divisions'),
                 fetch('/api/districts'),
                 fetch('/api/destinations'),
                 fetch('/api/foods'),
-                fetch('/api/trains'),
                 fetch('/api/auth/me'),
             ]);
             if (divRes.ok)
@@ -48,8 +46,6 @@ export default function App() {
                 setDestinations(await destRes.json());
             if (foodRes.ok)
                 setFoods(await foodRes.json());
-            if (trainRes.ok)
-                setTrains(await trainRes.json());
             if (meRes.ok) {
                 const me = await meRes.json();
                 setUser(me.user);
@@ -140,7 +136,7 @@ export default function App() {
                 setUser(u);
                 notify(`Welcome, ${u.name}!`);
             }} divisions={divisions} onToggleVisitedDistrict={handleToggleVisitedDistrict} onLogout={handleLogout} onNavigate={handleNavigate}/>)}
-        {page === 'admin' && (<AdminPage user={user} districts={districts} destinations={destinations} foods={foods} trains={trains} onRefreshData={loadAllData}/>)}
+        {page === 'admin' && (<React.Suspense fallback={<div className="page-shell py-12 text-sm text-slate-500">Loading admin dashboard…</div>}><AdminPage user={user} districts={districts} onRefreshData={loadAllData}/></React.Suspense>)}
       </main>
 
       {/* Quiet Footer */}

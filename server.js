@@ -1,10 +1,12 @@
 import 'dotenv/config';
-import { randomBytes } from 'node:crypto';
+import { randomBytes, randomUUID } from 'node:crypto';
 import express from 'express';
 import cookieParser from 'cookie-parser';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import path from 'path';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { AdminValidationError, destinationFields, foodFields, uploadedImageExtension } from './server/adminValidation.js';
 import * as XLSX from 'xlsx';
 import { db, initDb, saveDb } from './server/db.js';
 // Use a private configured secret, or an ephemeral random secret for local use.
@@ -12,7 +14,7 @@ const JWT_SECRET = process.env.JWT_SECRET || randomBytes(32).toString('hex');
 const production = process.argv.includes('--production') || process.env.NODE_ENV === 'production';
 const PORT = Number(process.env.PORT) || 3000;
 function sanitizeUser(u) {
-    const { passwordHash: _, visitedCountryCodes: _legacyCountries, ...rest } = u;
+    const { passwordHash: _, visitedCountryCodes: _legacyCountries, sessionVersion: _sessionVersion, ...rest } = u;
     return rest;
 }
 function attachUser(req, _res, next) {
@@ -21,7 +23,7 @@ function attachUser(req, _res, next) {
         try {
             const payload = jwt.verify(token, JWT_SECRET);
             const found = db.users.find((u) => u.id === payload.userId);
-            if (found)
+            if (found && !found.isSuspended && (payload.sessionVersion ?? 0) === (found.sessionVersion ?? 0))
                 req.user = found;
         }
         catch {
@@ -67,6 +69,8 @@ async function startServer() {
         }).catch(next);
     });
     app.use(attachUser);
+    const uploadDir = path.resolve(process.env.BHROMON_UPLOAD_DIR || 'public/images/admin-uploads');
+    app.use('/public/images/admin-uploads', express.static(uploadDir, { setHeaders: res => res.setHeader('X-Content-Type-Options', 'nosniff') }));
     app.use('/public', express.static(path.resolve(process.cwd(), 'public')));
     app.use('/src/assets', express.static(path.resolve(process.cwd(), 'src/assets')));
     function writeHandler(handler) {
@@ -92,6 +96,8 @@ async function startServer() {
             name: String(name).trim(),
             passwordHash: bcrypt.hashSync(String(password), 10),
             role: 'USER',
+            isSuspended: false,
+            sessionVersion: 0,
             preferredLang: 'en',
             savedDestinationIds: [],
             savedFoodIds: [],
@@ -101,7 +107,7 @@ async function startServer() {
         };
         db.users.push(newUser);
         await saveDb('users');
-        const token = jwt.sign({ userId: newUser.id }, JWT_SECRET, { expiresIn: '7d' });
+        const token = jwt.sign({ userId: newUser.id, sessionVersion: newUser.sessionVersion }, JWT_SECRET, { expiresIn: '7d' });
         res.cookie('bv_token', token, { httpOnly: true, sameSite: 'lax', maxAge: 7 * 86400 * 1000 });
         res.status(201).json({ user: sanitizeUser(newUser), token });
     }));
@@ -116,7 +122,11 @@ async function startServer() {
             res.status(401).json({ error: 'Invalid email or password' });
             return;
         }
-        const token = jwt.sign({ userId: found.id }, JWT_SECRET, { expiresIn: '7d' });
+        if (found.isSuspended) {
+            res.status(403).json({ error: 'This account is suspended. Contact an administrator.' });
+            return;
+        }
+        const token = jwt.sign({ userId: found.id, sessionVersion: found.sessionVersion ?? 0 }, JWT_SECRET, { expiresIn: '7d' });
         res.cookie('bv_token', token, { httpOnly: true, sameSite: 'lax', maxAge: 7 * 86400 * 1000 });
         res.json({ user: sanitizeUser(found), token });
     });
@@ -169,6 +179,7 @@ async function startServer() {
         const lower = raw.toLowerCase();
         const clean = lower.replace(/^dest-/, '').replace(/[^a-z0-9]/g, '');
         return db.destinations.find((d) => {
+            if (!d.published) return false;
             if (d.id === raw || d.id === `dest-${raw}`)
                 return true;
             if (d.id.toLowerCase() === lower || d.id.toLowerCase() === `dest-${lower}`)
@@ -456,103 +467,125 @@ async function startServer() {
         res.json({ ok: true });
     }));
     // --- ADMIN CRUD ---
+    function withDistrict(record) {
+        const district = db.districts.find(d => d.id === record.districtId);
+        return { ...record, districtName: district?.name || '', districtNameBn: district?.nameBn || '' };
+    }
+    function adminUser(user) {
+        return {
+            id: user.id, name: user.name, email: user.email, role: user.role,
+            isSuspended: Boolean(user.isSuspended),
+            tripCount: db.trips.filter(trip => trip.userId === user.id).length,
+            visitedCount: (user.visitedDistrictIds || []).length,
+        };
+    }
     app.get('/api/admin/overview', requireAdmin, (_req, res) => {
         res.json({
             districts: db.districts.length,
             destinations: db.destinations.length,
+            publishedDestinations: db.destinations.filter(d => d.published).length,
+            drafts: db.destinations.filter(d => !d.published).length,
             foods: db.foods.length,
             trains: db.trains.length,
             users: db.users.length,
+            activeUsers: db.users.filter(u => !u.isSuspended).length,
+            suspendedUsers: db.users.filter(u => u.isSuspended).length,
+            admins: db.users.filter(u => u.role === 'ADMIN' && !u.isSuspended).length,
+            trips: db.trips.length,
         });
     });
+    app.get('/api/admin/destinations', requireAdmin, (_req, res) => {
+        res.json(db.destinations.map(withDistrict));
+    });
+    app.get('/api/admin/foods', requireAdmin, (_req, res) => {
+        res.json(db.foods.map(withDistrict));
+    });
+    app.post('/api/admin/images', requireAdmin,
+        express.raw({ type: ['image/jpeg', 'image/png', 'image/webp'], limit: '5mb' }),
+        writeHandler(async (req, res) => {
+            const ext = uploadedImageExtension(req.get('Content-Type')?.split(';')[0], req.body);
+            if (!ext) {
+                res.status(400).json({ error: 'Choose a valid JPEG, PNG or WebP image (up to 5 MB).' });
+                return;
+            }
+            const filename = randomUUID() + '.' + ext;
+            await mkdir(uploadDir, { recursive: true });
+            await writeFile(path.join(uploadDir, filename), req.body, { flag: 'wx' });
+            res.status(201).json({ imageUrl: '/public/images/admin-uploads/' + filename });
+        }));
     app.post('/api/admin/destinations', requireAdmin, writeHandler(async (req, res) => {
-        const { name, nameBn, districtId, category, description, estimatedCostBdt, isPopular, isHiddenGem } = req.body;
-        if (!name || !districtId || !category) {
-            res.status(400).json({ error: 'Name, district, and category are required' });
-            return;
-        }
-        const dist = db.districts.find((d) => d.id === districtId);
+        const fields = destinationFields(req.body, db.districts, true);
+        const dist = db.districts.find(d => d.id === fields.districtId);
+        const fallback = dist.imageUrl || '/public/images/real/hero_bangladesh.jpg';
         const created = {
-            id: `dest-${Date.now()}`,
-            name: String(name),
-            nameBn: String(nameBn || name),
-            districtId: String(districtId),
-            category: String(category),
-            description: String(description || ''),
-            descriptionBn: String(description || ''),
-            lat: dist?.lat || 23.8103,
-            lng: dist?.lng || 90.4125,
-            imageUrl: dist?.imageUrl || '/public/images/real/hero_bangladesh.jpg',
+            id: 'dest-' + randomUUID(),
+            nameBn: fields.name,
+            description: '',
+            descriptionBn: fields.description || '',
+            lat: dist.lat,
+            lng: dist.lng,
+            imageUrl: fallback.includes('photoContext=') ? fallback : fallback + (fallback.includes('?') ? '&' : '?') + 'photoContext=district',
             bestTime: 'November to March',
-            estimatedCostBdt: Number(estimatedCostBdt) || 3500,
+            estimatedCostBdt: 3500,
             entryFeeBdt: 50,
-            nearbyHotels: 'Local Guesthouses',
-            nearbyRestaurants: 'Local Restaurants',
-            transportInfo: 'Bus or Train',
-            safetyNotes: 'Travel safely',
-            openingHours: '8:00 AM – 6:00 PM',
-            isPopular: Boolean(isPopular),
-            isHiddenGem: Boolean(isHiddenGem),
+            nearbyHotels: '',
+            nearbyRestaurants: '',
+            transportInfo: '',
+            safetyNotes: '',
+            openingHours: '',
+            isPopular: false,
+            isHiddenGem: false,
             published: true,
+            ...fields,
         };
+        if (!created.nameBn) created.nameBn = created.name;
         db.destinations.unshift(created);
         await saveDb('destinations');
-        res.status(201).json(created);
+        res.status(201).json(withDistrict(created));
     }));
     app.patch('/api/admin/destinations/:id', requireAdmin, writeHandler(async (req, res) => {
-        const dest = db.destinations.find((d) => d.id === req.params.id);
-        if (!dest) {
-            res.status(404).json({ error: 'Not found' });
-            return;
-        }
-        for (const key of Object.keys(dest)) {
-            if (key !== 'id' && Object.prototype.hasOwnProperty.call(req.body, key)) {
-                dest[key] = req.body[key];
-            }
-        }
+        const dest = db.destinations.find(d => d.id === req.params.id);
+        if (!dest) return res.status(404).json({ error: 'Destination not found' });
+        const fields = destinationFields(req.body, db.districts);
+        Object.assign(dest, fields);
         await saveDb('destinations');
-        res.json(dest);
+        res.json(withDistrict(dest));
     }));
     app.delete('/api/admin/destinations/:id', requireAdmin, writeHandler(async (req, res) => {
-        const idx = db.destinations.findIndex((d) => d.id === req.params.id);
-        if (idx === -1) {
-            res.status(404).json({ error: 'Not found' });
-            return;
-        }
+        const idx = db.destinations.findIndex(d => d.id === req.params.id);
+        if (idx === -1) return res.status(404).json({ error: 'Destination not found' });
         db.destinations.splice(idx, 1);
         await saveDb('destinations');
         res.json({ ok: true });
     }));
     app.post('/api/admin/foods', requireAdmin, writeHandler(async (req, res) => {
-        const { name, nameBn, type, districtId, description } = req.body;
-        const foodTypes = ['Famous Food', 'Sweets', 'Handicrafts', 'Traditional Products', 'Clothing'];
-        if (type != null && !foodTypes.includes(type)) {
-            res.status(400).json({ error: 'Invalid food or product type' });
-            return;
-        }
-        if (!name || !districtId) {
-            res.status(400).json({ error: 'Name and district required' });
-            return;
-        }
+        const fields = foodFields(req.body, db.districts, true);
         const created = {
-            id: `food-${Date.now()}`,
-            name: String(name),
-            nameBn: String(nameBn || name),
-            type: type || 'Famous Food',
-            districtId: String(districtId),
-            description: String(description || ''),
-            imageUrl: typeof req.body.imageUrl === 'string' ? req.body.imageUrl : '',
+            id: 'food-' + randomUUID(),
+            nameBn: fields.name,
+            type: 'Famous Food',
+            description: '',
+            imageUrl: '',
+            ...fields,
         };
+        if (!created.nameBn) created.nameBn = created.name;
         db.foods.unshift(created);
         await saveDb('foods');
-        res.status(201).json(created);
+        res.status(201).json(withDistrict(created));
+    }));
+    app.patch('/api/admin/foods/:id', requireAdmin, writeHandler(async (req, res) => {
+        const food = db.foods.find(f => f.id === req.params.id);
+        if (!food) return res.status(404).json({ error: 'Food or product not found' });
+        const fields = foodFields(req.body, db.districts);
+        Object.assign(food, fields);
+        await saveDb('foods');
+        res.json(withDistrict(food));
     }));
     app.delete('/api/admin/foods/:id', requireAdmin, writeHandler(async (req, res) => {
-        const idx = db.foods.findIndex((f) => f.id === req.params.id);
-        if (idx !== -1) {
-            db.foods.splice(idx, 1);
-            await saveDb('foods');
-        }
+        const idx = db.foods.findIndex(f => f.id === req.params.id);
+        if (idx === -1) return res.status(404).json({ error: 'Food or product not found' });
+        db.foods.splice(idx, 1);
+        await saveDb('foods');
         res.json({ ok: true });
     }));
     app.post('/api/admin/trains', requireAdmin, writeHandler(async (req, res) => {
@@ -588,12 +621,33 @@ async function startServer() {
         res.json({ ok: true });
     }));
     app.get('/api/admin/users', requireAdmin, (_req, res) => {
-        res.json(db.users.map(sanitizeUser));
+        res.json(db.users.map(adminUser));
     });
+    app.patch('/api/admin/users/:id', requireAdmin, writeHandler(async (req, res) => {
+        const target = db.users.find(u => u.id === req.params.id);
+        if (!target) return res.status(404).json({ error: 'User not found' });
+        if (target.id === req.user.id) return res.status(400).json({ error: 'You cannot change your own role or suspension status.' });
+        const { role, isSuspended } = req.body || {};
+        if (role !== undefined && !['USER', 'ADMIN'].includes(role)) return res.status(400).json({ error: 'Invalid role.' });
+        if (isSuspended !== undefined && typeof isSuspended !== 'boolean') return res.status(400).json({ error: 'Invalid suspension status.' });
+        const nextRole = role ?? target.role;
+        const nextSuspended = isSuspended ?? Boolean(target.isSuspended);
+        if (target.role === 'ADMIN' && !target.isSuspended && (nextRole !== 'ADMIN' || nextSuspended)
+            && db.users.filter(u => u.role === 'ADMIN' && !u.isSuspended).length <= 1) {
+            return res.status(400).json({ error: 'At least one active administrator must remain.' });
+        }
+        if (nextRole !== target.role || nextSuspended !== Boolean(target.isSuspended)) {
+            target.role = nextRole;
+            target.isSuspended = nextSuspended;
+            target.sessionVersion = (target.sessionVersion ?? 0) + 1;
+            await saveDb('users');
+        }
+        res.json(adminUser(target));
+    }));
     // --- EXCEL (.XLSX) EXPORT ENDPOINTS ---
     app.get('/api/export/destinations.xlsx', (_req, res) => {
         const wb = XLSX.utils.book_new();
-        const rows = db.destinations.map((d) => {
+        const rows = db.destinations.filter(d => d.published).map((d) => {
             const dist = db.districts.find((x) => x.id === d.districtId);
             return {
                 'ID': d.id,
@@ -688,7 +742,7 @@ async function startServer() {
     app.get('/api/export/catalog.xlsx', (_req, res) => {
         const wb = XLSX.utils.book_new();
         // Sheet 1: Destinations
-        const dRows = db.destinations.map((d) => {
+        const dRows = db.destinations.filter(d => d.published).map((d) => {
             const dist = db.districts.find((x) => x.id === d.districtId);
             return {
                 'ID': d.id,
@@ -754,9 +808,11 @@ async function startServer() {
         });
     }
     app.use((err, _req, res, _next) => {
+        if (res.headersSent) return;
+        if (err instanceof AdminValidationError) return res.status(400).json({ error: err.message });
+        if (err.status === 413) return res.status(413).json({ error: 'File or request is too large (image limit: 5 MB).' });
         console.error(err);
-        if (!res.headersSent)
-            res.status(500).json({ error: 'Request failed; no database change was committed.' });
+        res.status(500).json({ error: 'Request failed; no database change was committed.' });
     });
     app.listen(PORT, '0.0.0.0', () => {
         console.log(`BanglaVoyage server running on http://localhost:${PORT}`);

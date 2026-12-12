@@ -99,7 +99,7 @@ export function generateItinerary(config) {
     const rooms = Math.ceil(people / 2);
     const hotelBdt = Math.round(nights * rooms * 2200 * styleMultiplier);
     const foodBdt = Math.round(days * people * 750 * styleMultiplier);
-    const entryFeesBdt = orderedDestinations.reduce((sum, dest) => sum + (dest.entryFeeBdt || 50) * people, 0);
+    const entryFeesBdt = orderedDestinations.reduce((sum, dest) => sum + (dest.entryFeeBdt ?? 50) * people, 0);
     const totalBdt = transportBdt + hotelBdt + foodBdt + entryFeesBdt;
     const perPersonBdt = Math.round(totalBdt / people);
     return {
