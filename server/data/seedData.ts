@@ -87,7 +87,7 @@ export interface FoodProductRecord {
   id: string;
   name: string;
   nameBn: string;
-  type: 'Famous Food' | 'Sweets' | 'Fruits' | 'Handicrafts' | 'Traditional Products' | 'Clothing';
+  type: 'Famous Food' | 'Sweets' | 'Handicrafts' | 'Traditional Products' | 'Clothing';
   districtId: string;
   description: string;
   imageUrl: string;
@@ -680,7 +680,6 @@ export const FOOD_PRODUCTS: FoodProductRecord[] = [
   { id: 'food-2', name: 'Bogura Doi (Sweet Curd)', nameBn: 'বগুড়ার দই', type: 'Sweets', districtId: 'dist-bogura', description: 'Rich, caramelized earthen-pot yogurt famous across South Asia.', imageUrl: IMAGES.lalbagh },
   { id: 'food-3', name: 'Dhakai Jamdani Saree', nameBn: 'ঢাকাই জামদানি', type: 'Clothing', districtId: 'dist-narayanganj', description: 'UNESCO-recognized handloom muslin weave from Sonargaon & Rupganj.', imageUrl: IMAGES.lalbagh },
   { id: 'food-4', name: 'Sreemangal Seven-Layer Tea', nameBn: 'শ্রীমঙ্গলের সাত রঙের চা', type: 'Famous Food', districtId: 'dist-moulvibazar', description: 'Distinctive layered tea crafted with local tea leaves and spices.', imageUrl: IMAGES.heroTea },
-  { id: 'food-5', name: 'Rajshahi Fazli & Himsagar Mango', nameBn: 'রাজশাহীর আম', type: 'Fruits', districtId: 'dist-rajshahi', description: 'Sweetest summer mangoes grown in the Padma river basin.', imageUrl: IMAGES.heroTea },
   { id: 'food-6', name: 'Tangail Porabari Chamcham', nameBn: 'টাঙ্গাইলের পোড়াবাড়ির চমচম', type: 'Sweets', districtId: 'dist-tangail', description: 'Oval-shaped, mawa-coated traditional sweet with a centuries-old legacy.', imageUrl: IMAGES.lalbagh },
   { id: 'food-7', name: 'Natore Kachagolla', nameBn: 'নাটোরের কাঁচাগোল্লা', type: 'Sweets', districtId: 'dist-natore', description: 'Delicate, melt-in-mouth chhena sweet invented in Natore.', imageUrl: IMAGES.lalbagh },
   { id: 'food-8', name: 'Sundarbans Raw Honey', nameBn: 'সুন্দরবনের খাঁটি মধু', type: 'Traditional Products', districtId: 'dist-satkhira', description: 'Wildflower mangrove honey harvested by traditional Mawalis.', imageUrl: IMAGES.sundarbans },
@@ -692,8 +691,6 @@ export const FOOD_PRODUCTS: FoodProductRecord[] = [
   { id: 'food-14', name: 'Tangail Handloom Saree', nameBn: 'টাঙ্গাইল তাঁতের শাড়ি', type: 'Clothing', districtId: 'dist-tangail', description: 'Lightweight cotton and silk-blend handloom sarees.', imageUrl: IMAGES.lalbagh },
   { id: 'food-15', name: 'Jamalpur Nakshi Kantha', nameBn: 'জামালপুরের নকশী কাঁথা', type: 'Handicrafts', districtId: 'dist-jamalpur', description: 'Intricately embroidered traditional quilts.', imageUrl: IMAGES.heroTea },
   { id: 'food-16', name: 'Dinajpur Kataribhog Rice', nameBn: 'দিনাজপুরের কাটারিভোগ চাল', type: 'Traditional Products', districtId: 'dist-dinajpur', description: 'Aromatic fine-grain rice prized for pulao and payesh.', imageUrl: IMAGES.heroTea },
-  { id: 'food-17', name: 'Barishal Amra (Hog Plum)', nameBn: 'বরিশালের আমড়া', type: 'Fruits', districtId: 'dist-barishal', description: 'Crisp, tangy-sweet hog plums grown in southern orchards.', imageUrl: IMAGES.sundarbans },
-  { id: 'food-18', name: 'Pirojpur Guava', nameBn: 'পিরোজপুরের পেয়ারা', type: 'Fruits', districtId: 'dist-pirojpur', description: 'Fresh, crunchy guavas traded at floating markets.', imageUrl: IMAGES.sundarbans },
   { id: 'food-19', name: 'Khulna Chui Jhal', nameBn: 'খুলনার চুইঝাল', type: 'Famous Food', districtId: 'dist-khulna', description: 'Peppery, woody vine stem used to flavor mutton and beef.', imageUrl: IMAGES.sundarbans },
   { id: 'food-20', name: 'Jashore Khejur Gur (Date Molasses)', nameBn: 'যশোরের খেজুরের গুড়', type: 'Sweets', districtId: 'dist-jashore', description: 'Fragrant winter date palm jaggery used in pithas.', imageUrl: IMAGES.lalbagh },
   { id: 'food-21', name: 'Rangamati Chakma Handloom', nameBn: 'রাঙ্গামাটির কোমর তাঁতের কাপড়', type: 'Handicrafts', districtId: 'dist-rangamati', description: 'Vibrant geometric-patterned pinon-hadi textiles.', imageUrl: IMAGES.sajek },
@@ -701,8 +698,6 @@ export const FOOD_PRODUCTS: FoodProductRecord[] = [
   { id: 'food-23', name: 'Mymensingh Monda', nameBn: 'ময়মনসিংহের মুক্তাগাছার মণ্ডা', type: 'Sweets', districtId: 'dist-mymensingh', description: '200-year-old traditional milk sweet from Muktagacha.', imageUrl: IMAGES.lalbagh },
   { id: 'food-24', name: 'Netrokona Balish Mishti', nameBn: 'নেত্রকোণার বালিশ মিষ্টি', type: 'Sweets', districtId: 'dist-netrokona', description: 'Pillow-shaped giant sweetmeat coated in khoya.', imageUrl: IMAGES.sajek },
   { id: 'food-25', name: 'Brahmanbaria Taler Bora', nameBn: 'ব্রাহ্মণবাড়িয়ার তালের বড়া', type: 'Sweets', districtId: 'dist-brahmanbaria', description: 'Sweet palm-fruit fritters.', imageUrl: IMAGES.lalbagh },
-  { id: 'food-26', name: 'Narsingdi Lotkon', nameBn: 'নরসিংদীর লটকন', type: 'Fruits', districtId: 'dist-narsingdi', description: 'Juicy, sweet-tart Burmese grapes.', imageUrl: IMAGES.heroTea },
-  { id: 'food-27', name: 'Gazipur Jackfruit', nameBn: 'গাজীপুরের কাঁঠাল', type: 'Fruits', districtId: 'dist-gazipur', description: 'Bangladesh’s national fruit grown abundantly in Gazipur.', imageUrl: IMAGES.heroTea },
   { id: 'food-28', name: 'Rangpur Shatranji', nameBn: 'রংপুরের শতরঞ্জি', type: 'Handicrafts', districtId: 'dist-rangpur', description: 'GI-tagged handwoven cotton floor mats.', imageUrl: IMAGES.lalbagh },
   { id: 'food-29', name: 'Chapainawabganj Kalai Ruti', nameBn: 'চাঁপাইনবাবগঞ্জের কালাই রুটি', type: 'Famous Food', districtId: 'dist-chapainawabganj', description: 'Hearty black-gram flatbread served with spicy chili chutney.', imageUrl: IMAGES.lalbagh },
   { id: 'food-30', name: 'Bhola Buffalo Curd', nameBn: 'ভোলার মহিষের দই', type: 'Sweets', districtId: 'dist-bhola', description: 'Thick, creamy curd made from island buffalo milk.', imageUrl: IMAGES.coxsBazar },

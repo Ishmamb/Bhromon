@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Award, Bookmark, MapPin, Trash2, LogOut, CheckCircle2, Compass, Map, Utensils, Luggage, Search, ChevronRight, Plus, Target, Check } from 'lucide-react';
+import { Award, Bookmark, MapPin, Trash2, LogOut, CheckCircle2, Compass, Map, Utensils, Luggage, Search, ChevronRight, Plus, Target, Check, Lock } from 'lucide-react';
 import { User, Destination, FoodProduct, Trip, District, Division, Language } from '../types';
 import { PageRoute } from '../components/Navbar';
 import { SafeImage } from '../components/SafeImage';
@@ -210,10 +210,12 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
       && (visitFilter === 'all' || (visitFilter === 'visited' ? visited.has(d.id) : !visited.has(d.id)))
       && (!q || d.name.toLowerCase().includes(q) || d.nameBn.includes(q));
   });
-  const milestones = [1, 8, 32, 64].map((goal, i) => ({
-    goal, label: ['First District', 'Explorer', 'Halfway There', 'Bangladesh Explorer'][i],
-    earned: stats.visitedCount >= goal
-  }));
+  const milestones = [
+    {goal: 1, label: 'First District', card: 'border-orange-200 bg-orange-50 text-orange-900', icon: 'bg-orange-200 text-orange-800'},
+    {goal: 8, label: 'Explorer', card: 'border-slate-300 bg-slate-100 text-slate-800', icon: 'bg-slate-300 text-slate-800'},
+    {goal: 32, label: 'Halfway There', card: 'border-amber-300 bg-amber-50 text-amber-900', icon: 'bg-amber-200 text-amber-800'},
+    {goal: 64, label: 'Bangladesh Explorer', card: 'border-emerald-300 bg-emerald-50 text-emerald-900', icon: 'bg-emerald-200 text-emerald-800'},
+  ].map(m => ({...m, earned: stats.visitedCount >= m.goal}));
   const nextGoal = milestones.find(m => !m.earned);
   const initials = user.name.trim().split(/\s+/).slice(0,2).map(n => n[0]?.toUpperCase()).join('') || 'T';
   const stamps = [...user.passportStamps].sort((a,b) => b.stampedAt.localeCompare(a.stampedAt));
@@ -290,8 +292,8 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
         </section>
         <section className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
           <div className="flex items-center gap-2"><Award className="size-5 text-[#006A4E]" /><h2 className="text-lg font-bold">Travel milestones</h2></div>
-          <div className="grid grid-cols-2 gap-3">{milestones.map(m => <div key={m.goal} className={`rounded-xl p-3 border ${m.earned ? 'border-emerald-200 bg-emerald-50 text-[#006A4E]' : 'border-slate-200 bg-slate-50 text-slate-500'}`}>
-            <div className="flex items-center justify-between gap-2"><Target className="size-5" />{m.earned && <CheckCircle2 className="size-4" />}</div>
+          <div className="grid grid-cols-2 gap-3">{milestones.map(m => <div key={m.goal} className={`rounded-xl p-3 border ${m.card}`}>
+            <div className="flex items-center justify-between gap-2"><span className={`rounded-full p-2 ${m.icon}`}><Target className="size-5" /></span>{m.earned ? <CheckCircle2 className="size-4" aria-label="Earned" /> : <Lock className="size-4 opacity-60" aria-label="Locked" />}</div>
             <div className="text-xs font-bold mt-2">{m.label}</div><div className="text-[11px] mt-1">{m.goal} {m.goal === 1 ? 'district' : 'districts'} · {m.earned ? 'Earned' : 'Locked'}</div>
           </div>)}</div>
           <p className="text-xs text-slate-500">{nextGoal ? `Visit ${nextGoal.goal - stats.visitedCount} more to unlock ${nextGoal.label}.` : 'All milestones earned!'}</p>

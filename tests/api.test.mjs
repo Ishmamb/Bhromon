@@ -63,17 +63,18 @@ test('React REST API, registration, trip and bookmark persistence across restart
     assert.ok((await credits.text()).includes('Bhromon · Place photo credits'));
     assert.ok((await request('/api/trains')).length > 0);
     const foods = await request('/api/foods');
-    assert.equal(foods.length, 206);
+    assert.equal(foods.length, 138);
     assert.equal(new Set(foods.map(f=>f.districtId)).size, 64);
-    assert.equal(new Set(foods.map(f=>f.id)).size, 206);
+    assert.equal(new Set(foods.map(f=>f.id)).size, 138);
     for (const district of await request('/api/districts')) {
       const items = foods.filter(f=>f.districtId===district.id);
-      assert.ok(items.some(f=>f.type==='Fruits'));
+      assert.ok(items.every(f=>f.type!=='Fruits'));
       assert.ok(items.some(f=>['Famous Food','Sweets'].includes(f.type)));
       assert.ok(items.some(f=>['Traditional Products','Handicrafts','Clothing'].includes(f.type)));
     }
-    const filtered = await request('/api/foods?districtId=dist-dhaka&type=Fruits');
-    assert.ok(filtered.length && filtered.every(f=>f.districtId==='dist-dhaka' && f.type==='Fruits'));
+    const filtered = await request('/api/foods?districtId=dist-dhaka&type=Famous%20Food');
+    assert.ok(filtered.length && filtered.every(f=>f.districtId==='dist-dhaka' && f.type==='Famous Food'));
+    assert.deepEqual(await request('/api/foods?type=Fruits'), []);
     assert.ok((await request('/api/foods?q=ঢাকা')).some(f=>f.districtId==='dist-dhaka'));
     for (const url of new Set(foods.map(f=>f.imageUrl))) {
       const photo = await fetch(base + url);
@@ -129,22 +130,33 @@ test('React REST API, registration, trip and bookmark persistence across restart
     delete customFood.districtName; delete customFood.districtNameBn;
     await client.foodProduct.create({data:{...customFood,sortOrder:300,catalogId:null}});
     await client.catalogMigration.deleteMany();
+    await client.foodProduct.create({data:{...customFood,id:'old-fruit',name:'Old fruit',type:'Fruits',sortOrder:301,catalogId:null}});
+    await client.user.update({where:{id:registration.user.id},data:{savedFoodIds:['food-1','old-fruit']}});
     await client.$disconnect();
     await stop();
     await start();
     const login = await request('/api/auth/login','POST',{email:'test@example.com',password:registrationPassword});
     assert.ok(login.user.savedDestinationIds.includes(dests[0].id));
-    assert.ok(login.user.savedFoodIds.includes('food-1'));
+    assert.deepEqual(login.user.savedFoodIds,['food-1']);
     assert.deepEqual(login.user.visitedDistrictIds,['dist-sylhet']);
     assert.equal(login.user.passportStamps.length,1);
     assert.equal(login.user.visitedCountryCodes,undefined);
     const upgradedFoods = await request('/api/foods');
-    assert.equal(upgradedFoods.length,207);
+    assert.equal(upgradedFoods.length,139);
     assert.equal(upgradedFoods.find(f=>f.id==='food-1').imageUrl,foods.find(f=>f.id==='food-1').imageUrl);
     assert.equal(upgradedFoods.find(f=>f.id==='food-2').imageUrl,'/public/images/custom/doi.jpg');
     assert.ok(upgradedFoods.some(f=>f.id==='custom-food'));
-    await stop(); await start();
-    assert.equal((await request('/api/foods')).length,207);
+    await stop();
+    // Existing migrated catalogue: the retired category must still be removed.
+    const migratedClient = new PrismaClient({datasourceUrl:env.DATABASE_URL});
+    await migratedClient.foodProduct.create({data:{...customFood,id:'old-fruit',name:'Old fruit',type:'Fruits',sortOrder:301,catalogId:null}});
+    await migratedClient.user.update({where:{id:registration.user.id},data:{savedFoodIds:['food-1','old-fruit']}});
+    await migratedClient.$disconnect();
+    await start();
+    assert.equal((await request('/api/foods')).length,139);
+    const afterRestart = await request('/api/auth/login','POST',{email:'test@example.com',password:registrationPassword});
+    assert.deepEqual(afterRestart.user.savedFoodIds,['food-1']);
+    assert.equal((await fetch(base+'/api/user/saved-foods/old-fruit',{method:'POST',headers:{Authorization:'Bearer '+afterRestart.token}})).status,404);
     assert.equal((await request('/api/destinations/'+dests[0].id)).imageUrl,dests[0].imageUrl);
     assert.equal((await request('/api/districts/dist-dhaka')).imageUrl,dhaka.imageUrl);
     assert.equal((await request('/api/destinations/'+custom.id)).imageUrl,'/public/images/custom/my-photo.jpg');
@@ -152,6 +164,7 @@ test('React REST API, registration, trip and bookmark persistence across restart
     await request('/api/user/trips/'+trip.id,'DELETE',undefined,login.token);
     assert.equal((await request('/api/user/trips','GET',undefined,login.token)).length,0);
     const admin = await request('/api/auth/login','POST',{email:'admin@banglavoyage.com',password:adminPassword});
+    assert.equal((await fetch(base+'/api/admin/foods',{method:'POST',headers:{Authorization:'Bearer '+admin.token,'Content-Type':'application/json'},body:JSON.stringify({name:'Old fruit',districtId:'dist-dhaka',type:'Fruits'})})).status,400);
     const created = await request('/api/admin/destinations','POST',{name:'Test Place',districtId:'dist-dhaka',category:'Historical'},admin.token);
     await request('/api/admin/destinations/'+created.id,'PATCH',{name:'Updated Place'},admin.token);
     assert.equal((await request('/api/destinations/'+created.id)).name,'Updated Place');

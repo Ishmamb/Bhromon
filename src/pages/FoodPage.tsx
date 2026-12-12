@@ -14,7 +14,6 @@ const FOOD_TYPES = [
   'All',
   'Famous Food',
   'Sweets',
-  'Fruits',
   'Handicrafts',
   'Traditional Products',
   'Clothing',
@@ -54,7 +53,7 @@ export const FoodPage: React.FC<FoodPageProps> = ({ lang, foods, user, onToggleS
           {lang === 'bn' ? 'কোন জেলা কিসের জন্য বিখ্যাত?' : 'What is This District Famous For?'}
         </h1>
         <p className="text-sm text-slate-600 mt-1">
-          Explore foods, sweets, seasonal fruits and local products across all 64 districts. Regional examples are labeled separately from specialties.
+          Explore foods, sweets and local products across all 64 districts. Regional examples are labeled separately from specialties.
         </p>
       </div>
 
@@ -66,7 +65,7 @@ export const FoodPage: React.FC<FoodPageProps> = ({ lang, foods, user, onToggleS
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search food, fruit, product, or district..."
+            placeholder="Search food, product, or district..."
             className="w-full pl-10 pr-4 py-2 bg-white border border-slate-200 rounded-xl text-sm"
           />
         </div>

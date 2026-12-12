@@ -58,7 +58,7 @@ export interface FoodProduct {
   id: string;
   name: string;
   nameBn: string;
-  type: 'Famous Food' | 'Sweets' | 'Fruits' | 'Handicrafts' | 'Traditional Products' | 'Clothing';
+  type: 'Famous Food' | 'Sweets' | 'Handicrafts' | 'Traditional Products' | 'Clothing';
   districtId: string;
   districtName?: string;
   districtNameBn?: string;

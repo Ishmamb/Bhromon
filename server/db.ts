@@ -129,8 +129,8 @@ async function refreshPlacePhotos() {
   }, {timeout: 30000});
 }
 
-// Apply the 64-district food catalogue once per database. The 30 original
-// food IDs are retained, so existing bookmarks remain valid.
+// Apply the 64-district food catalogue once per database. Non-fruit IDs
+// remain unchanged, so their existing bookmarks remain valid.
 const FOOD_CATALOG_RELEASE = 'food-catalog-206-v1';
 type CatalogFood = FoodProductRecord & { previousImageUrl?: string };
 
@@ -154,6 +154,24 @@ async function refreshFoodCatalog() {
       });
     }
     await tx.catalogMigration.create({ data: { id: FOOD_CATALOG_RELEASE } });
+  }, { timeout: 30000 });
+}
+
+// Remove the retired fruit category even from databases that already applied
+// the original catalogue migration. Preserve all other items and bookmarks.
+async function removeFruitCatalog() {
+  await prisma.$transaction(async tx => {
+    const fruits = await tx.foodProduct.findMany({ where: { type: 'Fruits' }, select: { id: true } });
+    if (!fruits.length) return;
+    const removed = new Set(fruits.map(f => f.id));
+    for (const user of await tx.user.findMany({ select: { id: true, savedFoodIds: true } })) {
+      if (!Array.isArray(user.savedFoodIds)) continue;
+      const saved = user.savedFoodIds.filter(id => typeof id === 'string' && !removed.has(id));
+      if (saved.length !== user.savedFoodIds.length) {
+        await tx.user.update({ where: { id: user.id }, data: { savedFoodIds: saved } });
+      }
+    }
+    await tx.foodProduct.deleteMany({ where: { type: 'Fruits' } });
   }, { timeout: 30000 });
 }
 
@@ -183,6 +201,7 @@ export async function initDb() {
   }
   await refreshPlacePhotos();
   await refreshFoodCatalog();
+  await removeFruitCatalog();
   await reload();
 }
 

@@ -7627,17 +7627,6 @@
       "imageUrl": "/public/images/food-catalog/review-kacchi.webp"
     },
     {
-      "id": "local-dhaka-02",
-      "catalogId": "local-dhaka-02",
-      "name": "Litchi",
-      "nameBn": "লিচু",
-      "type": "Fruits",
-      "districtId": "dist-dhaka",
-      "description": "Seasonal fruit sold in the district's markets.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/litchi.webp?photoContext=item"
-    },
-    {
       "id": "local-dhaka-03",
       "catalogId": "local-dhaka-03",
       "name": "Dhakai Bakarkhani",
@@ -7671,17 +7660,6 @@
       "imageUrl": "/public/images/food-catalog/jackfruit.webp?photoContext=related"
     },
     {
-      "id": "food-27",
-      "catalogId": "local-gazipur-02",
-      "name": "Gazipur Jackfruit",
-      "nameBn": "গাজীপুরের কাঁঠাল",
-      "type": "Fruits",
-      "districtId": "dist-gazipur",
-      "description": "Jackfruit from the district's well-known jackfruit-growing belt.",
-      "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/jackfruit.webp?photoContext=item"
-    },
-    {
       "id": "local-gazipur-03",
       "catalogId": "local-gazipur-03",
       "name": "Nursery Saplings",
@@ -7702,17 +7680,6 @@
       "description": "Chicken and fragrant rice dish common in local celebrations.",
       "recognition": "Regional example",
       "imageUrl": "/public/images/food-catalog/review-morog-polao.webp?photoContext=item"
-    },
-    {
-      "id": "local-narayanganj-02",
-      "catalogId": "local-narayanganj-02",
-      "name": "Banana",
-      "nameBn": "কলা",
-      "type": "Fruits",
-      "districtId": "dist-narayanganj",
-      "description": "Everyday and seasonal banana varieties available in local markets.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/banana.webp?photoContext=item"
     },
     {
       "id": "food-3",
@@ -7748,17 +7715,6 @@
       "imageUrl": "/public/images/food-catalog/chamcham.webp"
     },
     {
-      "id": "local-tangail-02",
-      "catalogId": "local-tangail-02",
-      "name": "Madhupur Pineapple",
-      "nameBn": "মধুপুরের আনারস",
-      "type": "Fruits",
-      "districtId": "dist-tangail",
-      "description": "Pineapple from the Madhupur agricultural belt.",
-      "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/pineapple.webp?photoContext=item"
-    },
-    {
       "id": "food-14",
       "catalogId": "local-tangail-03",
       "name": "Tangail Handloom Saree",
@@ -7770,17 +7726,6 @@
       "imageUrl": "/public/images/food-catalog/tangail-saree.webp?photoContext=item"
     },
     {
-      "id": "local-tangail-04",
-      "catalogId": "local-tangail-04",
-      "name": "Madhupur Banana",
-      "nameBn": "মধুপুরের কলা",
-      "type": "Fruits",
-      "districtId": "dist-tangail",
-      "description": "Banana cultivated and marketed in Madhupur.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/banana.webp?photoContext=item"
-    },
-    {
       "id": "local-kishoreganj-01",
       "catalogId": "local-kishoreganj-01",
       "name": "Haor Freshwater Fish Curry",
@@ -7790,17 +7735,6 @@
       "description": "Seasonal fish dishes associated with the district's haor wetlands.",
       "recognition": "Specialty",
       "imageUrl": "/public/images/food-catalog/fish-curry.webp?photoContext=item"
-    },
-    {
-      "id": "local-kishoreganj-02",
-      "catalogId": "local-kishoreganj-02",
-      "name": "Banana",
-      "nameBn": "কলা",
-      "type": "Fruits",
-      "districtId": "dist-kishoreganj",
-      "description": "Fruit sold in the district's local bazaars.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/banana.webp?photoContext=item"
     },
     {
       "id": "local-kishoreganj-03",
@@ -7825,17 +7759,6 @@
       "imageUrl": "/public/images/food-catalog/pitha.webp?photoContext=related"
     },
     {
-      "id": "local-manikganj-02",
-      "catalogId": "local-manikganj-02",
-      "name": "Guava",
-      "nameBn": "পেয়ারা",
-      "type": "Fruits",
-      "districtId": "dist-manikganj",
-      "description": "Seasonal fruit available in local markets.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/guava.webp?photoContext=item"
-    },
-    {
       "id": "local-manikganj-03",
       "catalogId": "local-manikganj-03",
       "name": "Hazari Gur",
@@ -7856,17 +7779,6 @@
       "description": "Traditional sweet-shop products associated with Bhagyakul in Bikrampur.",
       "recognition": "Specialty",
       "imageUrl": "/public/images/food-catalog/milk-sweets.webp?photoContext=related"
-    },
-    {
-      "id": "local-munshiganj-02",
-      "catalogId": "local-munshiganj-02",
-      "name": "Guava",
-      "nameBn": "পেয়ারা",
-      "type": "Fruits",
-      "districtId": "dist-munshiganj",
-      "description": "Common seasonal market fruit.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/guava.webp?photoContext=item"
     },
     {
       "id": "local-munshiganj-03",
@@ -7891,17 +7803,6 @@
       "imageUrl": "/public/images/food-catalog/fish-curry.webp?photoContext=item"
     },
     {
-      "id": "food-26",
-      "catalogId": "local-narsingdi-02",
-      "name": "Narsingdi Lotkon",
-      "nameBn": "নরসিংদীর লটকন",
-      "type": "Fruits",
-      "districtId": "dist-narsingdi",
-      "description": "Burmese grape particularly associated with the district's orchards.",
-      "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/lotkon.webp?photoContext=item"
-    },
-    {
       "id": "local-narsingdi-03",
       "catalogId": "local-narsingdi-03",
       "name": "Baburhat Textile Products",
@@ -7922,17 +7823,6 @@
       "description": "Traditional winter cakes prepared with rice flour and molasses.",
       "recognition": "Regional example",
       "imageUrl": "/public/images/food-catalog/pitha.webp?photoContext=related"
-    },
-    {
-      "id": "local-faridpur-02",
-      "catalogId": "local-faridpur-02",
-      "name": "Mango",
-      "nameBn": "আম",
-      "type": "Fruits",
-      "districtId": "dist-faridpur",
-      "description": "Seasonal fruit available in local markets.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/mango.webp?photoContext=item"
     },
     {
       "id": "local-faridpur-03",
@@ -7957,17 +7847,6 @@
       "imageUrl": "/public/images/food-catalog/fish-curry.webp?photoContext=item"
     },
     {
-      "id": "local-gopalganj-02",
-      "catalogId": "local-gopalganj-02",
-      "name": "Coconut",
-      "nameBn": "নারকেল",
-      "type": "Fruits",
-      "districtId": "dist-gopalganj",
-      "description": "Coconut used in local cooking and sold in bazaars.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/review-coconut.webp?photoContext=item"
-    },
-    {
       "id": "local-gopalganj-03",
       "catalogId": "local-gopalganj-03",
       "name": "Bamboo Baskets",
@@ -7988,17 +7867,6 @@
       "description": "Soft milk-curd sweet sold by local confectioners.",
       "recognition": "Regional example",
       "imageUrl": "/public/images/food-catalog/rasgulla.webp?photoContext=item"
-    },
-    {
-      "id": "local-madaripur-02",
-      "catalogId": "local-madaripur-02",
-      "name": "Coconut",
-      "nameBn": "নারকেল",
-      "type": "Fruits",
-      "districtId": "dist-madaripur",
-      "description": "Common fruit and cooking ingredient in the district.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/review-coconut.webp?photoContext=item"
     },
     {
       "id": "local-madaripur-03",
@@ -8023,17 +7891,6 @@
       "imageUrl": "/public/images/food-catalog/chicken-curry.webp?photoContext=related"
     },
     {
-      "id": "local-rajbari-02",
-      "catalogId": "local-rajbari-02",
-      "name": "Papaya",
-      "nameBn": "পেঁপে",
-      "type": "Fruits",
-      "districtId": "dist-rajbari",
-      "description": "Fruit available through local growers and markets.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/review-papaya.webp?photoContext=item"
-    },
-    {
       "id": "local-rajbari-03",
       "catalogId": "local-rajbari-03",
       "name": "Date Palm Jaggery",
@@ -8056,17 +7913,6 @@
       "imageUrl": "/public/images/food-catalog/hilsa-curry.webp"
     },
     {
-      "id": "local-shariatpur-02",
-      "catalogId": "local-shariatpur-02",
-      "name": "Watermelon",
-      "nameBn": "তরমুজ",
-      "type": "Fruits",
-      "districtId": "dist-shariatpur",
-      "description": "Seasonal fruit sold in riverine and local markets.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/watermelon.webp?photoContext=item"
-    },
-    {
       "id": "local-shariatpur-03",
       "catalogId": "local-shariatpur-03",
       "name": "Paddy Rice",
@@ -8087,17 +7933,6 @@
       "description": "Spiced beef curry served at traditional mezban gatherings.",
       "recognition": "Specialty",
       "imageUrl": "/public/images/food-catalog/beef-curry.webp?photoContext=related"
-    },
-    {
-      "id": "local-chattogram-02",
-      "catalogId": "local-chattogram-02",
-      "name": "Chattogram Pineapple",
-      "nameBn": "চট্টগ্রামের আনারস",
-      "type": "Fruits",
-      "districtId": "dist-chattogram",
-      "description": "Seasonal pineapple available in the district and surrounding hill belt.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/pineapple.webp?photoContext=item"
     },
     {
       "id": "local-chattogram-03",
@@ -8133,17 +7968,6 @@
       "imageUrl": "/public/images/food-catalog/review-fried-fish.webp?photoContext=item"
     },
     {
-      "id": "local-cox-s-bazar-02",
-      "catalogId": "local-cox-s-bazar-02",
-      "name": "Coconut",
-      "nameBn": "নারকেল",
-      "type": "Fruits",
-      "districtId": "dist-cox-s-bazar",
-      "description": "Coconut and coconut water commonly sold in coastal markets.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/review-coconut.webp?photoContext=item"
-    },
-    {
       "id": "food-22",
       "catalogId": "local-cox-s-bazar-03",
       "name": "Cox’s Bazar Shutki",
@@ -8177,17 +8001,6 @@
       "imageUrl": "/public/images/food-catalog/bamboo-chicken.webp?photoContext=item"
     },
     {
-      "id": "local-rangamati-02",
-      "catalogId": "local-rangamati-02",
-      "name": "Hill Pineapple",
-      "nameBn": "পাহাড়ি আনারস",
-      "type": "Fruits",
-      "districtId": "dist-rangamati",
-      "description": "Pineapple grown in the hill tracts.",
-      "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/pineapple.webp?photoContext=item"
-    },
-    {
       "id": "food-21",
       "catalogId": "local-rangamati-03",
       "name": "Chakma Handloom",
@@ -8210,17 +8023,6 @@
       "imageUrl": "/public/images/food-catalog/bamboo-shoot.webp?photoContext=related"
     },
     {
-      "id": "local-bandarban-02",
-      "catalogId": "local-bandarban-02",
-      "name": "Hill Banana",
-      "nameBn": "পাহাড়ি কলা",
-      "type": "Fruits",
-      "districtId": "dist-bandarban",
-      "description": "Banana produced and sold by hill farmers.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/banana.webp?photoContext=item"
-    },
-    {
       "id": "local-bandarban-03",
       "catalogId": "local-bandarban-03",
       "name": "Bandarban Coffee",
@@ -8232,17 +8034,6 @@
       "imageUrl": "/public/images/food-catalog/coffee.webp?photoContext=item"
     },
     {
-      "id": "local-bandarban-04",
-      "catalogId": "local-bandarban-04",
-      "name": "Hill Orange",
-      "nameBn": "পাহাড়ি কমলা",
-      "type": "Fruits",
-      "districtId": "dist-bandarban",
-      "description": "Seasonal citrus grown in parts of the hill district.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/orange.webp?photoContext=item"
-    },
-    {
       "id": "local-khagrachhari-01",
       "catalogId": "local-khagrachhari-01",
       "name": "Bamboo Shoot and Local Vegetable Curry",
@@ -8252,17 +8043,6 @@
       "description": "Hill-Tracts vegetable dish associated with Indigenous food traditions.",
       "recognition": "Specialty",
       "imageUrl": "/public/images/food-catalog/bamboo-shoot.webp?photoContext=related"
-    },
-    {
-      "id": "local-khagrachhari-02",
-      "catalogId": "local-khagrachhari-02",
-      "name": "Hill Pineapple",
-      "nameBn": "পাহাড়ি আনারস",
-      "type": "Fruits",
-      "districtId": "dist-khagrachhari",
-      "description": "Seasonal pineapple from hill farms.",
-      "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/pineapple.webp?photoContext=item"
     },
     {
       "id": "local-khagrachhari-03",
@@ -8287,17 +8067,6 @@
       "imageUrl": "/public/images/food-catalog/roshmalai.webp?photoContext=item"
     },
     {
-      "id": "local-cumilla-02",
-      "catalogId": "local-cumilla-02",
-      "name": "Pineapple",
-      "nameBn": "আনারস",
-      "type": "Fruits",
-      "districtId": "dist-cumilla",
-      "description": "Seasonal fruit available in local markets.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/pineapple.webp?photoContext=item"
-    },
-    {
       "id": "local-cumilla-03",
       "catalogId": "local-cumilla-03",
       "name": "Cumilla Khadi",
@@ -8318,17 +8087,6 @@
       "description": "Traditional sweets associated with Khandal in Feni.",
       "recognition": "Specialty",
       "imageUrl": "/public/images/food-catalog/milk-sweets.webp?photoContext=related"
-    },
-    {
-      "id": "local-feni-02",
-      "catalogId": "local-feni-02",
-      "name": "Coconut",
-      "nameBn": "নারকেল",
-      "type": "Fruits",
-      "districtId": "dist-feni",
-      "description": "Coconut sold in district markets and used in sweets.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/review-coconut.webp?photoContext=item"
     },
     {
       "id": "local-feni-03",
@@ -8353,17 +8111,6 @@
       "imageUrl": "/public/images/food-catalog/pitha.webp?photoContext=related"
     },
     {
-      "id": "local-noakhali-02",
-      "catalogId": "local-noakhali-02",
-      "name": "Coconut",
-      "nameBn": "নারকেল",
-      "type": "Fruits",
-      "districtId": "dist-noakhali",
-      "description": "Fruit used widely in coastal homestead cooking.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/review-coconut.webp?photoContext=item"
-    },
-    {
       "id": "local-noakhali-03",
       "catalogId": "local-noakhali-03",
       "name": "Betel Nut",
@@ -8384,17 +8131,6 @@
       "description": "Traditional rice cakes with coconut filling.",
       "recognition": "Regional example",
       "imageUrl": "/public/images/food-catalog/coconut-pitha.webp?photoContext=related"
-    },
-    {
-      "id": "local-lakshmipur-02",
-      "catalogId": "local-lakshmipur-02",
-      "name": "Coconut",
-      "nameBn": "নারকেল",
-      "type": "Fruits",
-      "districtId": "dist-lakshmipur",
-      "description": "Notable homestead crop in the coastal district.",
-      "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/review-coconut.webp?photoContext=item"
     },
     {
       "id": "local-lakshmipur-03",
@@ -8419,17 +8155,6 @@
       "imageUrl": "/public/images/food-catalog/hilsa.webp?photoContext=item"
     },
     {
-      "id": "local-chandpur-02",
-      "catalogId": "local-chandpur-02",
-      "name": "Guava",
-      "nameBn": "পেয়ারা",
-      "type": "Fruits",
-      "districtId": "dist-chandpur",
-      "description": "Seasonal fruit sold in local bazaars.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/guava.webp?photoContext=item"
-    },
-    {
       "id": "local-chandpur-03",
       "catalogId": "local-chandpur-03",
       "name": "Dried River Fish",
@@ -8450,17 +8175,6 @@
       "description": "Small sugar-coated sweets made from milk curd and associated with Brahmanbaria.",
       "recognition": "Specialty",
       "imageUrl": "/public/images/food-catalog/chanamukhi.webp"
-    },
-    {
-      "id": "local-brahmanbaria-02",
-      "catalogId": "local-brahmanbaria-02",
-      "name": "Palmyra Fruit",
-      "nameBn": "তাল",
-      "type": "Fruits",
-      "districtId": "dist-brahmanbaria",
-      "description": "Seasonal fruit used in traditional cakes and fritters.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/palmyra.webp?photoContext=related"
     },
     {
       "id": "local-brahmanbaria-03",
@@ -8496,17 +8210,6 @@
       "imageUrl": "/public/images/food-catalog/beef-curry.webp?photoContext=related"
     },
     {
-      "id": "local-sylhet-02",
-      "catalogId": "local-sylhet-02",
-      "name": "Sylhet Shatkora",
-      "nameBn": "সিলেটের সাতকরা",
-      "type": "Fruits",
-      "districtId": "dist-sylhet",
-      "description": "Aromatic citrus used in Sylheti cooking.",
-      "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/shatkora.webp?photoContext=item"
-    },
-    {
       "id": "local-sylhet-03",
       "catalogId": "local-sylhet-03",
       "name": "Sylhet Tea",
@@ -8540,17 +8243,6 @@
       "imageUrl": "/public/images/food-catalog/seven-layer.webp"
     },
     {
-      "id": "local-moulvibazar-02",
-      "catalogId": "local-moulvibazar-02",
-      "name": "Sreemangal Pineapple",
-      "nameBn": "শ্রীমঙ্গলের আনারস",
-      "type": "Fruits",
-      "districtId": "dist-moulvibazar",
-      "description": "Pineapple from the surrounding agricultural and hill area.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/pineapple.webp?photoContext=item"
-    },
-    {
       "id": "local-moulvibazar-03",
       "catalogId": "local-moulvibazar-03",
       "name": "Sreemangal Tea Leaves",
@@ -8571,17 +8263,6 @@
       "description": "Mashed seasonal fish with spices and mustard oil.",
       "recognition": "Regional example",
       "imageUrl": "/public/images/food-catalog/bhorta.webp?photoContext=related"
-    },
-    {
-      "id": "local-sunamganj-02",
-      "catalogId": "local-sunamganj-02",
-      "name": "Jackfruit",
-      "nameBn": "কাঁঠাল",
-      "type": "Fruits",
-      "districtId": "dist-sunamganj",
-      "description": "Seasonal fruit sold in district markets.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/jackfruit.webp?photoContext=item"
     },
     {
       "id": "local-sunamganj-03",
@@ -8606,17 +8287,6 @@
       "imageUrl": "/public/images/food-catalog/fish-curry.webp?photoContext=item"
     },
     {
-      "id": "local-habiganj-02",
-      "catalogId": "local-habiganj-02",
-      "name": "Jackfruit",
-      "nameBn": "কাঁঠাল",
-      "type": "Fruits",
-      "districtId": "dist-habiganj",
-      "description": "Seasonal fruit available in the district.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/jackfruit.webp?photoContext=item"
-    },
-    {
       "id": "local-habiganj-03",
       "catalogId": "local-habiganj-03",
       "name": "Habiganj Tea",
@@ -8639,17 +8309,6 @@
       "imageUrl": "/public/images/food-catalog/coconut-pitha.webp?photoContext=related"
     },
     {
-      "id": "food-17",
-      "catalogId": "local-barishal-02",
-      "name": "Barishal Amra",
-      "nameBn": "বরিশালের আমড়া",
-      "type": "Fruits",
-      "districtId": "dist-barishal",
-      "description": "Hog plum widely associated with the southern region.",
-      "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/amra.webp?photoContext=item"
-    },
-    {
       "id": "local-barishal-03",
       "catalogId": "local-barishal-03",
       "name": "Betel Leaf",
@@ -8661,17 +8320,6 @@
       "imageUrl": "/public/images/food-catalog/betel-leaf.webp?photoContext=item"
     },
     {
-      "id": "local-barishal-04",
-      "catalogId": "local-barishal-04",
-      "name": "Guava",
-      "nameBn": "পেয়ারা",
-      "type": "Fruits",
-      "districtId": "dist-barishal",
-      "description": "Seasonal fruit from the southern fruit-growing region.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/guava.webp?photoContext=item"
-    },
-    {
       "id": "local-patuakhali-01",
       "catalogId": "local-patuakhali-01",
       "name": "Kuakata Sea Fish Fry",
@@ -8681,17 +8329,6 @@
       "description": "Fresh sea fish commonly served in Kuakata's coastal food stalls.",
       "recognition": "Specialty",
       "imageUrl": "/public/images/food-catalog/review-fried-fish.webp?photoContext=item"
-    },
-    {
-      "id": "local-patuakhali-02",
-      "catalogId": "local-patuakhali-02",
-      "name": "Watermelon",
-      "nameBn": "তরমুজ",
-      "type": "Fruits",
-      "districtId": "dist-patuakhali",
-      "description": "Seasonal watermelon associated with southern coastal farming.",
-      "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/watermelon.webp?photoContext=item"
     },
     {
       "id": "local-patuakhali-03",
@@ -8716,17 +8353,6 @@
       "imageUrl": "/public/images/food-catalog/curd.webp?photoContext=related"
     },
     {
-      "id": "local-bhola-02",
-      "catalogId": "local-bhola-02",
-      "name": "Watermelon",
-      "nameBn": "তরমুজ",
-      "type": "Fruits",
-      "districtId": "dist-bhola",
-      "description": "Seasonal fruit cultivated and sold in coastal areas.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/watermelon.webp?photoContext=item"
-    },
-    {
       "id": "local-bhola-03",
       "catalogId": "local-bhola-03",
       "name": "Buffalo Milk",
@@ -8747,17 +8373,6 @@
       "description": "Traditional rice-flour cake with coconut.",
       "recognition": "Regional example",
       "imageUrl": "/public/images/food-catalog/coconut-pitha.webp?photoContext=related"
-    },
-    {
-      "id": "food-18",
-      "catalogId": "local-pirojpur-02",
-      "name": "Swarupkathi Guava",
-      "nameBn": "স্বরূপকাঠির পেয়ারা",
-      "type": "Fruits",
-      "districtId": "dist-pirojpur",
-      "description": "Guava from the orchard and floating-market belt around Nesarabad.",
-      "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/guava.webp?photoContext=item"
     },
     {
       "id": "local-pirojpur-03",
@@ -8782,17 +8397,6 @@
       "imageUrl": "/public/images/food-catalog/guava.webp?photoContext=related"
     },
     {
-      "id": "local-jhalokati-02",
-      "catalogId": "local-jhalokati-02",
-      "name": "Bhimruli Guava",
-      "nameBn": "ভীমরুলির পেয়ারা",
-      "type": "Fruits",
-      "districtId": "dist-jhalokati",
-      "description": "Guava sold in and around the district's floating guava market.",
-      "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/guava.webp?photoContext=item"
-    },
-    {
       "id": "local-jhalokati-03",
       "catalogId": "local-jhalokati-03",
       "name": "Coconut Products",
@@ -8813,17 +8417,6 @@
       "description": "Hilsa cooked with spices in the southern coastal style.",
       "recognition": "Regional example",
       "imageUrl": "/public/images/food-catalog/hilsa-curry.webp"
-    },
-    {
-      "id": "local-barguna-02",
-      "catalogId": "local-barguna-02",
-      "name": "Watermelon",
-      "nameBn": "তরমুজ",
-      "type": "Fruits",
-      "districtId": "dist-barguna",
-      "description": "A seasonal crop of the southern coastal belt.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/watermelon.webp?photoContext=item"
     },
     {
       "id": "local-barguna-03",
@@ -8848,17 +8441,6 @@
       "imageUrl": "/public/images/food-catalog/beef-curry.webp?photoContext=related"
     },
     {
-      "id": "local-khulna-02",
-      "catalogId": "local-khulna-02",
-      "name": "Coconut",
-      "nameBn": "নারকেল",
-      "type": "Fruits",
-      "districtId": "dist-khulna",
-      "description": "Common homestead fruit and ingredient in the southwest.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/review-coconut.webp?photoContext=item"
-    },
-    {
       "id": "local-khulna-03",
       "catalogId": "local-khulna-03",
       "name": "Bagda Shrimp",
@@ -8881,17 +8463,6 @@
       "imageUrl": "/public/images/food-catalog/shrimp-curry.webp?photoContext=item"
     },
     {
-      "id": "local-bagerhat-02",
-      "catalogId": "local-bagerhat-02",
-      "name": "Coconut",
-      "nameBn": "নারকেল",
-      "type": "Fruits",
-      "districtId": "dist-bagerhat",
-      "description": "Coconut from homesteads and local markets.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/review-coconut.webp?photoContext=item"
-    },
-    {
       "id": "local-bagerhat-03",
       "catalogId": "local-bagerhat-03",
       "name": "Sundarbans Honey",
@@ -8912,17 +8483,6 @@
       "description": "Traditional milk-curd sweet associated with the district's sweet shops.",
       "recognition": "Specialty",
       "imageUrl": "/public/images/food-catalog/sandesh.webp?photoContext=item"
-    },
-    {
-      "id": "local-satkhira-02",
-      "catalogId": "local-satkhira-02",
-      "name": "Satkhira Mango",
-      "nameBn": "সাতক্ষীরার আম",
-      "type": "Fruits",
-      "districtId": "dist-satkhira",
-      "description": "Mango from the district's southwestern mango-growing belt.",
-      "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/mango.webp?photoContext=item"
     },
     {
       "id": "food-8",
@@ -8958,17 +8518,6 @@
       "imageUrl": "/public/images/food-catalog/milk-sweets.webp?photoContext=related"
     },
     {
-      "id": "local-jashore-02",
-      "catalogId": "local-jashore-02",
-      "name": "Mango",
-      "nameBn": "আম",
-      "type": "Fruits",
-      "districtId": "dist-jashore",
-      "description": "Seasonal mango sold in the district's local markets.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/mango.webp?photoContext=item"
-    },
-    {
       "id": "food-20",
       "catalogId": "local-jashore-03",
       "name": "Jashore Date Palm Jaggery",
@@ -9002,17 +8551,6 @@
       "imageUrl": "/public/images/food-catalog/milk-sweets.webp?photoContext=related"
     },
     {
-      "id": "local-kushtia-02",
-      "catalogId": "local-kushtia-02",
-      "name": "Mango",
-      "nameBn": "আম",
-      "type": "Fruits",
-      "districtId": "dist-kushtia",
-      "description": "Seasonal fruit available in the district.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/mango.webp?photoContext=item"
-    },
-    {
       "id": "local-kushtia-03",
       "catalogId": "local-kushtia-03",
       "name": "Rice and Paddy",
@@ -9033,17 +8571,6 @@
       "description": "Rice-flour cakes commonly made with molasses in winter.",
       "recognition": "Regional example",
       "imageUrl": "/public/images/food-catalog/pitha.webp?photoContext=related"
-    },
-    {
-      "id": "local-jhenaidah-02",
-      "catalogId": "local-jhenaidah-02",
-      "name": "Banana",
-      "nameBn": "কলা",
-      "type": "Fruits",
-      "districtId": "dist-jhenaidah",
-      "description": "Fruit cultivated and traded in the agricultural region.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/banana.webp?photoContext=item"
     },
     {
       "id": "local-jhenaidah-03",
@@ -9068,17 +8595,6 @@
       "imageUrl": "/public/images/food-catalog/fish-curry.webp?photoContext=item"
     },
     {
-      "id": "local-magura-02",
-      "catalogId": "local-magura-02",
-      "name": "Papaya",
-      "nameBn": "পেঁপে",
-      "type": "Fruits",
-      "districtId": "dist-magura",
-      "description": "Fruit available from homestead gardens and local markets.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/review-papaya.webp?photoContext=item"
-    },
-    {
       "id": "local-magura-03",
       "catalogId": "local-magura-03",
       "name": "Jute Fibre",
@@ -9099,17 +8615,6 @@
       "description": "Milk-curd sweets sold by local confectioners.",
       "recognition": "Regional example",
       "imageUrl": "/public/images/food-catalog/pera-sandesh.webp?photoContext=item"
-    },
-    {
-      "id": "local-narail-02",
-      "catalogId": "local-narail-02",
-      "name": "Guava",
-      "nameBn": "পেয়ারা",
-      "type": "Fruits",
-      "districtId": "dist-narail",
-      "description": "Seasonal fruit sold in district markets.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/guava.webp?photoContext=item"
     },
     {
       "id": "local-narail-03",
@@ -9134,17 +8639,6 @@
       "imageUrl": "/public/images/food-catalog/pitha.webp?photoContext=related"
     },
     {
-      "id": "local-chuadanga-02",
-      "catalogId": "local-chuadanga-02",
-      "name": "Mango",
-      "nameBn": "আম",
-      "type": "Fruits",
-      "districtId": "dist-chuadanga",
-      "description": "Seasonal fruit sold in the district.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/mango.webp?photoContext=item"
-    },
-    {
       "id": "local-chuadanga-03",
       "catalogId": "local-chuadanga-03",
       "name": "Date Palm Jaggery",
@@ -9165,17 +8659,6 @@
       "description": "Traditional dry milk-based sweet associated with Meherpur.",
       "recognition": "Specialty",
       "imageUrl": "/public/images/food-catalog/milk-sweets.webp?photoContext=related"
-    },
-    {
-      "id": "local-meherpur-02",
-      "catalogId": "local-meherpur-02",
-      "name": "Mango",
-      "nameBn": "আম",
-      "type": "Fruits",
-      "districtId": "dist-meherpur",
-      "description": "Seasonal mango from local orchards and markets.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/mango.webp?photoContext=item"
     },
     {
       "id": "local-meherpur-03",
@@ -9211,17 +8694,6 @@
       "imageUrl": "/public/images/food-catalog/pitha.webp?photoContext=related"
     },
     {
-      "id": "food-5",
-      "catalogId": "local-rajshahi-02",
-      "name": "Rajshahi Fazli and Himsagar Mango",
-      "nameBn": "রাজশাহীর ফজলি ও হিমসাগর আম",
-      "type": "Fruits",
-      "districtId": "dist-rajshahi",
-      "description": "Mango varieties associated with the famous northwestern mango belt.",
-      "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/review-mango-fazli.webp?photoContext=item"
-    },
-    {
       "id": "food-13",
       "catalogId": "local-rajshahi-03",
       "name": "Rajshahi Silk",
@@ -9242,17 +8714,6 @@
       "description": "Sweetened set curd traditionally sold in earthen pots.",
       "recognition": "Specialty",
       "imageUrl": "/public/images/food-catalog/bogura-doi.webp"
-    },
-    {
-      "id": "local-bogura-02",
-      "catalogId": "local-bogura-02",
-      "name": "Mango",
-      "nameBn": "আম",
-      "type": "Fruits",
-      "districtId": "dist-bogura",
-      "description": "Seasonal fruit available in local bazaars.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/mango.webp?photoContext=item"
     },
     {
       "id": "local-bogura-03",
@@ -9277,17 +8738,6 @@
       "imageUrl": "/public/images/food-catalog/pera-sandesh.webp?photoContext=item"
     },
     {
-      "id": "local-naogaon-02",
-      "catalogId": "local-naogaon-02",
-      "name": "Naogaon Mango",
-      "nameBn": "নওগাঁর আম",
-      "type": "Fruits",
-      "districtId": "dist-naogaon",
-      "description": "Mango from the district's expanding orchard belt, including Sapahar.",
-      "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/mango.webp?photoContext=item"
-    },
-    {
       "id": "local-naogaon-03",
       "catalogId": "local-naogaon-03",
       "name": "Naogaon Rice",
@@ -9308,17 +8758,6 @@
       "description": "Soft fresh milk-curd sweet traditionally associated with Natore.",
       "recognition": "Specialty",
       "imageUrl": "/public/images/food-catalog/sandesh.webp?photoContext=related"
-    },
-    {
-      "id": "local-natore-02",
-      "catalogId": "local-natore-02",
-      "name": "Mango",
-      "nameBn": "আম",
-      "type": "Fruits",
-      "districtId": "dist-natore",
-      "description": "Seasonal fruit marketed in the Rajshahi region.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/mango.webp?photoContext=item"
     },
     {
       "id": "local-natore-03",
@@ -9343,17 +8782,6 @@
       "imageUrl": "/public/images/food-catalog/pitha.webp?photoContext=related"
     },
     {
-      "id": "local-chapainawabganj-02",
-      "catalogId": "local-chapainawabganj-02",
-      "name": "Khirshapat Mango",
-      "nameBn": "ক্ষীরশাপাত আম",
-      "type": "Fruits",
-      "districtId": "dist-chapainawabganj",
-      "description": "Sweet mango variety associated with Chapainawabganj.",
-      "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/mango.webp?photoContext=related"
-    },
-    {
       "id": "local-chapainawabganj-03",
       "catalogId": "local-chapainawabganj-03",
       "name": "Nakshi Kantha",
@@ -9365,17 +8793,6 @@
       "imageUrl": "/public/images/food-catalog/nakshi.webp"
     },
     {
-      "id": "local-chapainawabganj-04",
-      "catalogId": "local-chapainawabganj-04",
-      "name": "Langra and Fazli Mango",
-      "nameBn": "ল্যাংড়া ও ফজলি আম",
-      "type": "Fruits",
-      "districtId": "dist-chapainawabganj",
-      "description": "Famous mango varieties from the northwestern orchard belt.",
-      "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/langra.webp?photoContext=item"
-    },
-    {
       "id": "local-pabna-01",
       "catalogId": "local-pabna-01",
       "name": "Milk Curd",
@@ -9385,17 +8802,6 @@
       "description": "Dairy-based sweet or plain curd from a milk-producing district.",
       "recognition": "Regional example",
       "imageUrl": "/public/images/food-catalog/curd.webp?photoContext=item"
-    },
-    {
-      "id": "local-pabna-02",
-      "catalogId": "local-pabna-02",
-      "name": "Litchi",
-      "nameBn": "লিচু",
-      "type": "Fruits",
-      "districtId": "dist-pabna",
-      "description": "Seasonal fruit from local orchards and markets.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/litchi.webp?photoContext=item"
     },
     {
       "id": "local-pabna-03",
@@ -9418,17 +8824,6 @@
       "description": "Traditional sweet rice pudding made with locally available milk.",
       "recognition": "Regional example",
       "imageUrl": "/public/images/food-catalog/payesh.webp?photoContext=item"
-    },
-    {
-      "id": "local-sirajganj-02",
-      "catalogId": "local-sirajganj-02",
-      "name": "Banana",
-      "nameBn": "কলা",
-      "type": "Fruits",
-      "districtId": "dist-sirajganj",
-      "description": "Fruit sold in local markets.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/banana.webp?photoContext=item"
     },
     {
       "id": "local-sirajganj-03",
@@ -9464,17 +8859,6 @@
       "imageUrl": "/public/images/food-catalog/pitha.webp?photoContext=related"
     },
     {
-      "id": "local-joypurhat-02",
-      "catalogId": "local-joypurhat-02",
-      "name": "Mango",
-      "nameBn": "আম",
-      "type": "Fruits",
-      "districtId": "dist-joypurhat",
-      "description": "Seasonal mango sold in district markets.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/mango.webp?photoContext=item"
-    },
-    {
       "id": "local-joypurhat-03",
       "catalogId": "local-joypurhat-03",
       "name": "Potatoes",
@@ -9495,17 +8879,6 @@
       "description": "Traditional northern fermented-fish preparation.",
       "recognition": "Specialty",
       "imageUrl": "/public/images/food-catalog/review-dried-fish.webp?photoContext=related"
-    },
-    {
-      "id": "local-rangpur-02",
-      "catalogId": "local-rangpur-02",
-      "name": "Haribhanga Mango",
-      "nameBn": "হাড়িভাঙ্গা আম",
-      "type": "Fruits",
-      "districtId": "dist-rangpur",
-      "description": "Mango variety strongly associated with Rangpur.",
-      "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/mango.webp?photoContext=related"
     },
     {
       "id": "food-28",
@@ -9530,17 +8903,6 @@
       "imageUrl": "/public/images/food-catalog/polao.webp?photoContext=related"
     },
     {
-      "id": "local-dinajpur-02",
-      "catalogId": "local-dinajpur-02",
-      "name": "Dinajpur Litchi",
-      "nameBn": "দিনাজপুরের লিচু",
-      "type": "Fruits",
-      "districtId": "dist-dinajpur",
-      "description": "Litchi grown in the district's renowned orchard belt.",
-      "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/litchi.webp?photoContext=item"
-    },
-    {
       "id": "food-16",
       "catalogId": "local-dinajpur-03",
       "name": "Kataribhog Rice",
@@ -9561,17 +8923,6 @@
       "description": "Tea served alongside traditional seasonal cakes.",
       "recognition": "Regional example",
       "imageUrl": "/public/images/food-catalog/pitha.webp?photoContext=related"
-    },
-    {
-      "id": "local-panchagarh-02",
-      "catalogId": "local-panchagarh-02",
-      "name": "Orange",
-      "nameBn": "কমলা",
-      "type": "Fruits",
-      "districtId": "dist-panchagarh",
-      "description": "Seasonal citrus from parts of the northern farming area.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/orange.webp?photoContext=item"
     },
     {
       "id": "local-panchagarh-03",
@@ -9596,17 +8947,6 @@
       "imageUrl": "/public/images/food-catalog/pitha.webp?photoContext=related"
     },
     {
-      "id": "local-thakurgaon-02",
-      "catalogId": "local-thakurgaon-02",
-      "name": "Surjapuri Mango",
-      "nameBn": "সূর্যপুরী আম",
-      "type": "Fruits",
-      "districtId": "dist-thakurgaon",
-      "description": "Mango variety associated with the northern district.",
-      "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/mango.webp?photoContext=related"
-    },
-    {
       "id": "local-thakurgaon-03",
       "catalogId": "local-thakurgaon-03",
       "name": "Paddy Rice",
@@ -9627,17 +8967,6 @@
       "description": "Northern-style fish paste mixed with chilli and other seasonings.",
       "recognition": "Regional example",
       "imageUrl": "/public/images/food-catalog/review-dried-fish.webp?photoContext=related"
-    },
-    {
-      "id": "local-nilphamari-02",
-      "catalogId": "local-nilphamari-02",
-      "name": "Banana",
-      "nameBn": "কলা",
-      "type": "Fruits",
-      "districtId": "dist-nilphamari",
-      "description": "Fruit available from local markets and growers.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/banana.webp?photoContext=item"
     },
     {
       "id": "local-nilphamari-03",
@@ -9662,17 +8991,6 @@
       "imageUrl": "/public/images/food-catalog/review-dried-fish.webp?photoContext=related"
     },
     {
-      "id": "local-lalmonirhat-02",
-      "catalogId": "local-lalmonirhat-02",
-      "name": "Watermelon",
-      "nameBn": "তরমুজ",
-      "type": "Fruits",
-      "districtId": "dist-lalmonirhat",
-      "description": "Seasonal fruit available in riverine markets.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/watermelon.webp?photoContext=item"
-    },
-    {
       "id": "local-lalmonirhat-03",
       "catalogId": "local-lalmonirhat-03",
       "name": "Jute Fibre",
@@ -9693,17 +9011,6 @@
       "description": "Seasonal fish dishes associated with the district's many rivers.",
       "recognition": "Regional example",
       "imageUrl": "/public/images/food-catalog/fish-curry.webp?photoContext=item"
-    },
-    {
-      "id": "local-kurigram-02",
-      "catalogId": "local-kurigram-02",
-      "name": "Char Watermelon",
-      "nameBn": "চরের তরমুজ",
-      "type": "Fruits",
-      "districtId": "dist-kurigram",
-      "description": "Seasonal fruit grown in suitable river-char areas.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/watermelon.webp?photoContext=item"
     },
     {
       "id": "local-kurigram-03",
@@ -9728,17 +9035,6 @@
       "imageUrl": "/public/images/food-catalog/milk-sweets.webp?photoContext=related"
     },
     {
-      "id": "local-gaibandha-02",
-      "catalogId": "local-gaibandha-02",
-      "name": "Banana",
-      "nameBn": "কলা",
-      "type": "Fruits",
-      "districtId": "dist-gaibandha",
-      "description": "Seasonal fruit sold in local markets.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/banana.webp?photoContext=item"
-    },
-    {
       "id": "local-gaibandha-03",
       "catalogId": "local-gaibandha-03",
       "name": "River-Char Maize",
@@ -9759,17 +9055,6 @@
       "description": "Traditional milk-based sweet associated with Muktagachha.",
       "recognition": "Specialty",
       "imageUrl": "/public/images/food-catalog/milk-sweets.webp?photoContext=related"
-    },
-    {
-      "id": "local-mymensingh-02",
-      "catalogId": "local-mymensingh-02",
-      "name": "Jackfruit",
-      "nameBn": "কাঁঠাল",
-      "type": "Fruits",
-      "districtId": "dist-mymensingh",
-      "description": "Seasonal fruit found in local markets.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/jackfruit.webp?photoContext=item"
     },
     {
       "id": "local-mymensingh-03",
@@ -9794,17 +9079,6 @@
       "imageUrl": "/public/images/food-catalog/milk-sweets.webp?photoContext=related"
     },
     {
-      "id": "local-netrokona-02",
-      "catalogId": "local-netrokona-02",
-      "name": "Jackfruit",
-      "nameBn": "কাঁঠাল",
-      "type": "Fruits",
-      "districtId": "dist-netrokona",
-      "description": "Seasonal fruit available in the district.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/jackfruit.webp?photoContext=item"
-    },
-    {
       "id": "local-netrokona-03",
       "catalogId": "local-netrokona-03",
       "name": "Haor Boro Rice",
@@ -9827,17 +9101,6 @@
       "imageUrl": "/public/images/food-catalog/payesh.webp?photoContext=related"
     },
     {
-      "id": "local-sherpur-02",
-      "catalogId": "local-sherpur-02",
-      "name": "Pineapple",
-      "nameBn": "আনারস",
-      "type": "Fruits",
-      "districtId": "dist-sherpur",
-      "description": "Seasonal fruit sold in local and hill-border markets.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/pineapple.webp?photoContext=item"
-    },
-    {
       "id": "local-sherpur-03",
       "catalogId": "local-sherpur-03",
       "name": "Tulshimala Rice",
@@ -9858,17 +9121,6 @@
       "description": "Traditional thick meat and rice-flour preparation associated with Jamalpur.",
       "recognition": "Specialty",
       "imageUrl": "/public/images/food-catalog/beef-curry.webp?photoContext=related"
-    },
-    {
-      "id": "local-jamalpur-02",
-      "catalogId": "local-jamalpur-02",
-      "name": "Banana",
-      "nameBn": "কলা",
-      "type": "Fruits",
-      "districtId": "dist-jamalpur",
-      "description": "Fruit cultivated and traded in local agricultural markets.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/banana.webp?photoContext=item"
     },
     {
       "id": "food-15",

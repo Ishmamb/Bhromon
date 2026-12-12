@@ -260,7 +260,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                 onChange={(e) => setFoodType(e.target.value)}
                 className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-white"
               >
-                {['Famous Food', 'Sweets', 'Fruits', 'Handicrafts', 'Clothing'].map((t) => (
+                {['Famous Food', 'Sweets', 'Handicrafts', 'Traditional Products', 'Clothing'].map((t) => (
                   <option key={t} value={t}>
                     {t}
                   </option>

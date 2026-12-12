@@ -463,6 +463,7 @@ async function startServer() {
 
   app.post('/api/user/saved-foods/:id', requireAuth, writeHandler(async (req: AuthRequest, res: Response) => {
     const id = req.params.id;
+    if (!db.foods.some(f => f.id === id)) { res.status(404).json({ error: 'Food or product not found' }); return; }
     const idx = req.user!.savedFoodIds.indexOf(id);
     if (idx >= 0) {
       req.user!.savedFoodIds.splice(idx, 1);
@@ -618,6 +619,11 @@ async function startServer() {
 
   app.post('/api/admin/foods', requireAdmin, writeHandler(async (req: Request, res: Response) => {
     const { name, nameBn, type, districtId, description } = req.body;
+    const foodTypes = ['Famous Food', 'Sweets', 'Handicrafts', 'Traditional Products', 'Clothing'];
+    if (type != null && !foodTypes.includes(type)) {
+      res.status(400).json({ error: 'Invalid food or product type' });
+      return;
+    }
     if (!name || !districtId) {
       res.status(400).json({ error: 'Name and district required' });
       return;
