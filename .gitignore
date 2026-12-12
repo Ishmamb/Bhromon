@@ -8,3 +8,5 @@ coverage/
 !.env.example
 
 prisma/*.sqlite*
+
+src/cloudinary-images.json.tmp

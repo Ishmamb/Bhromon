@@ -5,6 +5,9 @@ import cookieParser from 'cookie-parser';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import path from 'path';
+import fs from 'node:fs';
+import imageManifest from './src/cloudinary-images.json' with { type: 'json' };
+import { getCloudinaryImage } from './src/utils/cloudinaryImages.js';
 import * as XLSX from 'xlsx';
 import { db, initDb, saveDb } from './server/db.js';
 // Use a private configured secret, or an ephemeral random secret for local use.
@@ -67,6 +70,15 @@ async function startServer() {
         }).catch(next);
     });
     app.use(attachUser);
+    // Preserve existing photo URLs if verified originals have been offloaded.
+    // When a local copy is present it remains an offline fallback.
+    app.get(['/public/images/*', '/src/assets/images/*'], (req, res, next) => {
+        const optimized = getCloudinaryImage(req.path, imageManifest);
+        if (optimized && !fs.existsSync(path.resolve(process.cwd(), '.' + req.path))) {
+            return res.redirect(302, optimized.src);
+        }
+        next();
+    });
     app.use('/public', express.static(path.resolve(process.cwd(), 'public')));
     app.use('/src/assets', express.static(path.resolve(process.cwd(), 'src/assets')));
     function writeHandler(handler) {
