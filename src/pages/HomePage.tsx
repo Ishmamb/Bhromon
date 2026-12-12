@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Search, MapPin, Compass, Calendar, Train, Map, Award, ArrowRight } from 'lucide-react';
-import { Destination, FoodProduct, Article, Language } from '../types';
+import { Search, MapPin, Compass, Calendar, Train, Map, ArrowRight } from 'lucide-react';
+import { Destination, FoodProduct, Language } from '../types';
 import { translations } from '../i18n/translations';
 import { SafeImage } from '../components/SafeImage';
 import { PageRoute } from '../components/Navbar';
@@ -9,7 +9,6 @@ interface HomePageProps {
   lang: Language;
   destinations: Destination[];
   foods: FoodProduct[];
-  articles: Article[];
   onNavigate: (page: PageRoute, param?: string) => void;
   onQuickSearch: (q: string) => void;
 }
@@ -18,7 +17,6 @@ export const HomePage: React.FC<HomePageProps> = ({
   lang,
   destinations,
   foods,
-  articles,
   onNavigate,
   onQuickSearch,
 }) => {
@@ -95,16 +93,15 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* 6 Quick-Access Cards */}
+      {/* Quick-Access Cards */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
           {[
             { label: t.quickDistricts, icon: MapPin, page: 'explore' as PageRoute, sub: '64 Districts' },
             { label: t.quickPlaces, icon: Compass, page: 'explore' as PageRoute, sub: '50+ Places' },
             { label: t.quickPlanner, icon: Calendar, page: 'planner' as PageRoute, sub: 'Smart Route' },
             { label: t.quickTrains, icon: Train, page: 'trains' as PageRoute, sub: 'BD Railway' },
             { label: t.quickMap, icon: Map, page: 'maps' as PageRoute, sub: 'Track Visits' },
-            { label: t.quickQuiz, icon: Award, page: 'quiz' as PageRoute, sub: '4 Game Modes' },
           ].map((item) => {
             const Icon = item.icon;
             return (
@@ -278,51 +275,6 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* Travel Stories */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="flex items-end justify-between mb-6">
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">Travel Stories & Guides</h2>
-            <p className="text-sm text-slate-600 mt-1">
-              Practical itineraries, budget tips, and cultural deep dives.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('stories')}
-            className="text-sm font-semibold text-[#006A4E] hover:underline flex items-center gap-1 cursor-pointer"
-          >
-            <span>Read all</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {articles.slice(0, 3).map((art) => (
-            <article
-              key={art.id}
-              onClick={() => onNavigate('stories')}
-              className="bg-white border border-slate-200 rounded-2xl overflow-hidden hover:shadow-md transition-shadow cursor-pointer flex flex-col"
-            >
-              <div className="aspect-[16/9] w-full overflow-hidden bg-slate-100">
-                <SafeImage src={art.coverImage} alt={art.title} className="w-full h-full object-cover" />
-              </div>
-              <div className="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div className="text-xs text-slate-500 mb-1.5">
-                    {art.category} · {art.readingTime} min read
-                  </div>
-                  <h3 className="text-base font-bold text-slate-900 mb-2">
-                    {lang === 'bn' ? art.titleBn : art.title}
-                  </h3>
-                  <p className="text-xs text-slate-600 line-clamp-2">{art.excerpt}</p>
-                </div>
-                <div className="text-xs text-slate-400 mt-4">By {art.author}</div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
     </div>
   );
 };

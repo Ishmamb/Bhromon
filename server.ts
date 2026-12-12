@@ -356,72 +356,11 @@ async function startServer() {
     res.json(list);
   });
 
-  // --- ARTICLES ---
-  app.get('/api/articles', (req: Request, res: Response) => {
-    const { category } = req.query;
-    let list = db.articles.filter((a) => a.published);
-    if (category && category !== 'All') {
-      list = list.filter((a) => a.category === category);
-    }
-    res.json(list);
-  });
-
-  // --- QUIZ & LEADERBOARD ---
-  app.get('/api/quiz/questions', (req: Request, res: Response) => {
-    const { mode } = req.query;
-    let list = db.quizQuestions;
-    if (mode && mode !== 'all') {
-      list = list.filter((q) => q.mode === mode);
-    }
-    res.json(list.slice(0, 10));
-  });
-
-  app.post('/api/quiz/attempt', writeHandler(async (req: AuthRequest, res: Response) => {
-    const { mode, score, totalQuestions, guestName } = req.body;
-    const attempt = {
-      id: `qa-${Date.now()}`,
-      userId: req.user?.id || 'guest',
-      userName: req.user?.name || guestName || 'Guest Traveler',
-      mode: mode || 'general',
-      score: Number(score) || 0,
-      totalQuestions: Number(totalQuestions) || 10,
-      createdAt: new Date().toISOString(),
-    };
-    db.quizAttempts.push(attempt);
-    await saveDb('quizAttempts');
-    res.status(201).json(attempt);
-  }));
-
-  app.get('/api/leaderboard', (req: Request, res: Response) => {
-    const { period } = req.query;
-    const now = Date.now();
-    let attempts = [...db.quizAttempts];
-    if (period === 'today') {
-      attempts = attempts.filter((a) => now - new Date(a.createdAt).getTime() <= 86400 * 1000);
-    } else if (period === 'week') {
-      attempts = attempts.filter((a) => now - new Date(a.createdAt).getTime() <= 7 * 86400 * 1000);
-    }
-
-    const byUser = new Map<string, { userName: string; totalScore: number; quizzesCompleted: number }>();
-    for (const a of attempts) {
-      const entry = byUser.get(a.userName) || { userName: a.userName, totalScore: 0, quizzesCompleted: 0 };
-      entry.totalScore += a.score;
-      entry.quizzesCompleted += 1;
-      byUser.set(a.userName, entry);
-    }
-
-    const ranked = Array.from(byUser.values())
-      .sort((a, b) => b.totalScore - a.totalScore)
-      .map((item, idx) => ({ rank: idx + 1, ...item }));
-
-    res.json(ranked);
-  });
-
   // --- GLOBAL SEARCH ---
   app.get('/api/search', (req: Request, res: Response) => {
     const q = String(req.query.q || '').trim().toLowerCase();
     if (!q) {
-      res.json({ districts: [], destinations: [], foods: [], trains: [], articles: [] });
+      res.json({ districts: [], destinations: [], foods: [], trains: [] });
       return;
     }
     const districts = db.districts
@@ -441,11 +380,7 @@ async function startServer() {
           t.toStation.toLowerCase().includes(q)
       )
       .slice(0, 6);
-    const articles = db.articles
-      .filter((a) => a.published && (a.title.toLowerCase().includes(q) || a.titleBn.includes(q)))
-      .slice(0, 4);
-
-    res.json({ districts, destinations, foods, trains, articles });
+    res.json({ districts, destinations, foods, trains });
   });
 
   // --- USER JOURNEY (SAVED, VISITED, TRIPS, PASSPORT) ---
@@ -550,8 +485,6 @@ async function startServer() {
       destinations: db.destinations.length,
       foods: db.foods.length,
       trains: db.trains.length,
-      quizQuestions: db.quizQuestions.length,
-      articles: db.articles.length,
       users: db.users.length,
     });
   });
@@ -681,39 +614,6 @@ async function startServer() {
     if (idx !== -1) {
       db.trains.splice(idx, 1);
       await saveDb('trains');
-    }
-    res.json({ ok: true });
-  }));
-
-  app.post('/api/admin/articles', requireAdmin, writeHandler(async (req: Request, res: Response) => {
-    const { title, author, category, excerpt, content } = req.body;
-    if (!title) {
-      res.status(400).json({ error: 'Title required' });
-      return;
-    }
-    const created = {
-      id: `art-${Date.now()}`,
-      title: String(title),
-      titleBn: String(title),
-      author: String(author || 'Admin'),
-      category: category || 'Travel Guide',
-      readingTime: 5,
-      coverImage: '/public/images/real/dest_tea_estate.jpg',
-      excerpt: String(excerpt || ''),
-      content: String(content || ''),
-      published: true,
-      createdAt: new Date().toISOString().slice(0, 10),
-    };
-    db.articles.unshift(created);
-    await saveDb('articles');
-    res.status(201).json(created);
-  }));
-
-  app.delete('/api/admin/articles/:id', requireAdmin, writeHandler(async (req: Request, res: Response) => {
-    const idx = db.articles.findIndex((a) => a.id === req.params.id);
-    if (idx !== -1) {
-      db.articles.splice(idx, 1);
-      await saveDb('articles');
     }
     res.json({ ok: true });
   }));

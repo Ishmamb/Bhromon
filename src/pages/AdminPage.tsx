@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
-import { District, Destination, FoodProduct, Train, Article, User } from '../types';
+import { District, Destination, FoodProduct, Train, User } from '../types';
 
 interface AdminPageProps {
   user: User | null;
@@ -8,7 +8,6 @@ interface AdminPageProps {
   destinations: Destination[];
   foods: FoodProduct[];
   trains: Train[];
-  articles: Article[];
   onRefreshData: () => void;
 }
 
@@ -18,10 +17,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   destinations,
   foods,
   trains,
-  articles,
   onRefreshData,
 }) => {
-  const [tab, setTab] = useState<'destinations' | 'foods' | 'trains' | 'articles' | 'users'>('destinations');
+  const [tab, setTab] = useState<'destinations' | 'foods' | 'trains' | 'users'>('destinations');
   const [usersList, setUsersList] = useState<Array<{ id: string; name: string; email: string; role: string }>>([]);
 
   // New Destination form
@@ -107,18 +105,17 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       <div>
         <h1 className="text-3xl font-extrabold text-slate-900">Admin Management Panel</h1>
         <p className="text-sm text-slate-600 mt-1">
-          Manage destinations, regional foods, train schedules, articles, and users.
+          Manage destinations, regional foods, train schedules, and users.
         </p>
       </div>
 
       {/* Overview Counts */}
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {[
           { label: 'Districts', count: districts.length },
           { label: 'Destinations', count: destinations.length },
           { label: 'Foods', count: foods.length },
           { label: 'Trains', count: trains.length },
-          { label: 'Articles', count: articles.length },
         ].map((stat) => (
           <div key={stat.label} className="bg-white border border-slate-200 rounded-2xl p-4">
             <div className="text-xs text-slate-500">{stat.label}</div>
@@ -131,7 +128,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
 
       {/* Tabs */}
       <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-xl w-fit">
-        {(['destinations', 'foods', 'trains', 'articles', 'users'] as const).map((t) => (
+        {(['destinations', 'foods', 'trains', 'users'] as const).map((t) => (
           <button
             key={t}
             type="button"
@@ -149,7 +146,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
         <div className="space-y-6">
           <form
             onSubmit={handleCreateDestination}
-            className="bg-white border border-slate-200 rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-5 gap-3 items-end"
+            className="bg-white border border-slate-200 rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end"
           >
             <div className="sm:col-span-2">
               <label className="block text-xs font-semibold text-slate-600 mb-1">Destination Name</label>
@@ -310,22 +307,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                 </span>
               </div>
               <span className="font-mono-tabular text-xs font-semibold text-[#006A4E]">৳{tr.fareBdt}</span>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {tab === 'articles' && (
-        <div className="bg-white border border-slate-200 rounded-2xl divide-y divide-slate-100">
-          {articles.map((a) => (
-            <div key={a.id} className="p-4 flex items-center justify-between text-sm">
-              <div>
-                <span className="font-bold text-slate-900">{a.title}</span>
-                <span className="text-xs text-slate-500 ml-2">
-                  {a.category} · By {a.author}
-                </span>
-              </div>
-              <span className="text-xs text-slate-400">{a.createdAt}</span>
             </div>
           ))}
         </div>

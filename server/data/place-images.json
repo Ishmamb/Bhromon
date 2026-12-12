@@ -1840,29 +1840,5 @@
     "id": "dest-csv-242",
     "previousImageUrl": "/public/images/real/dest_heritage_brick.jpg",
     "imageUrl": "/public/images/places/dist-sherpur.webp?photoContext=district"
-  },
-  {
-    "table": "quizQuestions",
-    "id": "q-6",
-    "previousImageUrl": "/src/assets/images/dest_sajek_valley_1793971875205.jpg",
-    "imageUrl": "/public/images/places/dest-2.webp"
-  },
-  {
-    "table": "quizQuestions",
-    "id": "q-7",
-    "previousImageUrl": "/src/assets/images/dest_lalbagh_fort_1793971875795.jpg",
-    "imageUrl": "/public/images/places/dest-5.webp"
-  },
-  {
-    "table": "quizQuestions",
-    "id": "q-8",
-    "previousImageUrl": "/src/assets/images/dest_sundarbans_1793971874755.jpg",
-    "imageUrl": "/public/images/places/dest-3.webp"
-  },
-  {
-    "table": "quizQuestions",
-    "id": "q-9",
-    "previousImageUrl": "/src/assets/images/dest_coxs_bazar_1793971874543.jpg",
-    "imageUrl": "/public/images/places/dest-1.webp"
   }
 ]

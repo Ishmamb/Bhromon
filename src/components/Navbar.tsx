@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Search, Compass, Map, Train, Utensils, User as UserIcon, X, Globe, Award, BookOpen, Shield } from 'lucide-react';
+import { Search, Compass, Map, Train, Utensils, User as UserIcon, X, Shield } from 'lucide-react';
 import { Language, User } from '../types';
 import { translations } from '../i18n/translations';
 
@@ -12,9 +12,6 @@ export type PageRoute =
   | 'trains'
   | 'maps'
   | 'food'
-  | 'quiz'
-  | 'stories'
-  | 'about'
   | 'profile'
   | 'admin';
 
@@ -41,7 +38,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     destinations: Array<{ id: string; name: string; nameBn: string; category: string }>;
     foods: Array<{ id: string; name: string; nameBn: string }>;
     trains: Array<{ id: string; name: string; fromStation: string; toStation: string }>;
-    articles: Array<{ id: string; title: string; titleBn: string }>;
   } | null>(null);
 
   useEffect(() => {
@@ -155,54 +151,22 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </header>
 
-      {/* Secondary Sub-nav for Quiz, Stories, About, Admin */}
-      <div className="bg-slate-50 border-b border-slate-200/80 no-print">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-10 flex items-center justify-between text-xs text-slate-600 overflow-x-auto">
-          <div className="flex items-center gap-5">
+      {/* Admin navigation is available only to administrators. */}
+      {user?.role === 'ADMIN' && (
+        <div className="bg-slate-50 border-b border-slate-200/80 no-print">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 h-10 flex items-center justify-between text-xs text-slate-600">
             <button
               type="button"
-              onClick={() => onNavigate('quiz')}
-              className={`flex items-center gap-1.5 hover:text-[#006A4E] whitespace-nowrap shrink-0 cursor-pointer ${
-                currentPage === 'quiz' ? 'text-[#006A4E] font-semibold' : ''
-              }`}
+              onClick={() => onNavigate('admin')}
+              className="flex items-center gap-1.5 text-[#F42A41] font-semibold whitespace-nowrap cursor-pointer"
             >
-              <Award className="w-3.5 h-3.5" />
-              <span>{t.navQuiz}</span>
+              <Shield className="w-3.5 h-3.5" />
+              <span>{t.navAdmin}</span>
             </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('stories')}
-              className={`flex items-center gap-1.5 hover:text-[#006A4E] whitespace-nowrap shrink-0 cursor-pointer ${
-                currentPage === 'stories' ? 'text-[#006A4E] font-semibold' : ''
-              }`}
-            >
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>{t.navStories}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('about')}
-              className={`flex items-center gap-1.5 hover:text-[#006A4E] whitespace-nowrap shrink-0 cursor-pointer ${
-                currentPage === 'about' ? 'text-[#006A4E] font-semibold' : ''
-              }`}
-            >
-              <Globe className="w-3.5 h-3.5" />
-              <span>{t.navAbout}</span>
-            </button>
-            {user?.role === 'ADMIN' && (
-              <button
-                type="button"
-                onClick={() => onNavigate('admin')}
-                className={`flex items-center gap-1.5 text-[#F42A41] font-semibold whitespace-nowrap shrink-0 cursor-pointer`}
-              >
-                <Shield className="w-3.5 h-3.5" />
-                <span>{t.navAdmin}</span>
-              </button>
-            )}
+            <span className="hidden sm:inline text-slate-400 whitespace-nowrap">{t.tagline}</span>
           </div>
-          <span className="hidden sm:inline text-slate-400 whitespace-nowrap">{t.tagline}</span>
         </div>
-      </div>
+      )}
 
       {/* Mobile Bottom Navigation (Compact, <= 15% viewport height) */}
       <nav

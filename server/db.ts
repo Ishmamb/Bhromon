@@ -5,7 +5,7 @@ import { PrismaClient } from '@prisma/client';
 import {
   createInitialUsers,
   type DivisionRecord, type DistrictRecord, type DestinationRecord,
-  type FoodProductRecord, type TrainRecord, type QuizQuestionRecord, type ArticleRecord,
+  type FoodProductRecord, type TrainRecord,
 } from './data/seedData.ts';
 
 export interface UserRecord {
@@ -37,27 +37,14 @@ export interface TripRecord {
   createdAt: string;
 }
 
-export interface QuizAttemptRecord {
-  id: string;
-  userId: string;
-  userName: string;
-  mode: string;
-  score: number;
-  totalQuestions: number;
-  createdAt: string;
-}
-
 export interface DatabaseSchema {
   divisions: DivisionRecord[];
   districts: DistrictRecord[];
   destinations: DestinationRecord[];
   foods: FoodProductRecord[];
   trains: TrainRecord[];
-  quizQuestions: QuizQuestionRecord[];
-  articles: ArticleRecord[];
   users: UserRecord[];
   trips: TripRecord[];
-  quizAttempts: QuizAttemptRecord[];
 }
 
 
@@ -69,11 +56,10 @@ export const prisma = new PrismaClient();
 type Table = keyof DatabaseSchema;
 type Row = { id: string; [key: string]: unknown };
 const tables: Table[] = ['divisions', 'districts', 'destinations', 'foods', 'trains',
-  'quizQuestions', 'articles', 'users', 'trips', 'quizAttempts'];
+  'users', 'trips'];
 const models = {
   divisions: 'division', districts: 'district', destinations: 'destination',
-  foods: 'foodProduct', trains: 'train', quizQuestions: 'quizQuestion',
-  articles: 'article', users: 'user', trips: 'trip', quizAttempts: 'quizAttempt',
+  foods: 'foodProduct', trains: 'train', users: 'user', trips: 'trip',
 } as const;
 
 // All delegates share these operations. Each table has its own typed Prisma
@@ -110,7 +96,7 @@ async function reload() {
 // Update only the previous stock image assignments. Existing trips, users,
 // bookmarks and custom/admin image edits are retained.
 type PlacePhotoUpdate = {
-  table: 'districts' | 'destinations' | 'quizQuestions';
+  table: 'districts' | 'destinations';
   id: string;
   previousImageUrl: string;
   imageUrl: string;
@@ -124,7 +110,6 @@ async function refreshPlacePhotos() {
       const data = { imageUrl };
       if (table === 'districts') await tx.district.updateMany({ where, data });
       else if (table === 'destinations') await tx.destination.updateMany({ where, data });
-      else await tx.quizQuestion.updateMany({ where, data });
     }
   }, {timeout: 30000});
 }
@@ -184,7 +169,6 @@ export async function initDb() {
     seed.users = createInitialUsers();
     const configuredIds = new Set(seed.users.map(u => u.id));
     seed.trips = seed.trips.filter(t => configuredIds.has(t.userId));
-    seed.quizAttempts = seed.quizAttempts.filter(a => configuredIds.has(a.userId));
     await prisma.$transaction(async (tx) => {
       for (const table of tables) {
         const data = rows(seed, table).map((record, sortOrder) => ({...record, sortOrder}));

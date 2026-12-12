@@ -83,7 +83,14 @@ test('React REST API, registration, trip and bookmark persistence across restart
       await photo.arrayBuffer();
     }
     assert.ok((await (await fetch(base+'/public/food-photo-credits.html')).text()).includes('Bhromon · Food photo credits'));
-    assert.ok((await request('/api/search?q=Sylhet')).districts.length);
+    const search = await request('/api/search?q=Sylhet');
+    assert.ok(search.districts.length);
+    assert.equal(search.articles,undefined);
+    assert.equal((await request('/api/search')).articles,undefined);
+    for (const url of ['/api/articles','/api/quiz/questions','/api/leaderboard']) {
+      assert.equal((await fetch(base+url)).status,404,url);
+    }
+    assert.equal((await fetch(base+'/api/quiz/attempt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({score:1})})).status,404);
     const page = await fetch(base);
     assert.ok((await page.text()).includes('id="root"'));
     const image = await fetch(base+'/public/images/real/hero_bangladesh.jpg');
@@ -164,6 +171,10 @@ test('React REST API, registration, trip and bookmark persistence across restart
     await request('/api/user/trips/'+trip.id,'DELETE',undefined,login.token);
     assert.equal((await request('/api/user/trips','GET',undefined,login.token)).length,0);
     const admin = await request('/api/auth/login','POST',{email:'admin@banglavoyage.com',password:adminPassword});
+    const overview = await request('/api/admin/overview','GET',undefined,admin.token);
+    assert.equal(overview.articles,undefined);
+    assert.equal(overview.quizQuestions,undefined);
+    assert.equal((await fetch(base+'/api/admin/articles',{method:'POST',headers:{Authorization:'Bearer '+admin.token,'Content-Type':'application/json'},body:JSON.stringify({title:'Retired'})})).status,404);
     assert.equal((await fetch(base+'/api/admin/foods',{method:'POST',headers:{Authorization:'Bearer '+admin.token,'Content-Type':'application/json'},body:JSON.stringify({name:'Old fruit',districtId:'dist-dhaka',type:'Fruits'})})).status,400);
     const created = await request('/api/admin/destinations','POST',{name:'Test Place',districtId:'dist-dhaka',category:'Historical'},admin.token);
     await request('/api/admin/destinations/'+created.id,'PATCH',{name:'Updated Place'},admin.token);

@@ -8,18 +8,14 @@ import { TripPlannerPage } from './pages/TripPlannerPage';
 import { TrainsPage } from './pages/TrainsPage';
 import { MapsPage } from './pages/MapsPage';
 import { FoodPage } from './pages/FoodPage';
-import { QuizPage } from './pages/QuizPage';
-import { ArticlesPage } from './pages/ArticlesPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { AdminPage } from './pages/AdminPage';
-import { AboutPage } from './pages/AboutPage';
 import {
   Division,
   District,
   Destination,
   FoodProduct,
   Train,
-  Article,
   User,
   Language,
 } from './types';
@@ -38,7 +34,6 @@ export default function App() {
   const [destinations, setDestinations] = useState<Destination[]>([]);
   const [foods, setFoods] = useState<FoodProduct[]>([]);
   const [trains, setTrains] = useState<Train[]>([]);
-  const [articles, setArticles] = useState<Article[]>([]);
   const [user, setUser] = useState<User | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
@@ -51,13 +46,12 @@ export default function App() {
 
   const loadAllData = useCallback(async () => {
     try {
-      const [divRes, distRes, destRes, foodRes, trainRes, artRes, meRes] = await Promise.all([
+      const [divRes, distRes, destRes, foodRes, trainRes, meRes] = await Promise.all([
         fetch('/api/divisions'),
         fetch('/api/districts'),
         fetch('/api/destinations'),
         fetch('/api/foods'),
         fetch('/api/trains'),
-        fetch('/api/articles'),
         fetch('/api/auth/me'),
       ]);
       if (divRes.ok) setDivisions(await divRes.json());
@@ -65,7 +59,6 @@ export default function App() {
       if (destRes.ok) setDestinations(await destRes.json());
       if (foodRes.ok) setFoods(await foodRes.json());
       if (trainRes.ok) setTrains(await trainRes.json());
-      if (artRes.ok) setArticles(await artRes.json());
       if (meRes.ok) {
         const me = await meRes.json();
         setUser(me.user);
@@ -162,7 +155,6 @@ export default function App() {
             lang={lang}
             destinations={destinations}
             foods={foods}
-            articles={articles}
             onNavigate={handleNavigate}
             onQuickSearch={handleQuickSearch}
           />
@@ -225,9 +217,6 @@ export default function App() {
             onToggleSaveFood={handleToggleSaveFood}
           />
         )}
-        {page === 'quiz' && <QuizPage lang={lang} user={user} />}
-        {page === 'stories' && <ArticlesPage lang={lang} articles={articles} />}
-        {page === 'about' && <AboutPage lang={lang} onNavigate={handleNavigate} />}
         {page === 'profile' && (
           <ProfilePage
             lang={lang}
@@ -252,7 +241,6 @@ export default function App() {
             destinations={destinations}
             foods={foods}
             trains={trains}
-            articles={articles}
             onRefreshData={loadAllData}
           />
         )}
@@ -275,9 +263,6 @@ export default function App() {
               Trains
             </button>
             <a href="/public/photo-credits.html" target="_blank" rel="noreferrer" className="hover:text-[#006A4E]">Photo credits</a>
-            <button type="button" onClick={() => handleNavigate('about')} className="hover:text-[#006A4E] cursor-pointer">
-              About
-            </button>
           </div>
         </div>
       </footer>

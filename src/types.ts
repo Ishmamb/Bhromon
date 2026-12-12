@@ -83,34 +83,6 @@ export interface Train {
   fareBdt: number;
 }
 
-export interface QuizQuestion {
-  id: string;
-  mode: 'general' | 'guess_place' | 'guess_district' | 'map_puzzle';
-  question: string;
-  questionBn: string;
-  options: string[];
-  correctAnswer: string;
-  districtName?: string;
-  lat?: number;
-  lng?: number;
-  imageUrl?: string;
-  explanation: string;
-}
-
-export interface Article {
-  id: string;
-  title: string;
-  titleBn: string;
-  author: string;
-  category: string;
-  readingTime: number;
-  coverImage: string;
-  excerpt: string;
-  content: string;
-  published: boolean;
-  createdAt: string;
-}
-
 export interface User {
   id: string;
   email: string;
