@@ -19,7 +19,7 @@ export const HomePage = ({ lang, destinations, foods, onNavigate, onQuickSearch,
     return (<div className="space-y-16 pb-20">
       {/* Hero Section */}
       <section className="relative min-h-[540px] flex items-center justify-center overflow-hidden bg-slate-900">
-        <SafeImage hero src="/src/assets/images/hero_bangladesh_tea_1793971874592.jpg" alt="Sreemangal Tea Gardens in Bangladesh" className="absolute inset-0 w-full h-full object-cover"/>
+        <SafeImage src="/src/assets/images/hero_bangladesh_tea_1793971874592.jpg" alt="Sreemangal Tea Gardens in Bangladesh" className="absolute inset-0 w-full h-full object-cover"/>
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/30"/>
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-16 text-center text-white">

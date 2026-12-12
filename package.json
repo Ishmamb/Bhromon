@@ -9,11 +9,9 @@
     "build": "prisma generate && vite build",
     "start": "npm run db:setup && node server.js --production",
     "lint": "node scripts/check-js.mjs",
-    "test": "node --test src/utils/*.test.js",
+    "test": "node --test src/utils/tripOptimizer.test.js",
     "test:integration": "node --test tests/api.test.mjs",
-    "db:studio": "prisma studio",
-    "images:upload": "node scripts/cloudinary-images.mjs upload",
-    "images:offload": "node scripts/cloudinary-images.mjs offload"
+    "db:studio": "prisma studio"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.13",
