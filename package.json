@@ -11,7 +11,8 @@
     "lint": "node scripts/check-js.mjs",
     "test": "node --test src/utils/tripOptimizer.test.js",
     "test:integration": "node --test tests/api.test.mjs",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "admin:setup": "npm run db:setup && node scripts/setup-admin.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.13",

@@ -241,6 +241,28 @@ test('React REST API, registration, trip and bookmark persistence across restart
     await request('/api/admin/destinations/'+created.id,'DELETE',undefined,admin.token);
     await request('/api/admin/foods/'+food.id,'DELETE',undefined,admin.token);
     assert.equal((await fetch(base+'/api/foods?id='+food.id)).status,404);
+    // Emulate a wrongly registered demo-admin address. Explicit local recovery
+    // is required; setup without --reset must not elevate it.
+    await stop();
+    const recoveryClient = new PrismaClient({datasourceUrl:env.DATABASE_URL});
+    const before = await recoveryClient.user.findUnique({where:{email:'admin@banglavoyage.com'}});
+    await recoveryClient.user.update({where:{id:before.id},data:{role:'USER',isSuspended:true}});
+    execFileSync(process.execPath,['scripts/setup-admin.mjs'],{env,stdio:'pipe'});
+    const unchanged = await recoveryClient.user.findUnique({where:{id:before.id}});
+    assert.equal(unchanged.role,'USER');
+    assert.equal(unchanged.isSuspended,true);
+    execFileSync(process.execPath,['scripts/setup-admin.mjs','--reset'],{env,stdio:'pipe'});
+    const recovered = await recoveryClient.user.findUnique({where:{id:before.id}});
+    assert.equal(recovered.role,'ADMIN');
+    assert.equal(recovered.isSuspended,false);
+    assert.equal(recovered.sessionVersion,before.sessionVersion+1);
+    assert.deepEqual(recovered.savedDestinationIds,before.savedDestinationIds);
+    await recoveryClient.$disconnect();
+    await start();
+    assert.equal((await fetch(base+'/api/admin/overview',{headers:adminHeaders})).status,403);
+    const recoveredLogin = await request('/api/auth/login','POST',{email:'admin@banglavoyage.com',password:adminPassword});
+    assert.equal(recoveredLogin.user.role,'ADMIN');
+    assert.ok((await request('/api/admin/overview','GET',undefined,recoveredLogin.token)).admins >= 1);
   } finally {
     await stop();
     rmSync(dir,{recursive:true,force:true});

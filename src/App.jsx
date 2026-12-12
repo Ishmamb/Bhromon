@@ -135,6 +135,7 @@ export default function App() {
         {page === 'profile' && (<ProfilePage lang={lang} user={user} districts={districts} destinations={destinations} foods={foods} onAuthSuccess={(u) => {
                 setUser(u);
                 notify(`Welcome, ${u.name}!`);
+                if (u.role === 'ADMIN') handleNavigate('admin');
             }} divisions={divisions} onToggleVisitedDistrict={handleToggleVisitedDistrict} onLogout={handleLogout} onNavigate={handleNavigate}/>)}
         {page === 'admin' && (<React.Suspense fallback={<div className="page-shell py-12 text-sm text-slate-500">Loading admin dashboard…</div>}><AdminPage user={user} districts={districts} onRefreshData={loadAllData}/></React.Suspense>)}
       </main>

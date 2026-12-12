@@ -1,10 +1,23 @@
 # Admin dashboard
 
-Sign in using an existing administrator account and select **Admin**. For a
+Signing in as an administrator opens the **Admin Dashboard** directly. For a
 local classroom demo, set `BHROMON_DEMO_ADMIN_PASSWORD` to a private password
 (at least eight characters) in the ignored `.env` file, then restart the app.
 The configured account is `admin@banglavoyage.com`; an existing account's
-password is not overwritten.
+password is not overwritten by server startup.
+
+If the reserved demo email was previously registered as a traveller or you
+forgot its password, stop the server and run:
+
+```bash
+npm run admin:setup -- --reset
+npm run dev
+```
+
+This explicitly restores the reserved demo account's administrator role and
+the password in your local .env, preserves its journey data, and invalidates
+old login sessions. Use this command only on a database you own. Without
+`--reset` the setup command never changes an existing account.
 
 - Overview: district, destination, food/product, user and saved-trip counts.
 - Destinations: search, filter, add, edit, delete, publish/unpublish, set popular

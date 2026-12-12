@@ -66,13 +66,13 @@ export const Navbar = ({ currentPage, onNavigate, lang, onToggleLang, user, }) =
       </header>
 
       {/* Admin navigation is available only to administrators. */}
-      {user?.role === 'ADMIN' && (<div className="bg-slate-50 border-b border-slate-200/80 no-print">
-          <div className="page-shell h-10 flex items-center justify-between text-xs text-slate-600">
-            <button type="button" onClick={() => onNavigate('admin')} className="flex items-center gap-1.5 text-[#F42A41] font-semibold whitespace-nowrap cursor-pointer">
-              <Shield className="w-3.5 h-3.5"/>
-              <span>{t.navAdmin}</span>
+      {user?.role === 'ADMIN' && (<div className="bg-emerald-50 border-b border-emerald-100 no-print">
+          <div className="page-shell py-2 flex items-center justify-between gap-3 text-xs text-[#006A4E]">
+            <button type="button" onClick={() => onNavigate('admin')} aria-current={currentPage === 'admin' ? 'page' : undefined} className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#006A4E] text-white font-semibold whitespace-nowrap cursor-pointer">
+              <Shield className="w-4 h-4"/>
+              <span>{lang === 'bn' ? 'অ্যাডমিন ড্যাশবোর্ড' : 'Admin Dashboard'}</span>
             </button>
-            <span className="hidden sm:inline text-slate-400 whitespace-nowrap">{t.tagline}</span>
+            <span className="hidden sm:inline font-medium">{lang === 'bn' ? 'অ্যাডমিন হিসেবে লগইন করেছেন' : 'Signed in as administrator'}</span>
           </div>
         </div>)}
 
