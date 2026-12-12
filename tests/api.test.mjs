@@ -86,6 +86,8 @@ test('React REST API, registration, trip and bookmark persistence across restart
     const search = await request('/api/search?q=Sylhet');
     assert.ok(search.districts.length);
     assert.equal(search.articles,undefined);
+    assert.equal(search.trains,undefined);
+    assert.equal((await request('/api/search')).trains,undefined);
     assert.equal((await request('/api/search')).articles,undefined);
     for (const url of ['/api/articles','/api/quiz/questions','/api/leaderboard']) {
       assert.equal((await fetch(base+url)).status,404,url);

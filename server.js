@@ -346,7 +346,7 @@ async function startServer() {
     app.get('/api/search', (req, res) => {
         const q = String(req.query.q || '').trim().toLowerCase();
         if (!q) {
-            res.json({ districts: [], destinations: [], foods: [], trains: [] });
+            res.json({ districts: [], destinations: [], foods: [] });
             return;
         }
         const districts = db.districts
@@ -358,12 +358,7 @@ async function startServer() {
         const foods = db.foods
             .filter((f) => f.name.toLowerCase().includes(q) || f.nameBn.includes(q))
             .slice(0, 6);
-        const trains = db.trains
-            .filter((t) => t.name.toLowerCase().includes(q) ||
-            t.fromStation.toLowerCase().includes(q) ||
-            t.toStation.toLowerCase().includes(q))
-            .slice(0, 6);
-        res.json({ districts, destinations, foods, trains });
+        res.json({ districts, destinations, foods });
     });
     // --- USER JOURNEY (SAVED, VISITED, TRIPS, PASSPORT) ---
     app.post('/api/user/saved-destinations/:id', requireAuth, writeHandler(async (req, res) => {

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Search, MapPin, Compass, Calendar, Train, Map, ArrowRight } from 'lucide-react';
+import { Search, MapPin, Compass, Calendar, Map, ArrowRight } from 'lucide-react';
 import { translations } from '../i18n/translations.js';
 import { SafeImage } from '../components/SafeImage.jsx';
 export const HomePage = ({ lang, destinations, foods, onNavigate, onQuickSearch, }) => {
@@ -51,12 +51,11 @@ export const HomePage = ({ lang, destinations, foods, onNavigate, onQuickSearch,
 
       {/* Quick-Access Cards */}
       <section className="page-shell">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             { label: t.quickDistricts, icon: MapPin, page: 'explore', sub: '64 Districts' },
             { label: t.quickPlaces, icon: Compass, page: 'explore', sub: '50+ Places' },
             { label: t.quickPlanner, icon: Calendar, page: 'planner', sub: 'Smart Route' },
-            { label: t.quickTrains, icon: Train, page: 'trains', sub: 'BD Railway' },
             { label: t.quickMap, icon: Map, page: 'maps', sub: 'Track Visits' },
         ].map((item) => {
             const Icon = item.icon;

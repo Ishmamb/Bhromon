@@ -32,16 +32,13 @@ export const Navbar = ({ currentPage, onNavigate, lang, onToggleLang, user, }) =
             {t.brand}
           </button>
 
-          {/* Zone 2: 5 concise single-line text navigation links */}
+          {/* Zone 2: 4 concise single-line text navigation links */}
           <nav className="hidden lg:flex items-center gap-3 xl:gap-6 text-sm font-medium text-slate-600">
             <button type="button" onClick={() => onNavigate('explore')} className={`hover:text-[#006A4E] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${currentPage === 'explore' || currentPage === 'district' ? 'text-[#006A4E] font-semibold' : ''}`}>
               {t.navExplore}
             </button>
             <button type="button" onClick={() => onNavigate('planner')} className={`hover:text-[#006A4E] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${currentPage === 'planner' ? 'text-[#006A4E] font-semibold' : ''}`}>
               {t.navPlanner}
-            </button>
-            <button type="button" onClick={() => onNavigate('trains')} className={`hover:text-[#006A4E] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${currentPage === 'trains' ? 'text-[#006A4E] font-semibold' : ''}`}>
-              {t.navTrains}
             </button>
             <button type="button" onClick={() => onNavigate('maps')} className={`hover:text-[#006A4E] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${currentPage === 'maps' ? 'text-[#006A4E] font-semibold' : ''}`}>
               {t.navMaps}
@@ -116,7 +113,7 @@ export const Navbar = ({ currentPage, onNavigate, lang, onToggleLang, user, }) =
 
             <div className="max-h-96 overflow-y-auto p-4 space-y-4">
               {!searchQuery.trim() && (<p className="text-xs text-slate-500 text-center py-6">
-                  Try searching for "Sylhet", "Cox’s Bazar", "Roshmalai", or "Suborna Express"...
+                  Try searching for "Sylhet", "Cox’s Bazar", or "Roshmalai"...
                 </p>)}
 
               {searchResults && (<>
@@ -155,18 +152,6 @@ export const Navbar = ({ currentPage, onNavigate, lang, onToggleLang, user, }) =
                             onNavigate('food');
                         }} className="w-full text-left px-3 py-2 rounded-lg hover:bg-emerald-50 text-sm font-medium text-slate-800">
                             {lang === 'bn' ? f.nameBn : f.name}
-                          </button>))}
-                      </div>
-                    </div>)}
-
-                  {searchResults.trains.length > 0 && (<div>
-                      <h4 className="text-xs font-semibold text-slate-400 mb-2">Trains</h4>
-                      <div className="space-y-1">
-                        {searchResults.trains.map((tr) => (<button key={tr.id} type="button" onClick={() => {
-                            setSearchOpen(false);
-                            onNavigate('trains');
-                        }} className="w-full text-left px-3 py-2 rounded-lg hover:bg-emerald-50 text-sm text-slate-800">
-                            <span className="font-medium">{tr.name}</span> · {tr.fromStation} → {tr.toStation}
                           </button>))}
                       </div>
                     </div>)}

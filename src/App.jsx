@@ -5,7 +5,6 @@ import { ExplorePage } from './pages/ExplorePage.jsx';
 import { DistrictDetailPage } from './pages/DistrictDetailPage.jsx';
 import { DestinationDetailPage } from './pages/DestinationDetailPage.jsx';
 import { TripPlannerPage } from './pages/TripPlannerPage.jsx';
-import { TrainsPage } from './pages/TrainsPage.jsx';
 import { MapsPage } from './pages/MapsPage.jsx';
 import { FoodPage } from './pages/FoodPage.jsx';
 import { ProfilePage } from './pages/ProfilePage.jsx';
@@ -135,7 +134,6 @@ export default function App() {
         {page === 'district' && (<DistrictDetailPage districtId={paramId} lang={lang} user={user} onToggleVisited={handleToggleVisitedDistrict} onNavigate={handleNavigate}/>)}
         {page === 'destination' && (<DestinationDetailPage destinationId={paramId} lang={lang} user={user} onToggleSave={handleToggleSaveDestination} onNavigate={handleNavigate}/>)}
         {page === 'planner' && (<TripPlannerPage lang={lang} districts={districts} destinations={destinations} user={user} onTripSaved={loadAllData} onNotify={notify}/>)}
-        {page === 'trains' && <TrainsPage lang={lang}/>}
         {page === 'maps' && (<MapsPage lang={lang} divisions={divisions} districts={districts} destinations={destinations} user={user} onToggleVisitedDistrict={handleToggleVisitedDistrict} onNavigate={handleNavigate}/>)}
         {page === 'food' && (<FoodPage lang={lang} foods={foods} user={user} onToggleSaveFood={handleToggleSaveFood}/>)}
         {page === 'profile' && (<ProfilePage lang={lang} user={user} districts={districts} destinations={destinations} foods={foods} onAuthSuccess={(u) => {
@@ -157,9 +155,6 @@ export default function App() {
             </button>
             <button type="button" onClick={() => handleNavigate('planner')} className="hover:text-[#006A4E] cursor-pointer">
               Trip Planner
-            </button>
-            <button type="button" onClick={() => handleNavigate('trains')} className="hover:text-[#006A4E] cursor-pointer">
-              Trains
             </button>
             <a href="/public/photo-credits.html" target="_blank" rel="noreferrer" className="hover:text-[#006A4E]">Photo credits</a>
           </div>
