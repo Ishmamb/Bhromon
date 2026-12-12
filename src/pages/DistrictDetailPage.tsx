@@ -53,7 +53,7 @@ export const DistrictDetailPage: React.FC<DistrictDetailPageProps> = ({
 
   if (loading) {
     return (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <div className="page-shell py-12">
         <div className="h-64 bg-slate-200 animate-pulse rounded-2xl mb-6" />
         <div className="h-8 w-64 bg-slate-200 animate-pulse rounded-lg" />
       </div>
@@ -62,7 +62,7 @@ export const DistrictDetailPage: React.FC<DistrictDetailPageProps> = ({
 
   if (!data) {
     return (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 text-center">
+      <div className="page-shell py-16 text-center">
         <p className="text-slate-600 mb-4">District not found.</p>
         <button
           type="button"
@@ -78,7 +78,7 @@ export const DistrictDetailPage: React.FC<DistrictDetailPageProps> = ({
   const isVisited = user?.visitedDistrictIds.includes(data.id) || false;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 pb-24 space-y-10">
+    <div className="page-shell py-8 pb-24 space-y-10">
       {/* Breadcrumb */}
       <button
         type="button"

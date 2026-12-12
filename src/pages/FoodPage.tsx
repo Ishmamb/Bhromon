@@ -47,7 +47,7 @@ export const FoodPage: React.FC<FoodPageProps> = ({ lang, foods, user, onToggleS
   }, [foods, selectedType, selectedDistrict, query]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 pb-24 space-y-8">
+    <div className="page-shell py-10 pb-24 space-y-8">
       <div>
         <h1 className="text-3xl font-extrabold text-slate-900">
           {lang === 'bn' ? 'কোন জেলা কিসের জন্য বিখ্যাত?' : 'What is This District Famous For?'}

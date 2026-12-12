@@ -11,12 +11,34 @@
   }
 }
 
+/* Shared page width: generous desktop content, comfortable mobile gutters. */
+.page-shell {
+  width: calc(100% - 2rem);
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .page-shell {
+    width: calc(100% - 3rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-shell {
+    width: 80%;
+  }
+}
+
 .leaflet-container {
   font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
   z-index: 1;
 }
 
 @media print {
+  .page-shell {
+    width: 100%;
+  }
+
   .no-print {
     display: none !important;
   }

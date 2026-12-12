@@ -247,8 +247,8 @@ export default function App() {
       </main>
 
       {/* Quiet Footer */}
-      <footer className="bg-white border-t border-slate-200 py-8 px-4 sm:px-6 text-xs text-slate-500 no-print mb-14 lg:mb-0">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <footer className="bg-white border-t border-slate-200 py-8 text-xs text-slate-500 no-print mb-14 lg:mb-0">
+        <div className="page-shell flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="font-bold text-slate-900">
             BanglaVoyage — Discover Bangladesh. Plan Your Journey.
           </div>

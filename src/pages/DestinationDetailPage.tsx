@@ -50,7 +50,7 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
 
   if (loading) {
     return (
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12">
+      <div className="page-shell py-12">
         <div className="h-80 bg-slate-200 animate-pulse rounded-2xl mb-6" />
       </div>
     );
@@ -58,7 +58,7 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
 
   if (!data) {
     return (
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16 text-center">
+      <div className="page-shell py-16 text-center">
         <p className="text-slate-600 mb-4">Destination not found.</p>
         <button
           type="button"
@@ -74,7 +74,7 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
   const isSaved = user?.savedDestinationIds.includes(data.id) || false;
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 pb-24 space-y-8">
+    <div className="page-shell py-8 pb-24 space-y-8">
       <button
         type="button"
         onClick={() => onNavigate('explore')}

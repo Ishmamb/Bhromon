@@ -94,7 +94,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* Quick-Access Cards */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6">
+      <section className="page-shell">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
           {[
             { label: t.quickDistricts, icon: MapPin, page: 'explore' as PageRoute, sub: '64 Districts' },
@@ -123,7 +123,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* Popular Destinations */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6">
+      <section className="page-shell">
         <div className="flex items-end justify-between mb-6">
           <div>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">{t.popularDestinations}</h2>
@@ -187,7 +187,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* Hidden Gems */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6">
+      <section className="page-shell">
         <div className="flex items-end justify-between mb-6">
           <div>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">{t.hiddenGems}</h2>
@@ -229,7 +229,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* Famous Food & Local Products */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6">
+      <section className="page-shell">
         <div className="flex items-end justify-between mb-6">
           <div>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">

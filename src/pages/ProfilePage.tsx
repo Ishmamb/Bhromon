@@ -228,7 +228,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 pb-24 space-y-7">
+    <div className="page-shell py-8 pb-24 space-y-7">
       {/* Personal welcome and Bangladesh exploration progress */}
       <section className="relative isolate overflow-hidden rounded-3xl bg-[#064b3b] text-white p-6 sm:p-8">
         <div aria-hidden className="absolute -right-24 -top-32 -z-10 size-96 rounded-full bg-emerald-500/15" />

@@ -101,7 +101,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 pb-24 space-y-8">
+    <div className="page-shell py-10 pb-24 space-y-8">
       <div>
         <h1 className="text-3xl font-extrabold text-slate-900">Admin Management Panel</h1>
         <p className="text-sm text-slate-600 mt-1">

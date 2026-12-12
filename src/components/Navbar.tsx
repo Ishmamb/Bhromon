@@ -61,18 +61,18 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <>
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 no-print">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
+        <div className="page-shell h-16 flex items-center justify-between gap-2 xl:gap-8">
           {/* Zone 1: Single text element wordmark */}
           <button
             type="button"
             onClick={() => onNavigate('home')}
-            className="text-xl font-extrabold tracking-tight text-[#006A4E] whitespace-nowrap shrink-0 cursor-pointer"
+            className="text-lg sm:text-xl font-extrabold tracking-tight text-[#006A4E] whitespace-nowrap shrink-0 cursor-pointer"
           >
             {t.brand}
           </button>
 
           {/* Zone 2: 5 concise single-line text navigation links */}
-          <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
+          <nav className="hidden lg:flex items-center gap-3 xl:gap-6 text-sm font-medium text-slate-600">
             <button
               type="button"
               onClick={() => onNavigate('explore')}
@@ -121,7 +121,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
 
           {/* Zone 3: 1 primary action + compact utility triggers */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
@@ -135,7 +135,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               onClick={() => onToggleLang(lang === 'en' ? 'bn' : 'en')}
               aria-label="Switch Language"
-              className="px-2.5 py-1.5 text-xs font-semibold text-slate-700 border border-slate-200 rounded-lg hover:border-[#006A4E] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="px-1.5 sm:px-2.5 py-1.5 text-xs font-semibold text-slate-700 border border-slate-200 rounded-lg hover:border-[#006A4E] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               {lang === 'en' ? 'বাংলা | EN' : 'EN | বাংলা'}
             </button>
@@ -143,7 +143,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('profile')}
-              className="px-4 py-2 text-xs font-semibold text-white bg-[#006A4E] rounded-lg hover:bg-[#00553E] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="px-2.5 sm:px-4 py-2 text-xs font-semibold text-white bg-[#006A4E] rounded-lg hover:bg-[#00553E] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               {user ? user.name.split(' ')[0] : t.login}
             </button>
@@ -154,7 +154,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       {/* Admin navigation is available only to administrators. */}
       {user?.role === 'ADMIN' && (
         <div className="bg-slate-50 border-b border-slate-200/80 no-print">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 h-10 flex items-center justify-between text-xs text-slate-600">
+          <div className="page-shell h-10 flex items-center justify-between text-xs text-slate-600">
             <button
               type="button"
               onClick={() => onNavigate('admin')}

@@ -53,7 +53,7 @@ export const TrainsPage: React.FC<TrainsPageProps> = ({ lang }) => {
   }, [fromStation, toStation, sortBy]);
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 pb-24 space-y-8">
+    <div className="page-shell py-10 pb-24 space-y-8">
       <div>
         <h1 className="text-3xl font-extrabold text-slate-900">
           {lang === 'bn' ? 'বাংলাদেশ রেলওয়ে ট্রেন অনুসন্ধান' : 'Bangladesh Railway Train Search'}
