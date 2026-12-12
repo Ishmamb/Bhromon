@@ -192,6 +192,7 @@ export default function App() {
             lang={lang}
             districts={districts}
             destinations={destinations}
+            trains={trains}
             user={user}
             onTripSaved={loadAllData}
             onNotify={notify}
