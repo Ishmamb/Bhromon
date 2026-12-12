@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, CheckCircle2, MapPin, Phone, Train, Hotel, Calendar } from 'lucide-react';
+import { CheckCircle2, MapPin, Phone, Train, Hotel, Calendar } from 'lucide-react';
 import { translations } from '../i18n/translations.js';
 import { SafeImage } from '../components/SafeImage.jsx';
 import { LeafletMap } from '../components/LeafletMap.jsx';
@@ -36,18 +36,12 @@ export const DistrictDetailPage = ({ districtId, lang, user, onToggleVisited, on
         return (<div className="page-shell py-16 text-center">
         <p className="text-slate-600 mb-4">District not found.</p>
         <button type="button" onClick={() => onNavigate('explore')} className="px-4 py-2 bg-[#006A4E] text-white rounded-lg text-sm font-semibold">
-          Back to Explore
+          {lang === 'bn' ? 'ঘুরে দেখুন' : 'Explore districts'}
         </button>
       </div>);
     }
     const isVisited = user?.visitedDistrictIds.includes(data.id) || false;
     return (<div className="page-shell py-8 pb-24 space-y-10">
-      {/* Breadcrumb */}
-      <button type="button" onClick={() => onNavigate('explore')} className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#006A4E] cursor-pointer">
-        <ArrowLeft className="w-4 h-4"/>
-        <span>Back to 64 Districts</span>
-      </button>
-
       <a href={`/public/photo-credits.html#${data.id}`} target="_blank" rel="noreferrer" className="text-xs text-slate-500 underline hover:text-[#006A4E]">
         {lang === 'bn' ? 'জেলার ছবির উৎস' : 'District photo source and credit'}
       </a>

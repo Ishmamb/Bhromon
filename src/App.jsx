@@ -1,4 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { ArrowLeft } from 'lucide-react';
+import { translations } from './i18n/translations.js';
+import { createNavigationHistory, navigateTo, goBack } from './utils/navigationHistory.js';
 import { Navbar } from './components/Navbar.jsx';
 import { HomePage } from './pages/HomePage.jsx';
 import { ExplorePage } from './pages/ExplorePage.jsx';
@@ -10,9 +13,8 @@ import { FoodPage } from './pages/FoodPage.jsx';
 import { ProfilePage } from './pages/ProfilePage.jsx';
 const AdminPage = React.lazy(() => import('./pages/AdminPage.jsx').then(module => ({ default: module.AdminPage })));
 export default function App() {
-    const [page, setPage] = useState('home');
-    const [paramId, setParamId] = useState('');
-    const [exploreQuery, setExploreQuery] = useState('');
+    const [navigationHistory, setNavigationHistory] = useState(createNavigationHistory);
+    const { page, paramId, exploreQuery } = navigationHistory.at(-1);
     const [lang, setLang] = useState(() => {
         const saved = localStorage.getItem('bv_lang');
         return saved === 'bn' ? 'bn' : 'en';
@@ -63,14 +65,15 @@ export default function App() {
         localStorage.setItem('bv_lang', next);
     };
     const handleNavigate = (nextPage, param) => {
-        setPage(nextPage);
-        if (param !== undefined)
-            setParamId(param);
+        setNavigationHistory(history => navigateTo(history, nextPage, param));
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     const handleQuickSearch = (q) => {
-        setExploreQuery(q);
-        setPage('explore');
+        setNavigationHistory(history => navigateTo(history, 'explore', '', q));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    const handleBack = () => {
+        setNavigationHistory(goBack);
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     const handleToggleVisitedDistrict = async (districtId) => {
@@ -125,8 +128,16 @@ export default function App() {
       <Navbar currentPage={page} onNavigate={handleNavigate} lang={lang} onToggleLang={handleToggleLang} user={user}/>
 
       <main className="flex-1">
+        {page !== 'home' && navigationHistory.length > 1 && (
+          <div className="page-shell pt-5 -mb-3 no-print">
+            <button type="button" onClick={handleBack} className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:border-[#006A4E] hover:text-[#006A4E] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E]">
+              <ArrowLeft className="w-4 h-4" aria-hidden="true"/>
+              {translations[lang].back}
+            </button>
+          </div>
+        )}
         {page === 'home' && (<HomePage lang={lang} destinations={destinations} foods={foods} onNavigate={handleNavigate} onQuickSearch={handleQuickSearch}/>)}
-        {page === 'explore' && (<ExplorePage lang={lang} divisions={divisions} districts={districts} destinations={destinations} initialQuery={exploreQuery} onNavigate={handleNavigate}/>)}
+        {page === 'explore' && (<ExplorePage key={exploreQuery} lang={lang} divisions={divisions} districts={districts} destinations={destinations} initialQuery={exploreQuery} onNavigate={handleNavigate}/>)}
         {page === 'district' && (<DistrictDetailPage districtId={paramId} lang={lang} user={user} onToggleVisited={handleToggleVisitedDistrict} onNavigate={handleNavigate}/>)}
         {page === 'destination' && (<DestinationDetailPage destinationId={paramId} lang={lang} user={user} onToggleSave={handleToggleSaveDestination} onNavigate={handleNavigate}/>)}
         {page === 'planner' && (<TripPlannerPage lang={lang} districts={districts} destinations={destinations} user={user} onTripSaved={loadAllData} onNotify={notify}/>)}

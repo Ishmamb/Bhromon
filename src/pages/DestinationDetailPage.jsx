@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, Bookmark, Hotel, Utensils, ShieldAlert, Train } from 'lucide-react';
+import { Bookmark, Hotel, Utensils, ShieldAlert, Train } from 'lucide-react';
 import { translations } from '../i18n/translations.js';
 import { SafeImage } from '../components/SafeImage.jsx';
 import { LeafletMap } from '../components/LeafletMap.jsx';
@@ -35,17 +35,12 @@ export const DestinationDetailPage = ({ destinationId, lang, user, onToggleSave,
         return (<div className="page-shell py-16 text-center">
         <p className="text-slate-600 mb-4">Destination not found.</p>
         <button type="button" onClick={() => onNavigate('explore')} className="px-4 py-2 bg-[#006A4E] text-white rounded-lg text-sm font-semibold">
-          Back to Explore
+          {lang === 'bn' ? 'ঘুরে দেখুন' : 'Explore destinations'}
         </button>
       </div>);
     }
     const isSaved = user?.savedDestinationIds.includes(data.id) || false;
     return (<div className="page-shell py-8 pb-24 space-y-8">
-      <button type="button" onClick={() => onNavigate('explore')} className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#006A4E] cursor-pointer">
-        <ArrowLeft className="w-4 h-4"/>
-        <span>Back to Explore</span>
-      </button>
-
       <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
         <div className="aspect-[16/9] w-full bg-slate-100">
           <SafeImage src={data.imageUrl} alt={data.name} className="w-full h-full object-cover"/>
