@@ -23,7 +23,7 @@ test('React REST API, registration, trip and bookmark persistence across restart
   let child;
   let log = '';
   const start = async () => {
-    child = spawn(process.execPath, ['--import', 'tsx', 'server.ts', '--production'], {env, stdio:['ignore','pipe','pipe']});
+    child = spawn(process.execPath, ['server.js', '--production'], {env, stdio:['ignore','pipe','pipe']});
     child.stdout.on('data', d => {log += d;});
     child.stderr.on('data', d => {log += d;});
     for (let i=0;i<100;i++) {
