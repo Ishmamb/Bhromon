@@ -1,14 +1,12 @@
 import React, { useState, useMemo } from 'react';
 import { ArrowUp, ArrowDown, Printer, Save, Sparkles, Check } from 'lucide-react';
-import { Destination, District, Language, Train, User } from '../types';
+import { Destination, District, Language, User } from '../types';
 import { generateItinerary } from '../utils/tripOptimizer';
-import { fareProviders, isTicketMode, type TransportMode } from '../utils/transportFares';
 
 interface TripPlannerPageProps {
   lang: Language;
   districts: District[];
   destinations: Destination[];
-  trains: Train[];
   user: User | null;
   onTripSaved: () => void;
   onNotify: (msg: string) => void;
@@ -18,7 +16,6 @@ export const TripPlannerPage: React.FC<TripPlannerPageProps> = ({
   lang,
   districts,
   destinations,
-  trains,
   user,
   onTripSaved,
   onNotify,
@@ -29,10 +26,7 @@ export const TripPlannerPage: React.FC<TripPlannerPageProps> = ({
   const [people, setPeople] = useState(2);
   const [budgetBdt, setBudgetBdt] = useState(20000);
   const [travelStyle, setTravelStyle] = useState<'Budget' | 'Standard' | 'Comfortable'>('Standard');
-  const [transportMode, setTransportMode] = useState<TransportMode>('Train');
-  const [fareSelections, setFareSelections] = useState<Record<string, string>>({});
-  const [manualFares, setManualFares] = useState<Record<string, string>>({});
-  const [localTransportBdt, setLocalTransportBdt] = useState(0);
+  const [transportMode, setTransportMode] = useState<'Train' | 'Bus' | 'Car' | 'Mixed'>('Train');
   const [optimize, setOptimize] = useState(true);
   const [tripTitle, setTripTitle] = useState('My Bangladesh Journey');
   const [saving, setSaving] = useState(false);
@@ -53,14 +47,7 @@ export const TripPlannerPage: React.FC<TripPlannerPageProps> = ({
       startLocation,
       startLat: startDistrict?.lat || 23.8103,
       startLng: startDistrict?.lng || 90.4125,
-      destinations: selectedDestinations.map((dest) => ({
-        ...dest,
-        districtName: dest.districtName || districts.find((d) => d.id === dest.districtId)?.name,
-      })),
-      trains,
-      fareSelections,
-      manualFares,
-      localTransportBdt,
+      destinations: selectedDestinations,
       days,
       people,
       budgetBdt,
@@ -72,11 +59,6 @@ export const TripPlannerPage: React.FC<TripPlannerPageProps> = ({
     startLocation,
     startDistrict,
     selectedDestinations,
-    districts,
-    trains,
-    fareSelections,
-    manualFares,
-    localTransportBdt,
     days,
     people,
     budgetBdt,
@@ -101,10 +83,6 @@ export const TripPlannerPage: React.FC<TripPlannerPageProps> = ({
   };
 
   const handleSaveTrip = async () => {
-    if (itinerary.missingFareCount || !selectedDestinations.length) {
-      onNotify('Select destinations and complete all ticket fares before saving.');
-      return;
-    }
     if (!user) {
       onNotify('Please sign in on the My Journey page to save your trip.');
       return;
@@ -160,7 +138,7 @@ export const TripPlannerPage: React.FC<TripPlannerPageProps> = ({
           <button
             type="button"
             onClick={handleSaveTrip}
-            disabled={saving || itinerary.missingFareCount > 0 || !selectedDestinations.length}
+            disabled={saving}
             className="px-4 py-2 bg-[#006A4E] text-white rounded-xl text-xs font-semibold hover:bg-[#00553E] flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
           >
             <Save className="w-4 h-4" />
@@ -292,8 +270,8 @@ export const TripPlannerPage: React.FC<TripPlannerPageProps> = ({
           {/* Step 7: Transportation */}
           <div>
             <label className="block text-xs font-semibold text-slate-700 mb-1.5">7. Transportation</label>
-            <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
-              {(['Train', 'Bus', 'Plane', 'Car', 'Mixed'] as const).map((mode) => (
+            <div className="grid grid-cols-4 gap-2">
+              {(['Train', 'Bus', 'Car', 'Mixed'] as const).map((mode) => (
                 <button
                   key={mode}
                   type="button"
@@ -309,16 +287,6 @@ export const TripPlannerPage: React.FC<TripPlannerPageProps> = ({
               ))}
             </div>
           </div>
-
-          {isTicketMode(transportMode) && (
-            <div>
-              <label htmlFor="local-transport" className="block text-xs font-semibold text-slate-700 mb-1">Local transport allowance (৳, whole group)</label>
-              <input id="local-transport" type="number" min={0} step={1} value={localTransportBdt}
-                onChange={(e) => setLocalTransportBdt(Math.max(0, Number(e.target.value) || 0))}
-                className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm" />
-              <p className="text-xs text-slate-500 mt-1">Include taxis, rickshaws and station or airport transfers here. Not included automatically.</p>
-            </div>
-          )}
 
           {/* Smart Route Optimization */}
           <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
@@ -346,20 +314,18 @@ export const TripPlannerPage: React.FC<TripPlannerPageProps> = ({
               <h2 className="text-lg font-bold text-slate-900">{tripTitle}</h2>
               <span
                 className={`text-xs font-semibold px-2.5 py-1 rounded-lg ${
-                  itinerary.costs.withinBudget === null
-                    ? 'bg-amber-50 text-amber-800'
-                    : itinerary.costs.withinBudget
+                  itinerary.costs.withinBudget
                     ? 'bg-emerald-50 text-[#006A4E]'
                     : 'bg-rose-50 text-[#F42A41]'
                 }`}
               >
-                {itinerary.costs.withinBudget === null ? 'Fares needed' : itinerary.costs.withinBudget ? 'Within estimated budget' : 'Over estimated budget'}
+                {itinerary.costs.withinBudget ? 'Within Budget' : 'Over Budget'}
               </span>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm">
               <div>
-                <div className="text-xs text-slate-500">{itinerary.missingFareCount ? 'Known transport' : 'Transport'} ({transportMode})</div>
+                <div className="text-xs text-slate-500">Transport ({transportMode})</div>
                 <div className="font-bold font-mono-tabular text-slate-900">
                   ৳{itinerary.costs.transportBdt.toLocaleString()}
                 </div>
@@ -383,100 +349,19 @@ export const TripPlannerPage: React.FC<TripPlannerPageProps> = ({
                 </div>
               </div>
               <div>
-                <div className="text-xs text-slate-500">{itinerary.missingFareCount ? 'Partial subtotal' : 'Total estimated'}</div>
+                <div className="text-xs text-slate-500">Total Estimated</div>
                 <div className="text-base font-extrabold font-mono-tabular text-[#006A4E]">
                   ৳{itinerary.costs.totalBdt.toLocaleString()}
                 </div>
               </div>
               <div>
-                <div className="text-xs text-slate-500">{itinerary.missingFareCount ? 'Subtotal per person' : 'Cost per person'}</div>
+                <div className="text-xs text-slate-500">Cost Per Person</div>
                 <div className="font-bold font-mono-tabular text-slate-900">
                   ৳{itinerary.costs.perPersonBdt.toLocaleString()}
                 </div>
               </div>
             </div>
           </div>
-
-          {isTicketMode(transportMode) && (
-            <section className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
-              <div>
-                <h3 className="text-lg font-bold text-slate-900">Ticket fares · {transportMode}</h3>
-                <p className="text-xs text-slate-600 mt-1">
-                  One-way fares per passenger, including a separate return leg. Published listings are dated snapshots, not live prices.
-                  Train catalogue amounts are unverified estimates. Check your actual travel date, availability and fees before booking.
-                </p>
-              </div>
-              {itinerary.missingFareCount > 0 && (
-                <p role="status" className="rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-900">
-                  {itinerary.missingFareCount} leg(s) need a fare. The subtotal excludes them; add ticket quotes before saving.
-                </p>
-              )}
-              {itinerary.transportLegs.length === 0 && (
-                <p className="text-sm text-slate-500">No interdistrict tickets in this itinerary. Enter any local transport costs separately.</p>
-              )}
-              {itinerary.transportLegs.map((leg) => {
-                const provider = fareProviders[leg.mode];
-                const manualValue = manualFares[leg.id] ?? '';
-                const selectedValue = fareSelections[leg.id] ?? leg.quote?.id ?? 'manual';
-                return (
-                  <article key={leg.id} className="rounded-xl border border-slate-200 p-4 space-y-3">
-                    <div className="flex flex-wrap justify-between items-start gap-2">
-                      <div>
-                        <p className="text-xs text-slate-500">Day {leg.day}</p>
-                        <h4 className="font-semibold text-slate-900 text-sm">{leg.from} → {leg.to}</h4>
-                      </div>
-                      <div className="text-right">
-                        <p className="font-bold text-[#006A4E]">{leg.fareBdt === null ? 'Fare needed' : `৳${leg.fareBdt.toLocaleString()} / person`}</p>
-                        {leg.fareBdt !== null && <p className="text-xs text-slate-500">Group: ৳{(leg.fareBdt * people).toLocaleString()}</p>}
-                      </div>
-                    </div>
-                    {leg.options.length > 0 && (
-                      <select aria-label={`Ticket option from ${leg.from} to ${leg.to}`} value={selectedValue}
-                        onChange={(e) => {
-                          setFareSelections((prev) => ({ ...prev, [leg.id]: e.target.value }));
-                          setManualFares((prev) => ({ ...prev, [leg.id]: '' }));
-                        }}
-                        className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs bg-white">
-                        <option value="manual">Enter a current ticket quote</option>
-                        {leg.options.map((q) => (
-                          <option key={q.id} value={q.id}>{q.operator} · {q.classLabel} · ৳{q.fareBdt.toLocaleString()}</option>
-                        ))}
-                      </select>
-                    )}
-                    {leg.manual ? (
-                      <p className="text-xs text-slate-600 font-medium">User-entered ticket price (not independently verified).</p>
-                    ) : leg.quote?.status === 'snapshot' ? (
-                      <p className="text-xs text-slate-600">
-                        <a href={leg.quote.sourceUrl} target="_blank" rel="noreferrer" className="underline text-[#006A4E]">Published ticket listing</a>
-                        {' · Travel date '}{leg.quote.travelDate}{' · Checked '}{leg.quote.checkedOn}
-                        {leg.quote.durationMins ? ` · ${Math.floor(leg.quote.durationMins / 60)}h ${leg.quote.durationMins % 60}m listed journey` : ''}
-                      </p>
-                    ) : leg.quote ? (
-                      <p className="text-xs text-amber-800">Project catalogue estimate; not a verified current railway fare.</p>
-                    ) : (
-                      <p className="text-xs text-slate-500">No verified fare for this leg in the app. {leg.mode === 'Plane' ? 'Check whether a flight or connecting transport is available. ' : ''}Look up the route and enter the ticket price.</p>
-                    )}
-                    <div>
-                      <label className="text-xs font-semibold text-slate-700 block mb-1">
-                        {leg.quote ? 'Override with a current quote' : 'Current quoted fare'} (৳ per passenger)
-                        <input type="number" min={1} step={1} value={manualValue}
-                          onChange={(e) => setManualFares((prev) => ({ ...prev, [leg.id]: e.target.value }))}
-                          placeholder="Enter actual ticket price"
-                          className="mt-1 w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-normal" />
-                      </label>
-                      <a href={provider.url} target="_blank" rel="noreferrer" className="inline-block text-xs font-semibold text-[#006A4E] underline">
-                        Check current fares on {provider.name}
-                      </a>
-                    </div>
-                  </article>
-                );
-              })}
-              <p className="text-xs text-slate-500">Hotel, food, entry fees and any local transport allowance remain planning estimates. Tickets are not booked by this planner.</p>
-            </section>
-          )}
-          {!isTicketMode(transportMode) && (
-            <p className="text-xs text-slate-500">Car and mixed transport still use distance-based estimates; not published ticket prices.</p>
-          )}
 
           {/* Manual Reorder Strip */}
           {selectedIds.length > 1 && (
@@ -526,7 +411,7 @@ export const TripPlannerPage: React.FC<TripPlannerPageProps> = ({
                 <div className="flex items-center justify-between mb-3">
                   <h3 className="text-base font-bold text-slate-900">{plan.title}</h3>
                   <span className="text-xs font-mono-tabular text-slate-500">
-                    {plan.distanceKm} km (straight-line){plan.travelTimeHours === null ? ' · Flight times: check tickets' : ` · ~${plan.travelTimeHours} hrs (estimate)`}
+                    {plan.distanceKm} km · ~{plan.travelTimeHours} hrs
                   </span>
                 </div>
                 {plan.stops.length === 0 ? (
