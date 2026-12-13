@@ -31,8 +31,8 @@ function Field({ label, children, wide = false }) {
 function ContentEditor({ kind, record, districts, onClose, onSaved }) {
   const isPlace = kind === 'destinations';
   const [form, setForm] = useState(() => ({
-    name: '', nameBn: '', districtId: districts[0]?.id || 'dist-dhaka', description: '', imageUrl: '',
-    ...(isPlace ? { category: 'Nature', descriptionBn: '', estimatedCostBdt: 3500, entryFeeBdt: 0,
+    name: '', nameBn: '', districtId: districts[0]?.id || 'dist-dhaka', description: '', descriptionBn: '', imageUrl: '',
+    ...(isPlace ? { category: 'Nature', estimatedCostBdt: 3500, entryFeeBdt: 0,
       lat: '', lng: '', bestTime: '', openingHours: '', nearbyHotels: '', nearbyRestaurants: '',
       transportInfo: '', safetyNotes: '', isPopular: false, isHiddenGem: false, published: true }
       : { type: 'Famous Food', recognition: '' }),
@@ -112,7 +112,7 @@ function ContentEditor({ kind, record, districts, onClose, onSaved }) {
           </select>
         </Field>
         {field('description', 'Description', { wide: true, multiline: true })}
-        {isPlace && field('descriptionBn', 'Description (Bangla)', { wide: true, multiline: true })}
+        {field('descriptionBn', 'Description (Bangla)', { wide: true, multiline: true })}
         {!isPlace && field('recognition', 'Recognition / GI status', { wide: true })}
         {isPlace && <>
           {field('estimatedCostBdt', 'Estimated trip cost (৳)', { type: 'number', min: 0, step: 1, required: true })}

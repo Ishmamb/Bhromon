@@ -6,12 +6,12 @@ local-narayanganj-04,dist-narayanganj,Narayanganj,নারায়ণগঞ্
 local-tangail-01,dist-tangail,Tangail,টাঙ্গাইল,Dhaka,Food,Sweets,Porabari Chamcham,পোড়াবাড়ির চমচম,Milk-based sweet traditionally associated with Porabari.,Specialty
 local-tangail-03,dist-tangail,Tangail,টাঙ্গাইল,Dhaka,Product,Clothing,Tangail Handloom Saree,টাঙ্গাইলের তাঁতের শাড়ি,Distinctive saree woven on traditional looms.,Specialty
 local-kishoreganj-01,dist-kishoreganj,Kishoreganj,কিশোরগঞ্জ,Dhaka,Food,Famous Food,Haor Freshwater Fish Curry,হাওরের মাছের তরকারি,Seasonal fish dishes associated with the district's haor wetlands.,Specialty
-local-manikganj-03,dist-manikganj,Manikganj,মানিকগঞ্জ,Dhaka,Product,Traditional Products,Hazari Gur,হাজারী গুড়,"Traditional date palm jaggery associated with Harirampur, Manikganj.",Specialty
+local-manikganj-03,dist-manikganj,Manikganj,মানিকগঞ্জ,Dhaka,Product,Traditional Products,Hazari Gur,হাজারি গুড়,"Traditional date palm jaggery associated with Harirampur, Manikganj.",Specialty
 local-munshiganj-01,dist-munshiganj,Munshiganj,মুন্সীগঞ্জ,Dhaka,Food,Sweets,Bhagyakul Sweets,ভাগ্যকুলের মিষ্টি,Traditional sweet-shop products associated with Bhagyakul in Bikrampur.,Specialty
 local-munshiganj-03,dist-munshiganj,Munshiganj,মুন্সীগঞ্জ,Dhaka,Product,Traditional Products,Bikrampur Potatoes,বিক্রমপুরের আলু,Potatoes grown in the district's established potato-producing area.,Specialty
 local-narsingdi-03,dist-narsingdi,Narsingdi,নরসিংদী,Dhaka,Product,Clothing,Baburhat Textile Products,বাবুরহাটের কাপড়,Textile goods sold through the district's major wholesale cloth market.,Specialty
 local-faridpur-03,dist-faridpur,Faridpur,ফরিদপুর,Dhaka,Product,Traditional Products,Faridpur Jute,ফরিদপুরের পাট,Jute produced in a longstanding jute-growing area.,Specialty
-local-rajbari-01,dist-rajbari,Rajbari,রাজবাড়ী,Dhaka,Food,Famous Food,Padma Fish,পদ্মার মাছ,Rustic chicken curry associated with the historic Goalondo river steamer route.,Specialty
+local-rajbari-01,dist-rajbari,Rajbari,রাজবাড়ী,Dhaka,Food,Famous Food,Padma Fish,পদ্মার মাছ,Fish caught in the Padma River and sold in local markets.,Specialty
 local-shariatpur-01,dist-shariatpur,Shariatpur,শরীয়তপুর,Dhaka,Food,Famous Food,Padma Hilsa Curry,পদ্মার ইলিশের তরকারি,Hilsa dishes associated with the Padma river region.,Specialty
 local-chattogram-01,dist-chattogram,Chattogram,চট্টগ্রাম,Chattogram,Food,Famous Food,Mezbani Beef,মেজবানি গরুর মাংস,Spiced beef curry served at traditional mezban gatherings.,Specialty
 local-chattogram-03,dist-chattogram,Chattogram,চট্টগ্রাম,Chattogram,Product,Traditional Products,Dried Sea Fish,সামুদ্রিক শুঁটকি,Salted or sun-dried seafood sold in coastal markets.,Specialty
@@ -24,8 +24,8 @@ local-rangamati-03,dist-rangamati,Rangamati,রাঙ্গামাটি,Chatt
 local-bandarban-01,dist-bandarban,Bandarban,বান্দরবান,Chattogram,Food,Famous Food,Bamboo Shoot Curry,বাঁশকোরলের তরকারি,A traditional preparation using young bamboo shoots in hill cuisine.,Specialty
 local-khagrachhari-01,dist-khagrachhari,Khagrachhari,খাগড়াছড়ি,Chattogram,Food,Famous Food,Bamboo Shoot and Local Vegetable Curry,বাঁশকোরল ও পাহাড়ি সবজির তরকারি,Hill-Tracts vegetable dish associated with Indigenous food traditions.,Specialty
 local-khagrachhari-03,dist-khagrachhari,Khagrachhari,খাগড়াছড়ি,Chattogram,Product,Handicrafts,Indigenous Handwoven Cloth,পাহাড়ি তাঁতের কাপড়,Handwoven textiles made by local Indigenous communities.,Specialty
-local-cumilla-01,dist-cumilla,Cumilla,কুমিল্লা,Chattogram,Food,Sweets,Cumilla Roshmalai,কুমিল্লার রসমালাই,Soft milk-curd sweets immersed in thickened sweet milk.,Specialty
-local-cumilla-03,dist-cumilla,Cumilla,কুমিল্লা,Chattogram,Product,Clothing,Cumilla Khadi,কুমিল্লার খাদি কাপড়,Handspun and handwoven cotton fabric associated with Cumilla.,Specialty
+local-cumilla-01,dist-cumilla,Cumilla,কুমিল্লা,Chattogram,Food,Sweets,Cumilla Rasmalai,কুমিল্লার রসমালাই,Soft milk-curd sweets immersed in thickened sweet milk.,Specialty
+local-cumilla-03,dist-cumilla,Cumilla,কুমিল্লা,Chattogram,Product,Clothing,Cumilla Khadi Fabric,কুমিল্লার খাদি কাপড়,Handspun and handwoven cotton fabric associated with Cumilla.,Specialty
 local-feni-01,dist-feni,Feni,ফেনী,Chattogram,Food,Sweets,Khandal Mishti,খণ্ডলের মিষ্টি,Traditional sweets associated with Khandal in Feni.,Specialty
 local-noakhali-01,dist-noakhali,Noakhali,নোয়াখালী,Chattogram,Food,Famous Food,Kholaja Pitha,খোলাজা পিঠা,Thin traditional rice-flour pitha associated with Noakhali.,Specialty
 local-lakshmipur-03,dist-lakshmipur,Lakshmipur,লক্ষ্মীপুর,Chattogram,Product,Traditional Products,Lakshmipur Betel Nut,লক্ষ্মীপুরের সুপারি,Betel nut produced in the district's coastal agricultural belt.,Specialty
@@ -43,7 +43,7 @@ local-patuakhali-03,dist-patuakhali,Patuakhali,পটুয়াখালী,Ba
 local-bhola-01,dist-bhola,Bhola,ভোলা,Barishal,Food,Sweets,Buffalo Milk Curd,মহিষের দই,"Traditional curd made from buffalo milk, associated with the island district.",Specialty
 local-bhola-03,dist-bhola,Bhola,ভোলা,Barishal,Product,Traditional Products,Buffalo Milk,মহিষের দুধ,Dairy product associated with the district's buffalo-rearing communities.,Specialty
 local-pirojpur-03,dist-pirojpur,Pirojpur,পিরোজপুর,Barishal,Product,Traditional Products,Betel Nut,সুপারি,A notable regional orchard and homestead crop.,Specialty
-local-khulna-01,dist-khulna,Khulna,খুলনা,Khulna,Food,Famous Food,Chui Jhal Beef,চুইঝাল দিয়ে গরুর মাংস,Meat curry flavoured with the aromatic chui jhal plant.,Specialty
+local-khulna-01,dist-khulna,Khulna,খুলনা,Khulna,Food,Famous Food,Chui Jhal Beef,চুইঝাল দিয়ে রান্না করা গরুর মাংস,Meat curry flavoured with the aromatic chui jhal plant.,Specialty
 local-khulna-03,dist-khulna,Khulna,খুলনা,Khulna,Product,Traditional Products,Bagda Shrimp,বাগদা চিংড়ি,Brackish-water shrimp associated with southwestern aquaculture.,Specialty
 local-bagerhat-03,dist-bagerhat,Bagerhat,বাগেরহাট,Khulna,Product,Traditional Products,Sundarbans Honey,সুন্দরবনের মধু,Seasonal honey harvested under applicable forest regulations in the Sundarbans region.,Specialty
 local-satkhira-01,dist-satkhira,Satkhira,সাতক্ষীরা,Khulna,Food,Sweets,Satkhira Sandesh,সাতক্ষীরার সন্দেশ,Traditional milk-curd sweet associated with the district's sweet shops.,Specialty
@@ -55,7 +55,7 @@ local-jashore-04,dist-jashore,Jashore,যশোর,Khulna,Product,Traditional Pr
 local-kushtia-01,dist-kushtia,Kushtia,কুষ্টিয়া,Khulna,Food,Sweets,Kushtia Tiler Khaja,কুষ্টিয়ার তিলের খাজা,Crisp traditional sweet made with sesame and sugar.,Specialty
 local-chuadanga-03,dist-chuadanga,Chuadanga,চুয়াডাঙ্গা,Khulna,Product,Traditional Products,Date Palm Jaggery,খেজুরের গুড়,Traditional winter jaggery from date palm sap.,Specialty
 local-meherpur-01,dist-meherpur,Meherpur,মেহেরপুর,Khulna,Food,Sweets,Sabitri Mishti,সাবিত্রী মিষ্টি,Traditional dry milk-based sweet associated with Meherpur.,Specialty
-local-meherpur-04,dist-meherpur,Meherpur,মেহেরপুর,Khulna,Food,Sweets,Roskadamba,রসকদম্ব,Traditional layered milk-based sweet associated with Meherpur.,Specialty
+local-meherpur-04,dist-meherpur,Meherpur,মেহেরপুর,Khulna,Food,Sweets,Rasakadamba,রসকদম্ব,Traditional layered milk-based sweet associated with Meherpur.,Specialty
 local-rajshahi-01,dist-rajshahi,Rajshahi,রাজশাহী,Rajshahi,Food,Famous Food,Kalai Ruti,কালাই রুটি,"Flatbread made from pulse flour, popular in the Rajshahi region.",Specialty
 local-rajshahi-03,dist-rajshahi,Rajshahi,রাজশাহী,Rajshahi,Product,Clothing,Rajshahi Silk,রাজশাহী সিল্ক,Silk fabric associated with Rajshahi's established silk industry.,Specialty
 local-bogura-01,dist-bogura,Bogura,বগুড়া,Rajshahi,Food,Sweets,Bogura Doi,বগুড়ার দই,Sweetened set curd traditionally sold in earthen pots.,Specialty
@@ -68,7 +68,7 @@ local-pabna-03,dist-pabna,Pabna,পাবনা,Rajshahi,Product,Traditional Pro
 local-sirajganj-03,dist-sirajganj,Sirajganj,সিরাজগঞ্জ,Rajshahi,Product,Clothing,Belkuchi Handloom Saree,বেলকুচির তাঁতের শাড়ি,Handwoven textiles associated with Belkuchi's weaving industry.,Specialty
 local-sirajganj-04,dist-sirajganj,Sirajganj,সিরাজগঞ্জ,Rajshahi,Product,Traditional Products,Shahjadpur Milk,শাহজাদপুরের দুধ,Dairy produce associated with Shahjadpur's milk-producing belt.,Specialty
 local-rangpur-01,dist-rangpur,Rangpur,রংপুর,Rangpur,Food,Famous Food,Shidol Bhorta,শিদলের ভর্তা,Traditional northern fermented-fish preparation.,Specialty
-local-rangpur-03,dist-rangpur,Rangpur,রংপুর,Rangpur,Product,Handicrafts,Rangpur Shatranji,রংপুরের শতরঞ্জি,Traditional flatwoven mats and rugs made by artisans.,Specialty
+local-rangpur-03,dist-rangpur,Rangpur,রংপুর,Rangpur,Product,Handicrafts,Rangpur Shataranji,রংপুরের শতরঞ্জি,Traditional flatwoven mats and rugs made by artisans.,Specialty
 local-dinajpur-03,dist-dinajpur,Dinajpur,দিনাজপুর,Rangpur,Product,Traditional Products,Kataribhog Rice,কাটারিভোগ চাল,Aromatic rice variety associated with Dinajpur.,Specialty
 local-panchagarh-03,dist-panchagarh,Panchagarh,পঞ্চগড়,Rangpur,Product,Traditional Products,Tetulia Tea,তেঁতুলিয়ার চা,Tea cultivated in the district's lowland tea gardens.,Specialty
 local-gaibandha-01,dist-gaibandha,Gaibandha,গাইবান্ধা,Rangpur,Food,Sweets,Rasmanjari,রসমঞ্জরি,Traditional milk-based sweet associated with Gaibandha.,Specialty
@@ -78,13 +78,13 @@ local-sherpur-01,dist-sherpur,Sherpur,শেরপুর,Mymensingh,Food,Sweets,
 local-sherpur-03,dist-sherpur,Sherpur,শেরপুর,Mymensingh,Product,Traditional Products,Tulshimala Rice,তুলসীমালা চাল,Aromatic rice variety associated with Sherpur.,Specialty
 local-jamalpur-01,dist-jamalpur,Jamalpur,জামালপুর,Mymensingh,Food,Famous Food,Pithali,পিঠালি,Traditional thick meat and rice-flour preparation associated with Jamalpur.,Specialty
 local-jamalpur-03,dist-jamalpur,Jamalpur,জামালপুর,Mymensingh,Product,Handicrafts,Jamalpur Nakshi Kantha,জামালপুরের নকশি কাঁথা,Embroidered quilts and decorative textile products made by local artisans.,Specialty
-food-57b3cfb9-6307-4110-bc28-293e7fd11135,dist-kushtia,Kushtia,কুষ্টিয়া,Khulna,Product,Handicrafts,Lalon aktara,লালনের একতারা,A Lalon ektara (often spelled aktara) is a traditional one-stringed folk instrument closely tied to Lalon Shah and Baul music in Bangladesh.,
-food-f5c61214-f33b-44c2-b18b-10357aba28eb,dist-barishal,Barishal,বরিশাল,Barishal,Food,Famous Food,Dudh Khejuri Pitha,দুধ খেজুরি পিঠা,"Dudh Khejur Pitha is a traditional Bangladeshi winter sweet made of patterned, fried dough pieces soaked in thickened milk and date palm jaggery (khejur gur).",
-food-b58aa100-fcb2-49c4-8fbb-eb04835d6726,dist-kushtia,Kushtia,কুষ্টিয়া,Khulna,Food,Famous Food,kushtia  pora ruti,কুষ্টিয়ার বিখ্যাত পোড়া রুটি,Pora ruti (toasted/charred bread) is a popular street snack from Kushtia.,
-food-7b44fcd9-cd10-439d-a9fb-437ff86baff0,dist-kushtia,Kushtia,কুষ্টিয়া,Khulna,Food,Famous Food,kushtia kulfi,খুষ্টিয়া কুলফি,,
-food-5214c30f-4ff7-40ad-849e-38c776159e94,dist-khulna,Khulna,খুলনা,Khulna,Food,Famous Food,khulna chui jhal,খুলনা চুই ঝাল,"Kamrul Hotel বিশেষভাবে মাংসের পদের জন্য পরিচিত, আর চুকনগরের আব্বাস হোটেল ও Abbas Hotel প্রচলিত বাংলাদেশি খাবার পরিবেশন করে, যার মধ্যে গভীর রাত পর্যন্ত খোলা থাকা এবং মজিদ সরণির অবস্থান আলাদা বৈশিষ্ট্য যোগ করে।",
-food-55230ce8-1ec4-4716-9307-49d170a057ba,dist-khulna,Khulna,খুলনা,Khulna,Food,Famous Food,khulna chui,খুলনা চুই ঝাল,,
+food-57b3cfb9-6307-4110-bc28-293e7fd11135,dist-kushtia,Kushtia,কুষ্টিয়া,Khulna,Product,Handicrafts,Lalon Ektara,লালনের একতারা,A traditional one-stringed folk instrument associated with Lalon Shah and Baul music.,
+food-f5c61214-f33b-44c2-b18b-10357aba28eb,dist-barishal,Barishal,বরিশাল,Barishal,Food,Famous Food,Dudh Khejuri Pitha,দুধ খেজুরি পিঠা,A traditional winter pitha made with patterned fried dough soaked in thickened milk and date palm jaggery.,
+food-b58aa100-fcb2-49c4-8fbb-eb04835d6726,dist-kushtia,Kushtia,কুষ্টিয়া,Khulna,Food,Famous Food,Kushtia Pora Ruti,কুষ্টিয়ার পোড়া রুটি,Pora ruti (toasted/charred bread) is a popular street snack from Kushtia.,
+food-7b44fcd9-cd10-439d-a9fb-437ff86baff0,dist-kushtia,Kushtia,কুষ্টিয়া,Khulna,Food,Famous Food,Kushtia Kulfi,কুষ্টিয়ার কুলফি,A traditional frozen milk dessert popular in Kushtia.,
+food-5214c30f-4ff7-40ad-849e-38c776159e94,dist-khulna,Khulna,খুলনা,Khulna,Food,Famous Food,Khulna Chui Jhal,খুলনার চুইঝাল,A meat dish from the Khulna region flavoured with aromatic chui jhal.,
+food-55230ce8-1ec4-4716-9307-49d170a057ba,dist-khulna,Khulna,খুলনা,Khulna,Food,Famous Food,Khulna Chui Jhal Curry,খুলনার চুইঝালের তরকারি,Traditional meat curry from Khulna cooked with chui jhal.,
 food-4344dcc7-9f9d-4ec6-8293-4a6848836535,dist-sylhet,Sylhet,সিলেট,Sylhet,Food,Famous Food,Sylheti Akhni,সিলেটি আখনি,"Sylheti Akhni is a traditional, fragrant mixed-rice dish from the Sylhet region of Bangladesh, often grouped with pulao or biryani. Unlike layered biryani, the meat, aromatic spices, and rice cook together so every grain absorbs the savory broth.",
-food-65fca693-3973-4876-98a6-95a349d04bbe,dist-dhaka,Dhaka,ঢাকা,Dhaka,Food,Famous Food,Dhaka Orosh Biryani,উরোশ বিরিয়ানি,,
-food-a6b4e042-8dd1-486f-83c1-b951f6ec077e,dist-rajshahi,Rajshahi,রাজশাহী,Rajshahi,Food,Famous Food,Kala Bhuna (Hanif Mama),কালা ভুনা (হানিফ ),"Hanif Mama’s Kala Bhuna is a popular beef dish from Nowhata (Nowhata Hat / cattle market area) in Rajshahi, Bangladesh, known for slow-cooked dark beef served with hot rice.",
-food-f8a5a681-9457-4522-b90c-282b3ba89266,dist-dhaka,Dhaka,ঢাকা,Dhaka,Food,Famous Food,Haji Biriany,হাজি বিরিয়ানি,"Haji Biriyani is an Old Dhaka culinary institution founded in 1939, best known for its spiced chevon biryani and borhani, with locations offering late-night hours across the city.",
+food-65fca693-3973-4876-98a6-95a349d04bbe,dist-dhaka,Dhaka,ঢাকা,Dhaka,Food,Famous Food,Dhaka Orosh Biryani,ঢাকার ওরসের বিরিয়ানি,Biryani associated with orsh religious gatherings in Dhaka.,
+food-a6b4e042-8dd1-486f-83c1-b951f6ec077e,dist-rajshahi,Rajshahi,রাজশাহী,Rajshahi,Food,Famous Food,Kala Bhuna (Hanif Mama),কালা ভুনা (হানিফ মামা),"Slow-cooked, spiced beef associated with Hanif Mama in Nowhata, Rajshahi.",
+food-f8a5a681-9457-4522-b90c-282b3ba89266,dist-dhaka,Dhaka,ঢাকা,Dhaka,Food,Famous Food,Haji Biryani,হাজির বিরিয়ানি,Traditional spiced goat-meat biryani from Old Dhaka.,

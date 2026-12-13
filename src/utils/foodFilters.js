@@ -51,7 +51,7 @@ export function filterFoods(foods, districts, divisions, filters = DEFAULT_FOOD_
         if (savedOnly && !saved.has(food.id)) return false;
         const text = [food.name, food.nameBn, food.type, FOOD_TYPE_BN[food.type],
             food.districtName, food.districtNameBn, d?.name, d?.nameBn, div?.name, div?.nameBn,
-            food.description].filter(Boolean).join(' ').toLowerCase();
+            food.description, food.descriptionBn].filter(Boolean).join(' ').toLowerCase();
         return terms.every(term => text.includes(term));
     });
     const name = food => lang === 'bn' ? food.nameBn || food.name || '' : food.name || '';

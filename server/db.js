@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { PrismaClient } from '@prisma/client';
 import { createInitialUsers, } from './data/seedData.js';
+import { refreshCatalogueLanguage } from './languageCorrections.js';
 // SQLite is the authoritative store. The in-process arrays retain the existing
 // REST API's filtering/sorting logic and are rehydrated on every restart.
 process.env.DATABASE_URL ||= 'file:./bhromon.sqlite';
@@ -183,6 +184,7 @@ export async function initDb() {
     await importAdminContent();
     await refreshFoodPhotos();
     await removeRetiredFoodItems();
+    await refreshCatalogueLanguage(prisma);
     await reload();
 }
 // Persist only changed rows using Prisma, within an atomic transaction.

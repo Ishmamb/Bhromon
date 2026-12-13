@@ -126,7 +126,7 @@ export const FoodPage = ({ lang, foods, districts = [], divisions = [], user, on
                   <h3 className="text-lg font-bold text-slate-900">
                     {bn ? food.nameBn || food.name : food.name}
                   </h3>
-                  <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">{food.description}</p>
+                  <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">{bn ? food.descriptionBn || food.description : food.description}</p>
                   {food.catalogId && <a href={`/public/food-photo-credits.html#${food.id}`} target="_blank" rel="noreferrer" className="inline-block text-[10px] text-slate-500 underline mt-2">Photo source</a>}
                 </div>
               </div>
