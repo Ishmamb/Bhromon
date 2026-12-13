@@ -8,12 +8,12 @@ import { YouTubeBackdrop } from './YouTubeBackdrop.jsx';
  * Cinematic full-bleed hero.
  *
  * Background priority:
- *   1. A muted, looping YouTube video on capable connections.
- *   2. A static poster photograph everywhere else.
+ *   1. A muted YouTube video that plays on load and keeps playing for the
+ *      whole session.
+ *   2. A static poster photograph, used only if the video cannot be played
+ *      at all.
  *
- * The video is never loaded on small screens or when the visitor has asked
- * for reduced motion — mobile connections in Bangladesh are often slow and
- * a poster alone is the responsible choice.
+ * The video is skipped only when the visitor has asked for reduced motion.
  */
 export const Hero = ({ lang, t, onNavigate, onQuickSearch }) => {
     const [query, setQuery] = useState('');
@@ -23,46 +23,27 @@ export const Hero = ({ lang, t, onNavigate, onQuickSearch }) => {
 
     useEffect(() => {
         const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-        const narrowQuery = window.matchMedia('(max-width: 767px)');
 
         /**
-         * The hero video is a large download, so it is only mounted when the
-         * connection and the visitor's preferences both allow it. The checks
-         * are re-evaluated on change so a visitor who turns on reduced motion
-         * or resizes into a narrow window stops the video immediately.
+         * The video plays on load and keeps playing for the whole session.
+         *
+         * Only a visitor who has asked for reduced motion is opted out —
+         * that is an explicit accessibility preference. Everything else
+         * (screen size, connection speed) still gets the video, because the
+         * poster alone would leave the hero looking broken rather than
+         * deliberately calm.
          */
         const evaluate = () => {
-            const reduced = reducedQuery.matches;
-            const narrow = narrowQuery.matches;
-            const saveData = navigator.connection?.saveData === true;
-            const slowLink = /2g/.test(navigator.connection?.effectiveType || '');
-            if (reduced || narrow || saveData || slowLink) {
-                setCanPlayVideo(false);
-                return;
-            }
-            setCanPlayVideo(true);
+            setCanPlayVideo(!reducedQuery.matches);
         };
 
         evaluate();
 
         reducedQuery.addEventListener('change', evaluate);
-        narrowQuery.addEventListener('change', evaluate);
         return () => {
             reducedQuery.removeEventListener('change', evaluate);
-            narrowQuery.removeEventListener('change', evaluate);
         };
     }, []);
-
-    // The poster is the guaranteed fallback. If the video has not become
-    // ready shortly after mounting, drop the video layer entirely rather
-    // than leaving a transparent element over the photograph.
-    useEffect(() => {
-        if (!canPlayVideo) return undefined;
-        const timer = setTimeout(() => {
-            if (!videoReady) setCanPlayVideo(false);
-        }, 8000);
-        return () => clearTimeout(timer);
-    }, [canPlayVideo, videoReady]);
 
     const handleVideoReady = useCallback(() => setVideoReady(true), []);
     const handleVideoError = useCallback(() => {

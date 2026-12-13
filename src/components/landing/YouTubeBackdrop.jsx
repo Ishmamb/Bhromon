@@ -91,6 +91,31 @@ export const YouTubeBackdrop = ({
                             if (cancelled) return;
                             onError?.();
                         },
+                        onStateChange: (event) => {
+                            /*
+                             * Browsers pause the embed when the tab is
+                             * backgrounded or when autoplay is declined.
+                             * This keeps the video playing for the whole
+                             * session rather than stopping at the first
+                             * interruption.
+                             */
+                            const states = window.YT?.PlayerState;
+                            if (!states) return;
+
+                            // Already playing, or busy loading — nothing to do.
+                            if (event.data === states.PLAYING) return;
+                            if (event.data === states.BUFFERING) return;
+
+                            // The player has not started yet; the ready
+                            // handler will kick it off.
+                            if (event.data === states.UNSTARTED) return;
+
+                            try {
+                                event.target.playVideo();
+                            } catch {
+                                // The player may be mid-teardown.
+                            }
+                        },
                     },
                 });
 
@@ -102,14 +127,48 @@ export const YouTubeBackdrop = ({
 
         return () => {
             cancelled = true;
-            try {
-                playerRef.current?.destroy();
-            } catch {
-                // The player may already be gone if the page is unloading.
+            /*
+             * The player is deliberately left running. It is a background
+             * element for the whole session, and destroying it on unmount
+             * would stop the video and reload it from the network the next
+             * time it mounts. `destroy()` is called only when the page is
+             * actually being torn down.
+             */
+            const player = playerRef.current;
+            if (player) {
+                window.addEventListener('pagehide', () => {
+                    try {
+                        player.destroy();
+                    } catch {
+                        // Already gone.
+                    }
+                }, { once: true });
             }
-            playerRef.current = null;
         };
     }, [videoId, startAt, onReady, onError]);
+
+    /*
+     * A watchdog restarts playback if the embed stops on its own — for
+     * example after a memory reclaim or a dropped connection. This runs for
+     * the life of the session.
+     */
+    useEffect(() => {
+        if (!ready) return undefined;
+
+        const tick = setInterval(() => {
+            const player = playerRef.current;
+            if (!player || typeof player.getPlayerState !== 'function') return;
+            const state = player.getPlayerState();
+            if (state === window.YT?.PlayerState?.PLAYING) return;
+            try {
+                player.playVideo();
+            } catch {
+                // The player may be mid-teardown.
+            }
+        }, 3000);
+
+        return () => clearInterval(tick);
+    }, [ready]);
 
     return (
         <div
