@@ -3,11 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Discover Bangladesh, explore all 64 districts, and plan your journey." />
-    <title>BanglaVoyage — Discover Bangladesh. Plan Your Journey.</title>
+    <meta name="description" content="ভ্রমণ (Bhromon) — Discover Bangladesh beyond the ordinary. Explore destinations, six seasons, cultural experiences and plan your journey across all 64 districts." />
+    <meta name="theme-color" content="#103D32" />
+    <meta property="og:title" content="ভ্রমণ · Bhromon — Discover Bangladesh Beyond the Ordinary" />
+    <meta property="og:description" content="From the hills of Bandarban to the rivers of Barishal — discover the destinations, cultures, flavours and experiences that make Bangladesh extraordinary." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@300;400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      /* Apply the saved language before first paint so the Bengali type
+         treatment (`:lang(bn)`) is correct from the very first frame. */
+      (function () {
+        try {
+          if (localStorage.getItem('bv_lang') === 'bn') {
+            document.documentElement.lang = 'bn';
+          }
+        } catch (error) {
+          /* localStorage can be unavailable in private modes; the default
+             English document language is a safe fallback. */
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

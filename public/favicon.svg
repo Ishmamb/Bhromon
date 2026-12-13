@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Bhromon">
+  <rect width="64" height="64" fill="#103D32"/>
+  <!-- Stylised river delta: three channels meeting the sea. -->
+  <g fill="none" stroke="#D9AA52" stroke-width="3.4" stroke-linecap="round">
+    <path d="M32 10 L32 30"/>
+    <path d="M32 30 C 32 42, 20 44, 16 54"/>
+    <path d="M32 30 C 32 42, 44 44, 48 54"/>
+  </g>
+  <circle cx="32" cy="30" r="4.2" fill="#D9AA52"/>
+  <path d="M10 54 H54" stroke="#F5F0E6" stroke-width="2.6" stroke-linecap="round" opacity="0.9"/>
+</svg>

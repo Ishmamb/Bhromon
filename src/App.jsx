@@ -3,6 +3,7 @@ import { ArrowLeft } from 'lucide-react';
 import { translations } from './i18n/translations.js';
 import { createNavigationHistory, navigateTo, goBack } from './utils/navigationHistory.js';
 import { Navbar } from './components/Navbar.jsx';
+import { SiteFooter } from './components/SiteFooter.jsx';
 import { HomePage } from './pages/HomePage.jsx';
 import { ExplorePage } from './pages/ExplorePage.jsx';
 import { DistrictDetailPage } from './pages/DistrictDetailPage.jsx';
@@ -19,6 +20,15 @@ export default function App() {
         const saved = localStorage.getItem('bv_lang');
         return saved === 'bn' ? 'bn' : 'en';
     });
+    /*
+     * The document language drives the `:lang(bn)` rules in index.css — the
+     * Bengali font stack, the looser leading and the heading overrides all
+     * hang off it. Without this the whole Bengali type treatment never
+     * applies, and screen readers announce Bengali copy with an English voice.
+     */
+    useEffect(() => {
+        document.documentElement.lang = lang;
+    }, [lang]);
     const [divisions, setDivisions] = useState([]);
     const [districts, setDistricts] = useState([]);
     const [destinations, setDestinations] = useState([]);
@@ -125,7 +135,7 @@ export default function App() {
         notify('Signed out');
     };
     return (<div className="min-h-screen flex flex-col bg-[#FAFBF9] text-[#111827]">
-      <Navbar currentPage={page} onNavigate={handleNavigate} lang={lang} onToggleLang={handleToggleLang} user={user}/>
+      <Navbar currentPage={page} onNavigate={handleNavigate} lang={lang} onToggleLang={handleToggleLang} user={user} overlay/>
 
       <main className="flex-1">
         {page !== 'home' && navigationHistory.length > 1 && (
@@ -136,7 +146,7 @@ export default function App() {
             </button>
           </div>
         )}
-        {page === 'home' && (<HomePage lang={lang} destinations={destinations} foods={foods} onNavigate={handleNavigate} onQuickSearch={handleQuickSearch}/>)}
+        {page === 'home' && (<HomePage lang={lang} destinations={destinations} districts={districts} foods={foods} onNavigate={handleNavigate} onQuickSearch={handleQuickSearch}/>)}
         {page === 'explore' && (<ExplorePage key={exploreQuery} lang={lang} divisions={divisions} districts={districts} destinations={destinations} initialQuery={exploreQuery} onNavigate={handleNavigate}/>)}
         {page === 'district' && (<DistrictDetailPage districtId={paramId} lang={lang} user={user} onToggleVisited={handleToggleVisitedDistrict} onNavigate={handleNavigate}/>)}
         {page === 'destination' && (<DestinationDetailPage destinationId={paramId} lang={lang} user={user} onToggleSave={handleToggleSaveDestination} onNavigate={handleNavigate}/>)}
@@ -151,23 +161,7 @@ export default function App() {
         {page === 'admin' && (<React.Suspense fallback={<div className="page-shell py-12 text-sm text-slate-500">Loading admin dashboard…</div>}><AdminPage user={user} districts={districts} onRefreshData={loadAllData}/></React.Suspense>)}
       </main>
 
-      {/* Quiet Footer */}
-      <footer className="bg-white border-t border-slate-200 py-8 text-xs text-slate-500 no-print mb-14 lg:mb-0">
-        <div className="page-shell flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="font-bold text-slate-900">
-            BanglaVoyage — Discover Bangladesh. Plan Your Journey.
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
-            <button type="button" onClick={() => handleNavigate('explore')} className="hover:text-[#006A4E] cursor-pointer">
-              64 Districts
-            </button>
-            <button type="button" onClick={() => handleNavigate('planner')} className="hover:text-[#006A4E] cursor-pointer">
-              Trip Planner
-            </button>
-            <a href="/public/photo-credits.html" target="_blank" rel="noreferrer" className="hover:text-[#006A4E]">Photo credits</a>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter lang={lang} onNavigate={handleNavigate}/>
 
       {/* Toast Notification */}
       {toast && (<div role="status" className="fixed bottom-20 lg:bottom-6 right-6 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold">
