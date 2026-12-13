@@ -142,7 +142,7 @@ export default function App() {
         {page === 'destination' && (<DestinationDetailPage destinationId={paramId} lang={lang} user={user} onToggleSave={handleToggleSaveDestination} onNavigate={handleNavigate}/>)}
         {page === 'planner' && (<TripPlannerPage lang={lang} districts={districts} destinations={destinations} user={user} onTripSaved={loadAllData} onNotify={notify}/>)}
         {page === 'maps' && (<MapsPage lang={lang} divisions={divisions} districts={districts} destinations={destinations} user={user} onToggleVisitedDistrict={handleToggleVisitedDistrict} onNavigate={handleNavigate}/>)}
-        {page === 'food' && (<FoodPage lang={lang} foods={foods} user={user} onToggleSaveFood={handleToggleSaveFood}/>)}
+        {page === 'food' && (<FoodPage lang={lang} foods={foods} districts={districts} divisions={divisions} user={user} onToggleSaveFood={handleToggleSaveFood}/>)}
         {page === 'profile' && (<ProfilePage lang={lang} user={user} districts={districts} destinations={destinations} foods={foods} onAuthSuccess={(u) => {
                 setUser(u);
                 notify(`Welcome, ${u.name}!`);
