@@ -1,9 +1,12 @@
 import React, { useState, useMemo } from 'react';
 import { ArrowUp, ArrowDown, Printer, Save, Sparkles, Check } from 'lucide-react';
 import { generateItinerary } from '../utils/tripOptimizer.js';
-export const TripPlannerPage = ({ lang, districts, destinations, user, onTripSaved, onNotify, }) => {
+import { filterPlannerDestinations, plannerDistrictOptions } from '../utils/plannerFilters.js';
+export const TripPlannerPage = ({ lang, divisions, districts, destinations, user, onTripSaved, onNotify, }) => {
     const [startLocation, setStartLocation] = useState('Dhaka');
     const [selectedIds, setSelectedIds] = useState(['dest-4', 'dest-7', 'dest-16']);
+    const [divisionFilter, setDivisionFilter] = useState('all');
+    const [districtFilter, setDistrictFilter] = useState('all');
     const [days, setDays] = useState(3);
     const [people, setPeople] = useState(2);
     const [budgetBdt, setBudgetBdt] = useState(20000);
@@ -18,6 +21,15 @@ export const TripPlannerPage = ({ lang, districts, destinations, user, onTripSav
             .map((id) => destinations.find((d) => d.id === id))
             .filter((d) => Boolean(d));
     }, [selectedIds, destinations]);
+    const districtOptions = useMemo(() => plannerDistrictOptions(districts, divisionFilter, lang), [districts, divisionFilter, lang]);
+    const visibleDestinations = useMemo(() => filterPlannerDestinations(destinations, districts, divisionFilter, districtFilter), [destinations, districts, divisionFilter, districtFilter]);
+    const hiddenSelectedCount = selectedDestinations.filter(dest => !visibleDestinations.some(visible => visible.id === dest.id)).length;
+    const filtersActive = divisionFilter !== 'all' || districtFilter !== 'all';
+    const resetFilters = () => {
+        setDivisionFilter('all');
+        setDistrictFilter('all');
+    };
+    const locationLabel = location => lang === 'bn' ? location.nameBn || location.name : location.name;
     const itinerary = useMemo(() => {
         return generateItinerary({
             startLocation,
@@ -139,14 +151,43 @@ export const TripPlannerPage = ({ lang, districts, destinations, user, onTripSav
           {/* Step 2: Select Destinations */}
           <div>
             <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-              2. Which places do you want to visit? ({selectedIds.length} selected)
+              {lang === 'bn' ? '২. কোন জায়গাগুলো দেখতে চান?' : '2. Which places do you want to visit?'} ({selectedDestinations.length} {lang === 'bn' ? 'নির্বাচিত' : 'selected'})
             </label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2">
+              <label className="block min-w-0 text-xs font-medium text-slate-600">
+                {lang === 'bn' ? 'বিভাগ' : 'Division'}
+                <select value={divisionFilter} onChange={e => {
+                    setDivisionFilter(e.target.value);
+                    setDistrictFilter('all');
+                }} className="mt-1 w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-white">
+                  <option value="all">{lang === 'bn' ? 'সব বিভাগ' : 'All divisions'}</option>
+                  {divisions.map(division => <option key={division.id} value={division.id}>{locationLabel(division)}</option>)}
+                </select>
+              </label>
+              <label className="block min-w-0 text-xs font-medium text-slate-600">
+                {lang === 'bn' ? 'জেলা' : 'District'}
+                <select value={districtFilter} onChange={e => setDistrictFilter(e.target.value)} className="mt-1 w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-white">
+                  <option value="all">{lang === 'bn' ? 'সব জেলা' : 'All districts'}</option>
+                  {districtOptions.map(district => <option key={district.id} value={district.id}>{locationLabel(district)}</option>)}
+                </select>
+              </label>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2 text-xs text-slate-500">
+              <span role="status">{visibleDestinations.length} {lang === 'bn' ? 'টি দর্শনীয় স্থান' : 'places available'}</span>
+              {filtersActive && <button type="button" onClick={resetFilters} className="font-semibold text-[#006A4E] hover:underline cursor-pointer">
+                {lang === 'bn' ? 'ফিল্টার মুছুন' : 'Clear filters'}
+              </button>}
+            </div>
+            {hiddenSelectedCount > 0 && <p className="text-xs text-slate-600 mb-2">
+              {lang === 'bn' ? `এই ফিল্টারের বাইরে ${hiddenSelectedCount}টি নির্বাচিত স্থান ভ্রমণ পরিকল্পনায় রয়েছে।` : `${hiddenSelectedCount} selected outside these filters remain in your trip.`}
+            </p>}
             <div className="max-h-48 overflow-y-auto border border-slate-200 rounded-xl p-2 space-y-1">
-              {destinations.map((dest) => {
+              {visibleDestinations.length === 0 && <p className="px-3 py-4 text-xs text-slate-500 text-center">{lang === 'bn' ? 'এই ফিল্টারে কোনো দর্শনীয় স্থান পাওয়া যায়নি।' : 'No places match these filters.'}</p>}
+              {visibleDestinations.map((dest) => {
             const checked = selectedIds.includes(dest.id);
-            return (<button key={dest.id} type="button" onClick={() => toggleDestination(dest.id)} className={`w-full text-left px-3 py-1.5 rounded-lg text-xs flex items-center justify-between cursor-pointer ${checked ? 'bg-[#006A4E]/10 text-[#006A4E] font-semibold' : 'hover:bg-slate-50 text-slate-700'}`}>
+            return (<button key={dest.id} type="button" aria-pressed={checked} onClick={() => toggleDestination(dest.id)} className={`w-full text-left px-3 py-1.5 rounded-lg text-xs flex items-center justify-between cursor-pointer ${checked ? 'bg-[#006A4E]/10 text-[#006A4E] font-semibold' : 'hover:bg-slate-50 text-slate-700'}`}>
                     <span>
-                      {dest.name} · <span className="text-slate-400">{dest.districtName}</span>
+                      {locationLabel(dest)} · <span className="text-slate-500">{lang === 'bn' ? dest.districtNameBn || dest.districtName : dest.districtName}</span>
                     </span>
                     {checked && <Check className="w-3.5 h-3.5"/>}
                   </button>);
