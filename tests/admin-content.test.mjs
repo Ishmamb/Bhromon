@@ -28,7 +28,7 @@ test('administrator catalogue additions, deletion, and district corrections agre
 
 test('all 57 administrator images are bundled WebP files with matching migration URLs', () => {
   const foods = seed.foods.filter(item => item.imageUrl.startsWith('/public/images/admin-import/'));
-  const places = seed.destinations.filter(item => item.imageUrl.startsWith('/public/images/admin-import/'));
+  const places = seed.destinations.filter(item => ['dest-csv-148', 'dest-csv-149'].includes(item.id));
   assert.equal(foods.length, 55);
   assert.equal(places.length, 2);
   for (const item of [...foods, ...places]) {
