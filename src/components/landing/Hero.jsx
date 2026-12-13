@@ -76,13 +76,14 @@ export const Hero = ({ lang, t, onNavigate, onQuickSearch }) => {
                 />
             </div>
 
-            {/* YouTube backdrop, layered over the poster once it can play. */}
+            {/*
+              The YouTube backdrop, layered over the poster. It is mounted as
+              soon as the section renders so the player can start fetching
+              immediately — waiting for a "ready" signal before mounting would
+              delay the first frame and lose the autoplay window.
+            */}
             {canPlayVideo && (
-                <div
-                    className={`absolute inset-0 -z-10 overflow-hidden transition-opacity duration-[1200ms] ease-out ${
-                        videoReady ? 'opacity-100' : 'opacity-0'
-                    }`}
-                >
+                <div className="absolute inset-0 -z-10 overflow-hidden">
                     <YouTubeBackdrop
                         videoId={heroMedia.youtubeId}
                         startAt={heroMedia.youtubeStart}

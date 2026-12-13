@@ -320,11 +320,24 @@
 /* --------------------------------------------------------------------------
    YouTube backdrop
 
-   The player is created by the YouTube API, which replaces the host element
-   with its own iframe. That iframe keeps a fixed 16:9 shape, so it is sized
-   to cover the host and then scaled up slightly — otherwise it would
-   letterbox inside a tall hero and leave bars at the top and bottom.
+   The player is created by the YouTube API, which replaces the element it is
+   given with its own iframe. That iframe keeps a fixed 16:9 shape, so it is
+   sized to cover the backdrop and then scaled up slightly — otherwise it
+   would letterbox inside a tall hero and leave bars at the top and bottom.
+
+   The target element is the one the API replaces; the container around it
+   is React-owned and stays in place.
    -------------------------------------------------------------------------- */
+
+.yt-backdrop {
+  position: relative;
+  overflow: hidden;
+}
+
+.yt-backdrop__target {
+  position: absolute;
+  inset: 0;
+}
 
 .yt-backdrop iframe {
   position: absolute;

@@ -1,15 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 /**
- * A muted, looping YouTube video used as a page backdrop.
+ * A muted YouTube video used as a page backdrop.
  *
  * The YouTube IFrame Player API is used rather than a plain `<iframe>` so the
  * video can be started at a timestamp, muted, looped and autoplayed without
- * showing the player chrome. The player is loaded only when the visitor's
- * device and preferences allow it — small screens, reduced motion and
- * data-saver connections fall back to the poster image.
+ * showing the player chrome.
  *
- * The API script is shared: several backdrops on one page load it once.
+ * The player is mounted into an inner element that React does not manage.
+ * `new YT.Player(element)` replaces the element it is given with an iframe of
+ * its own, so pointing it at a React-rendered node would leave React holding
+ * a reference to a node that is no longer in the document. The container
+ * below is React-owned, the target inside it is not, and the player swaps
+ * only the target.
  */
 
 let apiPromise = null;
@@ -24,8 +27,8 @@ function loadYouTubeApi() {
             return;
         }
 
-        // The API calls back with a global name, which it sets before this
-        // script is appended.
+        // The API calls back through this global, which it sets before the
+        // script finishes loading.
         const previous = window.onYouTubeIframeAPIReady;
         window.onYouTubeIframeAPIReady = () => {
             if (typeof previous === 'function') previous();
@@ -49,18 +52,35 @@ export const YouTubeBackdrop = ({
     onReady,
     onError,
 }) => {
-    const hostRef = useRef(null);
+    // The container is React-owned; the target inside it is handed to the
+    // API and replaced by the player's iframe.
+    const containerRef = useRef(null);
+    const targetRef = useRef(null);
     const playerRef = useRef(null);
     const [ready, setReady] = useState(false);
 
     useEffect(() => {
         let cancelled = false;
 
+        /*
+         * The target is created imperatively rather than rendered by React.
+         * The API replaces this node with its own iframe, and React would
+         * otherwise try to reconcile a child that no longer exists — which
+         * pulls the iframe back out of the document.
+         */
+        const container = containerRef.current;
+        if (!container) return undefined;
+
+        const target = document.createElement('div');
+        target.className = 'yt-backdrop__target';
+        container.appendChild(target);
+        targetRef.current = target;
+
         loadYouTubeApi()
             .then((YT) => {
-                if (cancelled || !hostRef.current) return;
+                if (cancelled || !target.isConnected) return;
 
-                const player = new YT.Player(hostRef.current, {
+                const player = new YT.Player(target, {
                     videoId,
                     playerVars: {
                         // Start a little way in, as requested.
@@ -83,6 +103,18 @@ export const YouTubeBackdrop = ({
                             // always muted by the `mute` playerVar alone.
                             event.target.mute();
                             event.target.setLoop(true);
+
+                            /*
+                             * Autoplay can be refused by the browser. Asking
+                             * for playback again once the player is live is
+                             * what actually starts the video.
+                             */
+                            try {
+                                event.target.playVideo();
+                            } catch {
+                                // Fall through — the watchdog will retry.
+                            }
+
                             if (cancelled) return;
                             setReady(true);
                             onReady?.();
@@ -172,7 +204,7 @@ export const YouTubeBackdrop = ({
 
     return (
         <div
-            ref={hostRef}
+            ref={containerRef}
             className={`yt-backdrop ${className}`}
             aria-hidden="true"
             tabIndex={-1}
