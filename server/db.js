@@ -71,6 +71,49 @@ async function refreshFoodCatalog() {
         await tx.catalogMigration.create({ data: { id: FOOD_CATALOG_RELEASE } });
     }, { timeout: 30000 });
 }
+// Import the administrator's additions and name corrections once. The uploaded
+// SQLite file is deliberately not distributed: only public catalogue data is used.
+const ADMIN_CONTENT_RELEASE = 'admin-content-20261213-v1';
+async function importAdminContent() {
+    const manifest = JSON.parse(fs.readFileSync(path.resolve('server/data/admin-content-import.json'), 'utf8'));
+    const catalogue = JSON.parse(fs.readFileSync(path.resolve('server/data/food-catalog.json'), 'utf8'));
+    const byId = new Map(catalogue.map(item => [item.id, item]));
+    await prisma.$transaction(async tx => {
+        if (await tx.catalogMigration.findUnique({ where: { id: ADMIN_CONTENT_RELEASE } }))
+            return;
+        let sortOrder = (await tx.foodProduct.aggregate({ _max: { sortOrder: true } }))._max.sortOrder ?? -1;
+        for (const id of manifest.addedFoodIds) {
+            const { previousImageUrl, ...item } = byId.get(id);
+            const existing = await tx.foodProduct.findUnique({ where: { id } });
+            if (!existing)
+                await tx.foodProduct.create({ data: { ...item, sortOrder: ++sortOrder } });
+            else if (!existing.catalogId)
+                await tx.foodProduct.update({ where: { id }, data: { catalogId: item.catalogId } });
+        }
+        for (const { id, field, previous, value } of manifest.foodNameUpdates) {
+            // Do not overwrite subsequent edits on another deployed database.
+            if (!['name', 'nameBn'].includes(field))
+                continue;
+            await tx.foodProduct.updateMany({ where: { id, [field]: previous }, data: { [field]: value } });
+        }
+        for (const { id, previous, value } of manifest.foodDistrictUpdates) {
+            // Correct the submitted district only when it still has the original assignment.
+            await tx.foodProduct.updateMany({ where: { id, districtId: previous }, data: { districtId: value } });
+        }
+        if (manifest.deletedFoodIds.length) {
+            const deleted = new Set(manifest.deletedFoodIds);
+            for (const user of await tx.user.findMany({ select: { id: true, savedFoodIds: true } })) {
+                if (!Array.isArray(user.savedFoodIds))
+                    continue;
+                const saved = user.savedFoodIds.filter(id => !deleted.has(id));
+                if (saved.length !== user.savedFoodIds.length)
+                    await tx.user.update({ where: { id: user.id }, data: { savedFoodIds: saved } });
+            }
+            await tx.foodProduct.deleteMany({ where: { id: { in: manifest.deletedFoodIds } } });
+        }
+        await tx.catalogMigration.create({ data: { id: ADMIN_CONTENT_RELEASE } });
+    }, { timeout: 30000 });
+}
 // Apply corrections to the bundled food photos without overwriting an admin's upload.
 async function refreshFoodPhotos() {
     const updates = JSON.parse(fs.readFileSync(path.resolve('server/data/food-image-updates.json'), 'utf8'));
@@ -137,6 +180,7 @@ export async function initDb() {
     }
     await refreshPlacePhotos();
     await refreshFoodCatalog();
+    await importAdminContent();
     await refreshFoodPhotos();
     await removeRetiredFoodItems();
     await reload();

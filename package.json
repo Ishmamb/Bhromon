@@ -9,7 +9,7 @@
     "build": "prisma generate && vite build",
     "start": "npm run db:setup && node server.js --production",
     "lint": "node scripts/check-js.mjs",
-    "test": "node --test src/utils/tripOptimizer.test.js src/utils/navigationHistory.test.js src/utils/foodFilters.test.js",
+    "test": "node --test src/utils/tripOptimizer.test.js src/utils/navigationHistory.test.js src/utils/foodFilters.test.js tests/admin-content.test.mjs",
     "test:integration": "node --test tests/api.test.mjs",
     "db:studio": "prisma studio",
     "admin:setup": "npm run db:setup && node scripts/setup-admin.mjs"

@@ -1888,5 +1888,29 @@
     "id": "dest-csv-232",
     "previousImageUrl": "/public/images/places/dist-mymensingh.webp?photoContext=district",
     "imageUrl": "/public/images/places/dest-csv-232-verified.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-148",
+    "previousImageUrl": "/public/images/places/dest-csv-149-last.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-148.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-148",
+    "previousImageUrl": "/public/images/admin-uploads/94330508-242b-44f4-9149-f33d80572f09.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-148.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-149",
+    "previousImageUrl": "/public/images/places/dest-csv-149-last.webp",
+    "imageUrl": "/public/images/admin-import/dest-csv-149.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-149",
+    "previousImageUrl": "/public/images/admin-uploads/f5bcda1a-e6ec-4d21-8218-37194a5052b0.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-149.webp"
   }
 ]

@@ -5717,7 +5717,7 @@
       "descriptionBn": "নড়াইল জেলার Narail Sadar এলাকায় অবস্থিত দর্শনীয় স্থান: Home, museum and grave of painter S.M. Sultan on the Chitra.",
       "lat": 23.1975,
       "lng": 89.5127,
-      "imageUrl": "/public/images/places/dest-csv-149-last.webp?photoContext=district",
+      "imageUrl": "/public/images/admin-import/dest-csv-148.webp",
       "bestTime": "November to March",
       "estimatedCostBdt": 3200,
       "entryFeeBdt": 0,
@@ -5743,7 +5743,7 @@
       "descriptionBn": "নড়াইল জেলার Narail Sadar এলাকায় অবস্থিত দর্শনীয় স্থান: Scenic river celebrated in art; boat races in season.",
       "lat": 23.1452,
       "lng": 89.5377,
-      "imageUrl": "/public/images/places/dest-csv-149-last.webp",
+      "imageUrl": "/public/images/admin-import/dest-csv-149.webp",
       "bestTime": "November to March",
       "estimatedCostBdt": 3200,
       "entryFeeBdt": 0,
@@ -7646,7 +7646,7 @@
       "districtId": "dist-narayanganj",
       "description": "Fine patterned handwoven sarees made in the Rupganj and Sonargaon weaving belt.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/jamdani.webp"
+      "imageUrl": "/public/images/admin-import/food-3.webp"
     },
     {
       "id": "local-narayanganj-04",
@@ -7679,7 +7679,7 @@
       "districtId": "dist-tangail",
       "description": "Distinctive saree woven on traditional looms.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/tangail-saree.webp?photoContext=item"
+      "imageUrl": "/public/images/admin-import/food-14.webp"
     },
     {
       "id": "local-kishoreganj-01",
@@ -7690,7 +7690,7 @@
       "districtId": "dist-kishoreganj",
       "description": "Seasonal fish dishes associated with the district's haor wetlands.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/fish-curry.webp?photoContext=item"
+      "imageUrl": "/public/images/admin-import/local-kishoreganj-01.webp"
     },
     {
       "id": "local-manikganj-03",
@@ -7701,7 +7701,7 @@
       "districtId": "dist-manikganj",
       "description": "Traditional date palm jaggery associated with Harirampur, Manikganj.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/jaggery.webp?photoContext=related"
+      "imageUrl": "/public/images/admin-import/local-manikganj-03.webp"
     },
     {
       "id": "local-munshiganj-01",
@@ -7712,7 +7712,7 @@
       "districtId": "dist-munshiganj",
       "description": "Traditional sweet-shop products associated with Bhagyakul in Bikrampur.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/milk-sweets.webp?photoContext=related"
+      "imageUrl": "/public/images/admin-import/local-munshiganj-01.webp"
     },
     {
       "id": "local-munshiganj-03",
@@ -7723,7 +7723,7 @@
       "districtId": "dist-munshiganj",
       "description": "Potatoes grown in the district's established potato-producing area.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/potato.webp?photoContext=item"
+      "imageUrl": "/public/images/admin-import/local-munshiganj-03.webp"
     },
     {
       "id": "local-narsingdi-03",
@@ -7750,13 +7750,13 @@
     {
       "id": "local-rajbari-01",
       "catalogId": "local-rajbari-01",
-      "name": "Goalondo Steamer Chicken Curry",
-      "nameBn": "গোয়ালন্দের স্টিমার চিকেন কারি",
+      "name": "Padma Fish",
+      "nameBn": "পদ্মার মাছ",
       "type": "Famous Food",
       "districtId": "dist-rajbari",
       "description": "Rustic chicken curry associated with the historic Goalondo river steamer route.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/chicken-curry.webp?photoContext=related"
+      "imageUrl": "/public/images/admin-import/local-rajbari-01.webp"
     },
     {
       "id": "local-shariatpur-01",
@@ -7778,7 +7778,7 @@
       "districtId": "dist-chattogram",
       "description": "Spiced beef curry served at traditional mezban gatherings.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/beef-curry.webp?photoContext=related"
+      "imageUrl": "/public/images/admin-import/food-10.webp"
     },
     {
       "id": "local-chattogram-03",
@@ -7789,7 +7789,7 @@
       "districtId": "dist-chattogram",
       "description": "Salted or sun-dried seafood sold in coastal markets.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/review-dried-fish.webp?photoContext=item"
+      "imageUrl": "/public/images/admin-import/local-chattogram-03.webp"
     },
     {
       "id": "local-chattogram-04",
@@ -7811,7 +7811,7 @@
       "districtId": "dist-cox-s-bazar",
       "description": "Fresh catch served fried or grilled in coastal restaurants.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/review-fried-fish.webp?photoContext=item"
+      "imageUrl": "/public/images/admin-import/local-cox-s-bazar-01.webp"
     },
     {
       "id": "food-22",
@@ -7822,7 +7822,7 @@
       "districtId": "dist-cox-s-bazar",
       "description": "Sun-dried marine fish processed in coastal drying yards.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/review-dried-fish.webp?photoContext=item"
+      "imageUrl": "/public/images/admin-import/food-22.webp"
     },
     {
       "id": "local-cox-s-bazar-04",
@@ -7866,7 +7866,7 @@
       "districtId": "dist-bandarban",
       "description": "A traditional preparation using young bamboo shoots in hill cuisine.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/bamboo-shoot.webp?photoContext=related"
+      "imageUrl": "/public/images/admin-import/local-bandarban-01.webp"
     },
     {
       "id": "local-khagrachhari-01",
@@ -7877,7 +7877,7 @@
       "districtId": "dist-khagrachhari",
       "description": "Hill-Tracts vegetable dish associated with Indigenous food traditions.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/bamboo-shoot.webp?photoContext=related"
+      "imageUrl": "/public/images/admin-import/local-khagrachhari-01.webp"
     },
     {
       "id": "local-khagrachhari-03",
@@ -7910,7 +7910,7 @@
       "districtId": "dist-cumilla",
       "description": "Handspun and handwoven cotton fabric associated with Cumilla.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/khadi.webp?photoContext=item"
+      "imageUrl": "/public/images/admin-import/local-cumilla-03.webp"
     },
     {
       "id": "local-feni-01",
@@ -7976,7 +7976,7 @@
       "districtId": "dist-sylhet",
       "description": "Beef curry flavoured with the region's aromatic citrus.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/beef-curry.webp?photoContext=related"
+      "imageUrl": "/public/images/admin-import/food-11.webp"
     },
     {
       "id": "local-sylhet-03",
@@ -7987,7 +7987,7 @@
       "districtId": "dist-sylhet",
       "description": "Tea grown and processed in the Sylhet tea region.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/review-tea-leaves.webp?photoContext=item"
+      "imageUrl": "/public/images/admin-import/local-sylhet-03.webp"
     },
     {
       "id": "local-sylhet-04",
@@ -7998,7 +7998,7 @@
       "districtId": "dist-sylhet",
       "description": "Cool woven mats produced in the Sylhet region.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/shital-pati.webp"
+      "imageUrl": "/public/images/admin-import/local-sylhet-04.webp"
     },
     {
       "id": "food-4",
@@ -8020,7 +8020,7 @@
       "districtId": "dist-moulvibazar",
       "description": "Processed tea from the district's extensive tea estates.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/review-tea-leaves.webp?photoContext=item"
+      "imageUrl": "/public/images/admin-import/local-moulvibazar-03.webp"
     },
     {
       "id": "local-sunamganj-03",
@@ -8031,7 +8031,7 @@
       "districtId": "dist-sunamganj",
       "description": "Preserved freshwater fish associated with the haor fisheries.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/review-dried-fish.webp?photoContext=item"
+      "imageUrl": "/public/images/admin-import/local-sunamganj-03.webp"
     },
     {
       "id": "local-habiganj-03",
@@ -8042,7 +8042,7 @@
       "districtId": "dist-habiganj",
       "description": "Tea produced by estates in the district's tea-growing belt.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/review-tea-leaves.webp?photoContext=item"
+      "imageUrl": "/public/images/admin-import/local-habiganj-03.webp"
     },
     {
       "id": "local-patuakhali-01",
@@ -8053,7 +8053,7 @@
       "districtId": "dist-patuakhali",
       "description": "Fresh sea fish commonly served in Kuakata's coastal food stalls.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/review-fried-fish.webp?photoContext=item"
+      "imageUrl": "/public/images/admin-import/local-patuakhali-01.webp"
     },
     {
       "id": "local-patuakhali-03",
@@ -8064,7 +8064,7 @@
       "districtId": "dist-patuakhali",
       "description": "Preserved fish processed in coastal communities.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/review-dried-fish.webp?photoContext=item"
+      "imageUrl": "/public/images/admin-import/local-patuakhali-03.webp"
     },
     {
       "id": "food-30",
@@ -8108,7 +8108,7 @@
       "districtId": "dist-khulna",
       "description": "Meat curry flavoured with the aromatic chui jhal plant.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/beef-curry.webp?photoContext=related"
+      "imageUrl": "/public/images/admin-import/food-19.webp"
     },
     {
       "id": "local-khulna-03",
@@ -8130,7 +8130,7 @@
       "districtId": "dist-bagerhat",
       "description": "Seasonal honey harvested under applicable forest regulations in the Sundarbans region.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/honey.webp?photoContext=related"
+      "imageUrl": "/public/images/admin-import/local-bagerhat-03.webp"
     },
     {
       "id": "local-satkhira-01",
@@ -8163,7 +8163,7 @@
       "districtId": "dist-satkhira",
       "description": "A major local aquaculture product.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/shrimp.webp?photoContext=item"
+      "imageUrl": "/public/images/admin-import/local-satkhira-04.webp"
     },
     {
       "id": "local-jashore-01",
@@ -8174,7 +8174,7 @@
       "districtId": "dist-jashore",
       "description": "Traditional sweets associated with Jamtala in Jashore.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/milk-sweets.webp?photoContext=related"
+      "imageUrl": "/public/images/admin-import/local-jashore-01.webp"
     },
     {
       "id": "food-20",
@@ -8185,7 +8185,7 @@
       "districtId": "dist-jashore",
       "description": "Winter jaggery made from date palm sap.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/jaggery.webp?photoContext=related"
+      "imageUrl": "/public/images/admin-import/food-20.webp"
     },
     {
       "id": "local-jashore-04",
@@ -8196,7 +8196,7 @@
       "districtId": "dist-jashore",
       "description": "Commercial cut flowers produced around Godkhali in Jhikargacha.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/flowers.webp?photoContext=item"
+      "imageUrl": "/public/images/admin-import/local-jashore-04.webp"
     },
     {
       "id": "local-kushtia-01",
@@ -8207,7 +8207,7 @@
       "districtId": "dist-kushtia",
       "description": "Crisp traditional sweet made with sesame and sugar.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/milk-sweets.webp?photoContext=related"
+      "imageUrl": "/public/images/admin-import/local-kushtia-01.webp"
     },
     {
       "id": "local-chuadanga-03",
@@ -8218,7 +8218,7 @@
       "districtId": "dist-chuadanga",
       "description": "Traditional winter jaggery from date palm sap.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/jaggery.webp?photoContext=related"
+      "imageUrl": "/public/images/admin-import/local-chuadanga-03.webp"
     },
     {
       "id": "local-meherpur-01",
@@ -8229,7 +8229,7 @@
       "districtId": "dist-meherpur",
       "description": "Traditional dry milk-based sweet associated with Meherpur.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/milk-sweets.webp?photoContext=related"
+      "imageUrl": "/public/images/admin-import/local-meherpur-01.webp"
     },
     {
       "id": "local-meherpur-04",
@@ -8240,7 +8240,7 @@
       "districtId": "dist-meherpur",
       "description": "Traditional layered milk-based sweet associated with Meherpur.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/milk-sweets.webp?photoContext=related"
+      "imageUrl": "/public/images/admin-import/local-meherpur-04.webp"
     },
     {
       "id": "local-rajshahi-01",
@@ -8251,7 +8251,7 @@
       "districtId": "dist-rajshahi",
       "description": "Flatbread made from pulse flour, popular in the Rajshahi region.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/pitha.webp?photoContext=related"
+      "imageUrl": "/public/images/admin-import/local-rajshahi-01.webp"
     },
     {
       "id": "food-13",
@@ -8295,7 +8295,7 @@
       "districtId": "dist-naogaon",
       "description": "Rice cultivated and milled in a major rice-producing district.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/review-rice.webp?photoContext=item"
+      "imageUrl": "/public/images/admin-import/local-naogaon-03.webp"
     },
     {
       "id": "food-7",
@@ -8317,7 +8317,7 @@
       "districtId": "dist-natore",
       "description": "Freshwater fish from the district's part of the Chalan Beel wetland.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/fresh-fish.webp?photoContext=item"
+      "imageUrl": "/public/images/admin-import/local-natore-03.webp"
     },
     {
       "id": "food-29",
@@ -8361,7 +8361,7 @@
       "districtId": "dist-sirajganj",
       "description": "Dairy produce associated with Shahjadpur's milk-producing belt.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/milk.webp?photoContext=item"
+      "imageUrl": "/public/images/admin-import/local-sirajganj-04.webp"
     },
     {
       "id": "local-rangpur-01",
@@ -8372,7 +8372,7 @@
       "districtId": "dist-rangpur",
       "description": "Traditional northern fermented-fish preparation.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/review-dried-fish.webp?photoContext=related"
+      "imageUrl": "/public/images/admin-import/local-rangpur-01.webp"
     },
     {
       "id": "food-28",
@@ -8383,7 +8383,7 @@
       "districtId": "dist-rangpur",
       "description": "Traditional flatwoven mats and rugs made by artisans.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/shital-pati.webp?photoContext=related"
+      "imageUrl": "/public/images/admin-import/food-28.webp"
     },
     {
       "id": "food-16",
@@ -8394,7 +8394,7 @@
       "districtId": "dist-dinajpur",
       "description": "Aromatic rice variety associated with Dinajpur.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/kataribhog.webp"
+      "imageUrl": "/public/images/admin-import/food-16.webp"
     },
     {
       "id": "local-panchagarh-03",
@@ -8405,7 +8405,7 @@
       "districtId": "dist-panchagarh",
       "description": "Tea cultivated in the district's lowland tea gardens.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/places/dest-47.webp?photoContext=related"
+      "imageUrl": "/public/images/admin-import/local-panchagarh-03.webp"
     },
     {
       "id": "local-gaibandha-01",
@@ -8416,7 +8416,7 @@
       "districtId": "dist-gaibandha",
       "description": "Traditional milk-based sweet associated with Gaibandha.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/milk-sweets.webp?photoContext=related"
+      "imageUrl": "/public/images/admin-import/local-gaibandha-01.webp"
     },
     {
       "id": "food-23",
@@ -8427,18 +8427,7 @@
       "districtId": "dist-mymensingh",
       "description": "Traditional milk-based sweet associated with Muktagachha.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/milk-sweets.webp?photoContext=related"
-    },
-    {
-      "id": "local-mymensingh-03",
-      "catalogId": "local-mymensingh-03",
-      "name": "Freshwater Aquaculture Fish",
-      "nameBn": "চাষের মিঠাপানির মাছ",
-      "type": "Traditional Products",
-      "districtId": "dist-mymensingh",
-      "description": "Fish produced through the district's established freshwater aquaculture sector.",
-      "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/fresh-fish.webp?photoContext=item"
+      "imageUrl": "/public/images/admin-import/food-23.webp"
     },
     {
       "id": "food-24",
@@ -8449,7 +8438,7 @@
       "districtId": "dist-netrokona",
       "description": "Large pillow-shaped sweet associated with Netrokona.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/milk-sweets.webp?photoContext=related"
+      "imageUrl": "/public/images/admin-import/food-24.webp"
     },
     {
       "id": "local-sherpur-01",
@@ -8482,7 +8471,7 @@
       "districtId": "dist-jamalpur",
       "description": "Traditional thick meat and rice-flour preparation associated with Jamalpur.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/beef-curry.webp?photoContext=related"
+      "imageUrl": "/public/images/admin-import/local-jamalpur-01.webp"
     },
     {
       "id": "food-15",
@@ -8493,7 +8482,117 @@
       "districtId": "dist-jamalpur",
       "description": "Embroidered quilts and decorative textile products made by local artisans.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/nakshi.webp"
+      "imageUrl": "/public/images/admin-import/food-15.webp"
+    },
+    {
+      "id": "food-57b3cfb9-6307-4110-bc28-293e7fd11135",
+      "name": "Lalon aktara",
+      "nameBn": "লালনের একতারা",
+      "type": "Handicrafts",
+      "districtId": "dist-kushtia",
+      "description": "A Lalon ektara (often spelled aktara) is a traditional one-stringed folk instrument closely tied to Lalon Shah and Baul music in Bangladesh.",
+      "recognition": "",
+      "imageUrl": "/public/images/admin-import/food-57b3cfb9-6307-4110-bc28-293e7fd11135.webp",
+      "catalogId": "food-57b3cfb9-6307-4110-bc28-293e7fd11135"
+    },
+    {
+      "id": "food-f5c61214-f33b-44c2-b18b-10357aba28eb",
+      "name": "Dudh Khejuri Pitha",
+      "nameBn": "দুধ খেজুরি পিঠা",
+      "type": "Famous Food",
+      "districtId": "dist-barishal",
+      "description": "Dudh Khejur Pitha is a traditional Bangladeshi winter sweet made of patterned, fried dough pieces soaked in thickened milk and date palm jaggery (khejur gur).",
+      "recognition": "",
+      "imageUrl": "/public/images/admin-import/food-f5c61214-f33b-44c2-b18b-10357aba28eb.webp",
+      "catalogId": "food-f5c61214-f33b-44c2-b18b-10357aba28eb"
+    },
+    {
+      "id": "food-b58aa100-fcb2-49c4-8fbb-eb04835d6726",
+      "name": "kushtia  pora ruti",
+      "nameBn": "কুষ্টিয়ার বিখ্যাত পোড়া রুটি",
+      "type": "Famous Food",
+      "districtId": "dist-kushtia",
+      "description": "Pora ruti (toasted/charred bread) is a popular street snack from Kushtia.",
+      "recognition": "",
+      "imageUrl": "/public/images/admin-import/food-b58aa100-fcb2-49c4-8fbb-eb04835d6726.webp",
+      "catalogId": "food-b58aa100-fcb2-49c4-8fbb-eb04835d6726"
+    },
+    {
+      "id": "food-7b44fcd9-cd10-439d-a9fb-437ff86baff0",
+      "name": "kushtia kulfi",
+      "nameBn": "খুষ্টিয়া কুলফি",
+      "type": "Famous Food",
+      "districtId": "dist-kushtia",
+      "description": "",
+      "recognition": "",
+      "imageUrl": "/public/images/admin-import/food-7b44fcd9-cd10-439d-a9fb-437ff86baff0.webp",
+      "catalogId": "food-7b44fcd9-cd10-439d-a9fb-437ff86baff0"
+    },
+    {
+      "id": "food-5214c30f-4ff7-40ad-849e-38c776159e94",
+      "name": "khulna chui jhal",
+      "nameBn": "খুলনা চুই ঝাল",
+      "type": "Famous Food",
+      "districtId": "dist-khulna",
+      "description": "Kamrul Hotel বিশেষভাবে মাংসের পদের জন্য পরিচিত, আর চুকনগরের আব্বাস হোটেল ও Abbas Hotel প্রচলিত বাংলাদেশি খাবার পরিবেশন করে, যার মধ্যে গভীর রাত পর্যন্ত খোলা থাকা এবং মজিদ সরণির অবস্থান আলাদা বৈশিষ্ট্য যোগ করে।",
+      "recognition": "",
+      "imageUrl": "/public/images/admin-import/food-5214c30f-4ff7-40ad-849e-38c776159e94.webp",
+      "catalogId": "food-5214c30f-4ff7-40ad-849e-38c776159e94"
+    },
+    {
+      "id": "food-55230ce8-1ec4-4716-9307-49d170a057ba",
+      "name": "khulna chui",
+      "nameBn": "খুলনা চুই ঝাল",
+      "type": "Famous Food",
+      "districtId": "dist-khulna",
+      "description": "",
+      "recognition": "",
+      "imageUrl": "/public/images/admin-import/food-55230ce8-1ec4-4716-9307-49d170a057ba.webp",
+      "catalogId": "food-55230ce8-1ec4-4716-9307-49d170a057ba"
+    },
+    {
+      "id": "food-4344dcc7-9f9d-4ec6-8293-4a6848836535",
+      "name": "Sylheti Akhni",
+      "nameBn": "সিলেটি আখনি",
+      "type": "Famous Food",
+      "districtId": "dist-sylhet",
+      "description": "Sylheti Akhni is a traditional, fragrant mixed-rice dish from the Sylhet region of Bangladesh, often grouped with pulao or biryani. Unlike layered biryani, the meat, aromatic spices, and rice cook together so every grain absorbs the savory broth.",
+      "recognition": "",
+      "imageUrl": "/public/images/admin-import/food-4344dcc7-9f9d-4ec6-8293-4a6848836535.webp",
+      "catalogId": "food-4344dcc7-9f9d-4ec6-8293-4a6848836535"
+    },
+    {
+      "id": "food-65fca693-3973-4876-98a6-95a349d04bbe",
+      "name": "Dhaka Orosh Biryani",
+      "nameBn": "উরোশ বিরিয়ানি",
+      "type": "Famous Food",
+      "districtId": "dist-dhaka",
+      "description": "",
+      "recognition": "",
+      "imageUrl": "/public/images/admin-import/food-65fca693-3973-4876-98a6-95a349d04bbe.webp",
+      "catalogId": "food-65fca693-3973-4876-98a6-95a349d04bbe"
+    },
+    {
+      "id": "food-a6b4e042-8dd1-486f-83c1-b951f6ec077e",
+      "name": "Kala Bhuna (Hanif Mama)",
+      "nameBn": "কালা ভুনা (হানিফ )",
+      "type": "Famous Food",
+      "districtId": "dist-rajshahi",
+      "description": "Hanif Mama’s Kala Bhuna is a popular beef dish from Nowhata (Nowhata Hat / cattle market area) in Rajshahi, Bangladesh, known for slow-cooked dark beef served with hot rice.",
+      "recognition": "",
+      "imageUrl": "/public/images/admin-import/food-a6b4e042-8dd1-486f-83c1-b951f6ec077e.webp",
+      "catalogId": "food-a6b4e042-8dd1-486f-83c1-b951f6ec077e"
+    },
+    {
+      "id": "food-f8a5a681-9457-4522-b90c-282b3ba89266",
+      "name": "Haji Biriany",
+      "nameBn": "হাজি বিরিয়ানি",
+      "type": "Famous Food",
+      "districtId": "dist-dhaka",
+      "description": "Haji Biriyani is an Old Dhaka culinary institution founded in 1939, best known for its spiced chevon biryani and borhani, with locations offering late-night hours across the city.",
+      "recognition": "",
+      "imageUrl": "/public/images/admin-import/food-f8a5a681-9457-4522-b90c-282b3ba89266.webp",
+      "catalogId": "food-f8a5a681-9457-4522-b90c-282b3ba89266"
     }
   ],
   "trains": [
