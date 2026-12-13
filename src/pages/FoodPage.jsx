@@ -35,10 +35,10 @@ export const FoodPage = ({ lang, foods, user, onToggleSaveFood }) => {
     return (<div className="page-shell py-10 pb-24 space-y-8">
       <div>
         <h1 className="text-3xl font-extrabold text-slate-900">
-          {lang === 'bn' ? 'কোন জেলা কিসের জন্য বিখ্যাত?' : 'What is This District Famous For?'}
+          {lang === 'bn' ? 'খাবার ও স্থানীয় পণ্য' : 'Food & Local Products'}
         </h1>
         <p className="text-sm text-slate-600 mt-1">
-          Explore foods, sweets and local products across all 64 districts. Regional examples are labeled separately from specialties.
+          {lang === 'bn' ? '৬৪ জেলার খাবার, মিষ্টি ও স্থানীয় পণ্য ঘুরে দেখুন।' : 'Explore foods, sweets and local products across all 64 districts.'}
         </p>
       </div>
 
@@ -81,8 +81,8 @@ export const FoodPage = ({ lang, foods, user, onToggleSaveFood }) => {
                   <div className="text-xs text-[#006A4E] font-semibold mb-1">
                     {food.districtName} · {food.type}
                   </div>
-                  {food.recognition && <span className={`inline-flex mb-2 rounded-full px-2 py-0.5 text-[10px] font-medium ${food.recognition === 'Specialty' ? 'bg-emerald-50 text-emerald-800' : 'bg-slate-100 text-slate-600'}`}>
-                    {food.recognition === 'Specialty' ? (lang === 'bn' ? 'স্থানীয় বিশেষত্ব' : 'Local specialty') : (lang === 'bn' ? 'আঞ্চলিক উদাহরণ' : 'Regional example')}
+                  {food.recognition === 'Specialty' && <span className="inline-flex mb-2 rounded-full px-2 py-0.5 text-[10px] font-medium bg-emerald-50 text-emerald-800">
+                    {lang === 'bn' ? 'স্থানীয় বিশেষত্ব' : 'Local specialty'}
                   </span>}
                   <h3 className="text-lg font-bold text-slate-900">
                     {lang === 'bn' ? food.nameBn : food.name}
