@@ -51,7 +51,11 @@ function adminFields(body, districts, creating, kind) {
       if (!FOOD_TYPES.includes(v)) fail('Invalid food or product type.');
       return v;
     });
-    take('recognition', v => text(v, 'Recognition', 300));
+    take('recognition', v => {
+      const result = text(v, 'Recognition', 300);
+      if (result.toLowerCase() === 'regional example') fail('Regional examples are no longer included in the catalogue.');
+      return result;
+    });
   } else {
     take('category', v => text(v, 'Category', 80, true), true);
     take('descriptionBn', v => text(v, 'Bangla description', 8000));

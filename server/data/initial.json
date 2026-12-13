@@ -7638,50 +7638,6 @@
       "imageUrl": "/public/images/food-catalog/bakarkhani.webp"
     },
     {
-      "id": "local-dhaka-04",
-      "catalogId": "local-dhaka-04",
-      "name": "Dhakai Jilapi",
-      "nameBn": "ঢাকাই জিলাপি",
-      "type": "Sweets",
-      "districtId": "dist-dhaka",
-      "description": "Crisp syrup-soaked sweet popular in the city's sweet shops.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/dataset-jilapi.webp?photoContext=item"
-    },
-    {
-      "id": "local-gazipur-01",
-      "catalogId": "local-gazipur-01",
-      "name": "Jackfruit Seed Bhorta",
-      "nameBn": "কাঁঠালের বিচির ভর্তা",
-      "type": "Famous Food",
-      "districtId": "dist-gazipur",
-      "description": "Mashed jackfruit seeds seasoned with mustard oil and chilli.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/jackfruit.webp?photoContext=related"
-    },
-    {
-      "id": "local-gazipur-03",
-      "catalogId": "local-gazipur-03",
-      "name": "Nursery Saplings",
-      "nameBn": "নার্সারির চারা",
-      "type": "Traditional Products",
-      "districtId": "dist-gazipur",
-      "description": "Fruit and ornamental saplings sold by local nurseries.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/saplings.webp?photoContext=item"
-    },
-    {
-      "id": "local-narayanganj-01",
-      "catalogId": "local-narayanganj-01",
-      "name": "Morog Polao",
-      "nameBn": "মোরগ পোলাও",
-      "type": "Famous Food",
-      "districtId": "dist-narayanganj",
-      "description": "Chicken and fragrant rice dish common in local celebrations.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/review-morog-polao.webp?photoContext=item"
-    },
-    {
       "id": "food-3",
       "catalogId": "local-narayanganj-03",
       "name": "Dhakai Jamdani Saree",
@@ -7737,28 +7693,6 @@
       "imageUrl": "/public/images/food-catalog/fish-curry.webp?photoContext=item"
     },
     {
-      "id": "local-kishoreganj-03",
-      "catalogId": "local-kishoreganj-03",
-      "name": "Haor Boro Rice",
-      "nameBn": "হাওরের বোরো চাল",
-      "type": "Traditional Products",
-      "districtId": "dist-kishoreganj",
-      "description": "Dry-season rice grown in the haor basin.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/review-rice.webp?photoContext=item"
-    },
-    {
-      "id": "local-manikganj-01",
-      "catalogId": "local-manikganj-01",
-      "name": "Pitha with Date Molasses",
-      "nameBn": "খেজুরের গুড়ের পিঠা",
-      "type": "Famous Food",
-      "districtId": "dist-manikganj",
-      "description": "Winter rice-flour cakes served with date palm molasses.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/pitha.webp?photoContext=related"
-    },
-    {
       "id": "local-manikganj-03",
       "catalogId": "local-manikganj-03",
       "name": "Hazari Gur",
@@ -7792,17 +7726,6 @@
       "imageUrl": "/public/images/food-catalog/potato.webp?photoContext=item"
     },
     {
-      "id": "local-narsingdi-01",
-      "catalogId": "local-narsingdi-01",
-      "name": "Freshwater Fish Curry",
-      "nameBn": "দেশি মাছের ঝোল",
-      "type": "Famous Food",
-      "districtId": "dist-narsingdi",
-      "description": "River and pond fish cooked in a traditional Bengali curry.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/fish-curry.webp?photoContext=item"
-    },
-    {
       "id": "local-narsingdi-03",
       "catalogId": "local-narsingdi-03",
       "name": "Baburhat Textile Products",
@@ -7814,17 +7737,6 @@
       "imageUrl": "/public/images/food-catalog/textiles.webp?photoContext=item"
     },
     {
-      "id": "local-faridpur-01",
-      "catalogId": "local-faridpur-01",
-      "name": "Date Molasses Pitha",
-      "nameBn": "খেজুরের গুড়ের পিঠা",
-      "type": "Famous Food",
-      "districtId": "dist-faridpur",
-      "description": "Traditional winter cakes prepared with rice flour and molasses.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/pitha.webp?photoContext=related"
-    },
-    {
       "id": "local-faridpur-03",
       "catalogId": "local-faridpur-03",
       "name": "Faridpur Jute",
@@ -7833,50 +7745,6 @@
       "districtId": "dist-faridpur",
       "description": "Jute produced in a longstanding jute-growing area.",
       "recognition": "Specialty",
-      "imageUrl": "/public/images/food-catalog/jute.webp?photoContext=item"
-    },
-    {
-      "id": "local-gopalganj-01",
-      "catalogId": "local-gopalganj-01",
-      "name": "Beel Freshwater Fish Curry",
-      "nameBn": "বিলের মাছের তরকারি",
-      "type": "Famous Food",
-      "districtId": "dist-gopalganj",
-      "description": "Wetland fish cooked in locally familiar Bengali preparations.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/fish-curry.webp?photoContext=item"
-    },
-    {
-      "id": "local-gopalganj-03",
-      "catalogId": "local-gopalganj-03",
-      "name": "Bamboo Baskets",
-      "nameBn": "বাঁশের ঝুড়ি",
-      "type": "Handicrafts",
-      "districtId": "dist-gopalganj",
-      "description": "Handmade household baskets and containers available in rural markets.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/basket.webp?photoContext=item"
-    },
-    {
-      "id": "local-madaripur-01",
-      "catalogId": "local-madaripur-01",
-      "name": "Milk Rasgulla",
-      "nameBn": "ছানার রসগোল্লা",
-      "type": "Sweets",
-      "districtId": "dist-madaripur",
-      "description": "Soft milk-curd sweet sold by local confectioners.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/rasgulla.webp?photoContext=item"
-    },
-    {
-      "id": "local-madaripur-03",
-      "catalogId": "local-madaripur-03",
-      "name": "Jute Fibre",
-      "nameBn": "পাটের আঁশ",
-      "type": "Traditional Products",
-      "districtId": "dist-madaripur",
-      "description": "Agricultural fibre used for rope, sacks and other products.",
-      "recognition": "Regional example",
       "imageUrl": "/public/images/food-catalog/jute.webp?photoContext=item"
     },
     {
@@ -7891,17 +7759,6 @@
       "imageUrl": "/public/images/food-catalog/chicken-curry.webp?photoContext=related"
     },
     {
-      "id": "local-rajbari-03",
-      "catalogId": "local-rajbari-03",
-      "name": "Date Palm Jaggery",
-      "nameBn": "খেজুরের গুড়",
-      "type": "Traditional Products",
-      "districtId": "dist-rajbari",
-      "description": "Seasonal sweetener made from date palm sap.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/jaggery.webp?photoContext=related"
-    },
-    {
       "id": "local-shariatpur-01",
       "catalogId": "local-shariatpur-01",
       "name": "Padma Hilsa Curry",
@@ -7911,17 +7768,6 @@
       "description": "Hilsa dishes associated with the Padma river region.",
       "recognition": "Specialty",
       "imageUrl": "/public/images/food-catalog/hilsa-curry.webp"
-    },
-    {
-      "id": "local-shariatpur-03",
-      "catalogId": "local-shariatpur-03",
-      "name": "Paddy Rice",
-      "nameBn": "ধান ও চাল",
-      "type": "Traditional Products",
-      "districtId": "dist-shariatpur",
-      "description": "Rice is a common agricultural and market product.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/review-rice.webp?photoContext=related"
     },
     {
       "id": "food-10",
@@ -8023,17 +7869,6 @@
       "imageUrl": "/public/images/food-catalog/bamboo-shoot.webp?photoContext=related"
     },
     {
-      "id": "local-bandarban-03",
-      "catalogId": "local-bandarban-03",
-      "name": "Bandarban Coffee",
-      "nameBn": "বান্দরবানের কফি",
-      "type": "Traditional Products",
-      "districtId": "dist-bandarban",
-      "description": "Coffee cultivated by some hill farmers; availability varies.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/coffee.webp?photoContext=item"
-    },
-    {
       "id": "local-khagrachhari-01",
       "catalogId": "local-khagrachhari-01",
       "name": "Bamboo Shoot and Local Vegetable Curry",
@@ -8089,17 +7924,6 @@
       "imageUrl": "/public/images/food-catalog/milk-sweets.webp?photoContext=related"
     },
     {
-      "id": "local-feni-03",
-      "catalogId": "local-feni-03",
-      "name": "Betel Nut",
-      "nameBn": "সুপারি",
-      "type": "Traditional Products",
-      "districtId": "dist-feni",
-      "description": "A coastal-region agricultural product traded locally.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/betel-nut.webp?photoContext=item"
-    },
-    {
       "id": "local-noakhali-01",
       "catalogId": "local-noakhali-01",
       "name": "Kholaja Pitha",
@@ -8109,28 +7933,6 @@
       "description": "Thin traditional rice-flour pitha associated with Noakhali.",
       "recognition": "Specialty",
       "imageUrl": "/public/images/food-catalog/pitha.webp?photoContext=related"
-    },
-    {
-      "id": "local-noakhali-03",
-      "catalogId": "local-noakhali-03",
-      "name": "Betel Nut",
-      "nameBn": "সুপারি",
-      "type": "Traditional Products",
-      "districtId": "dist-noakhali",
-      "description": "Product commonly traded in the coastal region.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/betel-nut.webp?photoContext=item"
-    },
-    {
-      "id": "local-lakshmipur-01",
-      "catalogId": "local-lakshmipur-01",
-      "name": "Coconut Rice Pitha",
-      "nameBn": "নারকেল দিয়ে চালের পিঠা",
-      "type": "Famous Food",
-      "districtId": "dist-lakshmipur",
-      "description": "Traditional rice cakes with coconut filling.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/coconut-pitha.webp?photoContext=related"
     },
     {
       "id": "local-lakshmipur-03",
@@ -8155,17 +7957,6 @@
       "imageUrl": "/public/images/food-catalog/hilsa.webp?photoContext=item"
     },
     {
-      "id": "local-chandpur-03",
-      "catalogId": "local-chandpur-03",
-      "name": "Dried River Fish",
-      "nameBn": "নদীর মাছের শুঁটকি",
-      "type": "Traditional Products",
-      "districtId": "dist-chandpur",
-      "description": "Preserved freshwater fish traded in the riverine region.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/review-dried-fish.webp?photoContext=item"
-    },
-    {
       "id": "local-brahmanbaria-01",
       "catalogId": "local-brahmanbaria-01",
       "name": "Chanamukhi",
@@ -8175,28 +7966,6 @@
       "description": "Small sugar-coated sweets made from milk curd and associated with Brahmanbaria.",
       "recognition": "Specialty",
       "imageUrl": "/public/images/food-catalog/chanamukhi.webp"
-    },
-    {
-      "id": "local-brahmanbaria-03",
-      "catalogId": "local-brahmanbaria-03",
-      "name": "Bamboo and Cane Crafts",
-      "nameBn": "বাঁশ ও বেতের সামগ্রী",
-      "type": "Handicrafts",
-      "districtId": "dist-brahmanbaria",
-      "description": "Handcrafted household goods sold in local markets.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/basket.webp?photoContext=related"
-    },
-    {
-      "id": "food-25",
-      "catalogId": "local-brahmanbaria-04",
-      "name": "Taler Bora",
-      "nameBn": "তালের বড়া",
-      "type": "Sweets",
-      "districtId": "dist-brahmanbaria",
-      "description": "Sweet fritters made with ripe palmyra fruit pulp.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/taler-bora.webp"
     },
     {
       "id": "food-11",
@@ -8254,17 +8023,6 @@
       "imageUrl": "/public/images/food-catalog/review-tea-leaves.webp?photoContext=item"
     },
     {
-      "id": "local-sunamganj-01",
-      "catalogId": "local-sunamganj-01",
-      "name": "Haor Fish Bhorta",
-      "nameBn": "হাওরের মাছের ভর্তা",
-      "type": "Famous Food",
-      "districtId": "dist-sunamganj",
-      "description": "Mashed seasonal fish with spices and mustard oil.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/bhorta.webp?photoContext=related"
-    },
-    {
       "id": "local-sunamganj-03",
       "catalogId": "local-sunamganj-03",
       "name": "Haor Dried Fish",
@@ -8276,17 +8034,6 @@
       "imageUrl": "/public/images/food-catalog/review-dried-fish.webp?photoContext=item"
     },
     {
-      "id": "local-habiganj-01",
-      "catalogId": "local-habiganj-01",
-      "name": "Haor Fish Curry",
-      "nameBn": "হাওরের মাছের ঝোল",
-      "type": "Famous Food",
-      "districtId": "dist-habiganj",
-      "description": "Freshwater fish dishes from the wetland region.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/fish-curry.webp?photoContext=item"
-    },
-    {
       "id": "local-habiganj-03",
       "catalogId": "local-habiganj-03",
       "name": "Habiganj Tea",
@@ -8296,28 +8043,6 @@
       "description": "Tea produced by estates in the district's tea-growing belt.",
       "recognition": "Specialty",
       "imageUrl": "/public/images/food-catalog/review-tea-leaves.webp?photoContext=item"
-    },
-    {
-      "id": "local-barishal-01",
-      "catalogId": "local-barishal-01",
-      "name": "Coconut Puli Pitha",
-      "nameBn": "নারকেলের পুলি পিঠা",
-      "type": "Famous Food",
-      "districtId": "dist-barishal",
-      "description": "Rice-flour dumplings filled with sweetened coconut.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/coconut-pitha.webp?photoContext=related"
-    },
-    {
-      "id": "local-barishal-03",
-      "catalogId": "local-barishal-03",
-      "name": "Betel Leaf",
-      "nameBn": "পান",
-      "type": "Traditional Products",
-      "districtId": "dist-barishal",
-      "description": "Betel leaves grown and sold in regional agricultural markets.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/betel-leaf.webp?photoContext=item"
     },
     {
       "id": "local-patuakhali-01",
@@ -8364,17 +8089,6 @@
       "imageUrl": "/public/images/food-catalog/milk.webp?photoContext=item"
     },
     {
-      "id": "local-pirojpur-01",
-      "catalogId": "local-pirojpur-01",
-      "name": "Coconut Pitha",
-      "nameBn": "নারকেলের পিঠা",
-      "type": "Famous Food",
-      "districtId": "dist-pirojpur",
-      "description": "Traditional rice-flour cake with coconut.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/coconut-pitha.webp?photoContext=related"
-    },
-    {
       "id": "local-pirojpur-03",
       "catalogId": "local-pirojpur-03",
       "name": "Betel Nut",
@@ -8384,50 +8098,6 @@
       "description": "A notable regional orchard and homestead crop.",
       "recognition": "Specialty",
       "imageUrl": "/public/images/food-catalog/betel-nut.webp?photoContext=item"
-    },
-    {
-      "id": "local-jhalokati-01",
-      "catalogId": "local-jhalokati-01",
-      "name": "Guava Bhorta",
-      "nameBn": "পেয়ারার ভর্তা",
-      "type": "Famous Food",
-      "districtId": "dist-jhalokati",
-      "description": "Crushed guava mixed with chilli, salt and spices.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/guava.webp?photoContext=related"
-    },
-    {
-      "id": "local-jhalokati-03",
-      "catalogId": "local-jhalokati-03",
-      "name": "Coconut Products",
-      "nameBn": "নারকেলজাত পণ্য",
-      "type": "Traditional Products",
-      "districtId": "dist-jhalokati",
-      "description": "Coconuts and products prepared from them in local households.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/coconut-product.webp?photoContext=item"
-    },
-    {
-      "id": "local-barguna-01",
-      "catalogId": "local-barguna-01",
-      "name": "Coastal Hilsa Curry",
-      "nameBn": "উপকূলের ইলিশের তরকারি",
-      "type": "Famous Food",
-      "districtId": "dist-barguna",
-      "description": "Hilsa cooked with spices in the southern coastal style.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/hilsa-curry.webp"
-    },
-    {
-      "id": "local-barguna-03",
-      "catalogId": "local-barguna-03",
-      "name": "Dried Marine Fish",
-      "nameBn": "সামুদ্রিক শুঁটকি",
-      "type": "Traditional Products",
-      "districtId": "dist-barguna",
-      "description": "Preserved catch sold through coastal fishing markets.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/review-dried-fish.webp?photoContext=item"
     },
     {
       "id": "food-19",
@@ -8450,17 +8120,6 @@
       "description": "Brackish-water shrimp associated with southwestern aquaculture.",
       "recognition": "Specialty",
       "imageUrl": "/public/images/food-catalog/shrimp.webp?photoContext=item"
-    },
-    {
-      "id": "local-bagerhat-01",
-      "catalogId": "local-bagerhat-01",
-      "name": "Shrimp Curry",
-      "nameBn": "চিংড়ির তরকারি",
-      "type": "Famous Food",
-      "districtId": "dist-bagerhat",
-      "description": "Local seafood dish from the coastal shrimp-producing region.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/shrimp-curry.webp?photoContext=item"
     },
     {
       "id": "local-bagerhat-03",
@@ -8551,94 +8210,6 @@
       "imageUrl": "/public/images/food-catalog/milk-sweets.webp?photoContext=related"
     },
     {
-      "id": "local-kushtia-03",
-      "catalogId": "local-kushtia-03",
-      "name": "Rice and Paddy",
-      "nameBn": "চাল ও ধান",
-      "type": "Traditional Products",
-      "districtId": "dist-kushtia",
-      "description": "Agricultural products processed and marketed locally.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/review-rice.webp?photoContext=item"
-    },
-    {
-      "id": "local-jhenaidah-01",
-      "catalogId": "local-jhenaidah-01",
-      "name": "Winter Pitha",
-      "nameBn": "শীতের পিঠা",
-      "type": "Famous Food",
-      "districtId": "dist-jhenaidah",
-      "description": "Rice-flour cakes commonly made with molasses in winter.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/pitha.webp?photoContext=related"
-    },
-    {
-      "id": "local-jhenaidah-03",
-      "catalogId": "local-jhenaidah-03",
-      "name": "Date Palm Jaggery",
-      "nameBn": "খেজুরের গুড়",
-      "type": "Traditional Products",
-      "districtId": "dist-jhenaidah",
-      "description": "Date palm sap reduced into traditional jaggery.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/jaggery.webp?photoContext=related"
-    },
-    {
-      "id": "local-magura-01",
-      "catalogId": "local-magura-01",
-      "name": "Freshwater Fish Curry",
-      "nameBn": "দেশি মাছের তরকারি",
-      "type": "Famous Food",
-      "districtId": "dist-magura",
-      "description": "Bengali-style fish curry served in local households and eateries.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/fish-curry.webp?photoContext=item"
-    },
-    {
-      "id": "local-magura-03",
-      "catalogId": "local-magura-03",
-      "name": "Jute Fibre",
-      "nameBn": "পাটের আঁশ",
-      "type": "Traditional Products",
-      "districtId": "dist-magura",
-      "description": "Agricultural fibre traded through local markets.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/jute.webp?photoContext=item"
-    },
-    {
-      "id": "local-narail-01",
-      "catalogId": "local-narail-01",
-      "name": "Pera Sandesh",
-      "nameBn": "পেড়া সন্দেশ",
-      "type": "Sweets",
-      "districtId": "dist-narail",
-      "description": "Milk-curd sweets sold by local confectioners.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/pera-sandesh.webp?photoContext=item"
-    },
-    {
-      "id": "local-narail-03",
-      "catalogId": "local-narail-03",
-      "name": "Pottery",
-      "nameBn": "মাটির তৈরি সামগ্রী",
-      "type": "Handicrafts",
-      "districtId": "dist-narail",
-      "description": "Traditional earthenware for household and decorative use.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/pottery.webp?photoContext=item"
-    },
-    {
-      "id": "local-chuadanga-01",
-      "catalogId": "local-chuadanga-01",
-      "name": "Date Molasses Pitha",
-      "nameBn": "খেজুরের গুড়ের পিঠা",
-      "type": "Famous Food",
-      "districtId": "dist-chuadanga",
-      "description": "Winter rice cakes made with local molasses.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/pitha.webp?photoContext=related"
-    },
-    {
       "id": "local-chuadanga-03",
       "catalogId": "local-chuadanga-03",
       "name": "Date Palm Jaggery",
@@ -8659,17 +8230,6 @@
       "description": "Traditional dry milk-based sweet associated with Meherpur.",
       "recognition": "Specialty",
       "imageUrl": "/public/images/food-catalog/milk-sweets.webp?photoContext=related"
-    },
-    {
-      "id": "local-meherpur-03",
-      "catalogId": "local-meherpur-03",
-      "name": "Jute Fibre",
-      "nameBn": "পাটের আঁশ",
-      "type": "Traditional Products",
-      "districtId": "dist-meherpur",
-      "description": "Agricultural product grown and marketed in the district.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/jute.webp?photoContext=item"
     },
     {
       "id": "local-meherpur-04",
@@ -8714,17 +8274,6 @@
       "description": "Sweetened set curd traditionally sold in earthen pots.",
       "recognition": "Specialty",
       "imageUrl": "/public/images/food-catalog/bogura-doi.webp"
-    },
-    {
-      "id": "local-bogura-03",
-      "catalogId": "local-bogura-03",
-      "name": "Bogura Potatoes",
-      "nameBn": "বগুড়ার আলু",
-      "type": "Traditional Products",
-      "districtId": "dist-bogura",
-      "description": "Potatoes produced in the district's agricultural belt.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/potato.webp?photoContext=item"
     },
     {
       "id": "local-naogaon-01",
@@ -8782,28 +8331,6 @@
       "imageUrl": "/public/images/food-catalog/pitha.webp?photoContext=related"
     },
     {
-      "id": "local-chapainawabganj-03",
-      "catalogId": "local-chapainawabganj-03",
-      "name": "Nakshi Kantha",
-      "nameBn": "নকশি কাঁথা",
-      "type": "Handicrafts",
-      "districtId": "dist-chapainawabganj",
-      "description": "Embroidered quilts and decorative textile work made locally.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/nakshi.webp"
-    },
-    {
-      "id": "local-pabna-01",
-      "catalogId": "local-pabna-01",
-      "name": "Milk Curd",
-      "nameBn": "দই",
-      "type": "Sweets",
-      "districtId": "dist-pabna",
-      "description": "Dairy-based sweet or plain curd from a milk-producing district.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/curd.webp?photoContext=item"
-    },
-    {
       "id": "local-pabna-03",
       "catalogId": "local-pabna-03",
       "name": "Pabna Ghee",
@@ -8813,17 +8340,6 @@
       "description": "Clarified butter associated with the district's dairy industry.",
       "recognition": "Specialty",
       "imageUrl": "/public/images/food-catalog/ghee.webp?photoContext=item"
-    },
-    {
-      "id": "local-sirajganj-01",
-      "catalogId": "local-sirajganj-01",
-      "name": "Milk Rice Pudding",
-      "nameBn": "দুধের পায়েস",
-      "type": "Famous Food",
-      "districtId": "dist-sirajganj",
-      "description": "Traditional sweet rice pudding made with locally available milk.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/payesh.webp?photoContext=item"
     },
     {
       "id": "local-sirajganj-03",
@@ -8848,28 +8364,6 @@
       "imageUrl": "/public/images/food-catalog/milk.webp?photoContext=item"
     },
     {
-      "id": "local-joypurhat-01",
-      "catalogId": "local-joypurhat-01",
-      "name": "Rice Pitha",
-      "nameBn": "চালের পিঠা",
-      "type": "Famous Food",
-      "districtId": "dist-joypurhat",
-      "description": "Traditional rice cakes commonly prepared in local households.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/pitha.webp?photoContext=related"
-    },
-    {
-      "id": "local-joypurhat-03",
-      "catalogId": "local-joypurhat-03",
-      "name": "Potatoes",
-      "nameBn": "আলু",
-      "type": "Traditional Products",
-      "districtId": "dist-joypurhat",
-      "description": "Agricultural crop cultivated in the district's northern farming area.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/potato.webp?photoContext=item"
-    },
-    {
       "id": "local-rangpur-01",
       "catalogId": "local-rangpur-01",
       "name": "Shidol Bhorta",
@@ -8892,17 +8386,6 @@
       "imageUrl": "/public/images/food-catalog/shital-pati.webp?photoContext=related"
     },
     {
-      "id": "local-dinajpur-01",
-      "catalogId": "local-dinajpur-01",
-      "name": "Kataribhog Polao",
-      "nameBn": "কাটারিভোগ চালের পোলাও",
-      "type": "Famous Food",
-      "districtId": "dist-dinajpur",
-      "description": "Fragrant rice dish prepared with locally associated Kataribhog rice.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/polao.webp?photoContext=related"
-    },
-    {
       "id": "food-16",
       "catalogId": "local-dinajpur-03",
       "name": "Kataribhog Rice",
@@ -8912,17 +8395,6 @@
       "description": "Aromatic rice variety associated with Dinajpur.",
       "recognition": "Specialty",
       "imageUrl": "/public/images/food-catalog/kataribhog.webp"
-    },
-    {
-      "id": "local-panchagarh-01",
-      "catalogId": "local-panchagarh-01",
-      "name": "Tea with Local Pitha",
-      "nameBn": "চা ও স্থানীয় পিঠা",
-      "type": "Famous Food",
-      "districtId": "dist-panchagarh",
-      "description": "Tea served alongside traditional seasonal cakes.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/pitha.webp?photoContext=related"
     },
     {
       "id": "local-panchagarh-03",
@@ -8936,94 +8408,6 @@
       "imageUrl": "/public/images/places/dest-47.webp?photoContext=related"
     },
     {
-      "id": "local-thakurgaon-01",
-      "catalogId": "local-thakurgaon-01",
-      "name": "Winter Rice Pitha",
-      "nameBn": "শীতের চালের পিঠা",
-      "type": "Famous Food",
-      "districtId": "dist-thakurgaon",
-      "description": "Traditional northern rice cakes eaten during winter.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/pitha.webp?photoContext=related"
-    },
-    {
-      "id": "local-thakurgaon-03",
-      "catalogId": "local-thakurgaon-03",
-      "name": "Paddy Rice",
-      "nameBn": "ধান ও চাল",
-      "type": "Traditional Products",
-      "districtId": "dist-thakurgaon",
-      "description": "Important agricultural product from the district's farming area.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/review-rice.webp?photoContext=related"
-    },
-    {
-      "id": "local-nilphamari-01",
-      "catalogId": "local-nilphamari-01",
-      "name": "Shidol Bhorta",
-      "nameBn": "শিদলের ভর্তা",
-      "type": "Famous Food",
-      "districtId": "dist-nilphamari",
-      "description": "Northern-style fish paste mixed with chilli and other seasonings.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/review-dried-fish.webp?photoContext=related"
-    },
-    {
-      "id": "local-nilphamari-03",
-      "catalogId": "local-nilphamari-03",
-      "name": "Potatoes",
-      "nameBn": "আলু",
-      "type": "Traditional Products",
-      "districtId": "dist-nilphamari",
-      "description": "Crop from the northern agricultural belt.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/potato.webp?photoContext=item"
-    },
-    {
-      "id": "local-lalmonirhat-01",
-      "catalogId": "local-lalmonirhat-01",
-      "name": "Shidol Curry",
-      "nameBn": "শিদলের তরকারি",
-      "type": "Famous Food",
-      "districtId": "dist-lalmonirhat",
-      "description": "Northern regional dish made with preserved fish.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/review-dried-fish.webp?photoContext=related"
-    },
-    {
-      "id": "local-lalmonirhat-03",
-      "catalogId": "local-lalmonirhat-03",
-      "name": "Jute Fibre",
-      "nameBn": "পাটের আঁশ",
-      "type": "Traditional Products",
-      "districtId": "dist-lalmonirhat",
-      "description": "Agricultural fibre cultivated and traded locally.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/jute.webp?photoContext=item"
-    },
-    {
-      "id": "local-kurigram-01",
-      "catalogId": "local-kurigram-01",
-      "name": "River Fish Curry",
-      "nameBn": "নদীর মাছের ঝোল",
-      "type": "Famous Food",
-      "districtId": "dist-kurigram",
-      "description": "Seasonal fish dishes associated with the district's many rivers.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/fish-curry.webp?photoContext=item"
-    },
-    {
-      "id": "local-kurigram-03",
-      "catalogId": "local-kurigram-03",
-      "name": "Char Groundnuts",
-      "nameBn": "চরের বাদাম",
-      "type": "Traditional Products",
-      "districtId": "dist-kurigram",
-      "description": "Groundnuts cultivated on sandy river-char farmland.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/review-groundnut.webp?photoContext=item"
-    },
-    {
       "id": "local-gaibandha-01",
       "catalogId": "local-gaibandha-01",
       "name": "Rasmanjari",
@@ -9033,17 +8417,6 @@
       "description": "Traditional milk-based sweet associated with Gaibandha.",
       "recognition": "Specialty",
       "imageUrl": "/public/images/food-catalog/milk-sweets.webp?photoContext=related"
-    },
-    {
-      "id": "local-gaibandha-03",
-      "catalogId": "local-gaibandha-03",
-      "name": "River-Char Maize",
-      "nameBn": "চরের ভুট্টা",
-      "type": "Traditional Products",
-      "districtId": "dist-gaibandha",
-      "description": "Crop cultivated in suitable river-char areas.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/maize.webp?photoContext=related"
     },
     {
       "id": "food-23",
@@ -9077,17 +8450,6 @@
       "description": "Large pillow-shaped sweet associated with Netrokona.",
       "recognition": "Specialty",
       "imageUrl": "/public/images/food-catalog/milk-sweets.webp?photoContext=related"
-    },
-    {
-      "id": "local-netrokona-03",
-      "catalogId": "local-netrokona-03",
-      "name": "Haor Boro Rice",
-      "nameBn": "হাওরের বোরো চাল",
-      "type": "Traditional Products",
-      "districtId": "dist-netrokona",
-      "description": "Rice produced in the district's wetland farming belt.",
-      "recognition": "Regional example",
-      "imageUrl": "/public/images/food-catalog/review-rice.webp?photoContext=item"
     },
     {
       "id": "local-sherpur-01",

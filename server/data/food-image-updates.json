@@ -1,10 +1,5 @@
 [
   {
-    "id": "local-dhaka-04",
-    "previousImageUrl": "/public/images/food-catalog/jalebi.webp?photoContext=item",
-    "imageUrl": "/public/images/food-catalog/dataset-jilapi.webp?photoContext=item"
-  },
-  {
     "id": "food-7",
     "previousImageUrl": "/public/images/food-catalog/sandesh.webp?photoContext=related",
     "imageUrl": "/public/images/food-catalog/dataset-kachagolla.webp?photoContext=item"

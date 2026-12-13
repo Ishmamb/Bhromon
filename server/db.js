@@ -80,14 +80,24 @@ async function refreshFoodPhotos() {
         }
     }, { timeout: 30000 });
 }
-// Remove the retired fruit category even from databases that already applied
-// the original catalogue migration. Preserve all other items and bookmarks.
-async function removeFruitCatalog() {
+// Remove retired fruits and regional examples from existing databases without
+// replacing other admin-edited records. Keep reclassified specialties.
+async function removeRetiredFoodItems() {
+    const retiredRegionalIds = JSON.parse(fs.readFileSync(path.resolve('server/data/retired-regional-food-ids.json'), 'utf8'));
+    const retired = new Set(retiredRegionalIds);
     await prisma.$transaction(async (tx) => {
-        const fruits = await tx.foodProduct.findMany({ where: { type: 'Fruits' }, select: { id: true } });
-        if (!fruits.length)
+        const foods = await tx.foodProduct.findMany({ select: { id: true, type: true, recognition: true } });
+        const existing = new Set(foods.map(food => food.id));
+        const removed = new Set(retiredRegionalIds.filter(id => !existing.has(id)));
+        const toDelete = foods.filter(food => {
+            const recognition = (food.recognition || '').trim().toLowerCase();
+            return food.type === 'Fruits' || recognition === 'regional example' ||
+                (!recognition && retired.has(food.id));
+        }).map(food => food.id);
+        for (const id of toDelete)
+            removed.add(id);
+        if (!removed.size)
             return;
-        const removed = new Set(fruits.map(f => f.id));
         for (const user of await tx.user.findMany({ select: { id: true, savedFoodIds: true } })) {
             if (!Array.isArray(user.savedFoodIds))
                 continue;
@@ -96,7 +106,8 @@ async function removeFruitCatalog() {
                 await tx.user.update({ where: { id: user.id }, data: { savedFoodIds: saved } });
             }
         }
-        await tx.foodProduct.deleteMany({ where: { type: 'Fruits' } });
+        if (toDelete.length)
+            await tx.foodProduct.deleteMany({ where: { id: { in: toDelete } } });
     }, { timeout: 30000 });
 }
 // A fresh database is seeded once. Subsequent runs never overwrite changes.
@@ -127,7 +138,7 @@ export async function initDb() {
     await refreshPlacePhotos();
     await refreshFoodCatalog();
     await refreshFoodPhotos();
-    await removeFruitCatalog();
+    await removeRetiredFoodItems();
     await reload();
 }
 // Persist only changed rows using Prisma, within an atomic transaction.

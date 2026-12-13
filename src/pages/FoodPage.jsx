@@ -38,7 +38,7 @@ export const FoodPage = ({ lang, foods, user, onToggleSaveFood }) => {
           {lang === 'bn' ? 'খাবার ও স্থানীয় পণ্য' : 'Food & Local Products'}
         </h1>
         <p className="text-sm text-slate-600 mt-1">
-          {lang === 'bn' ? '৬৪ জেলার খাবার, মিষ্টি ও স্থানীয় পণ্য ঘুরে দেখুন।' : 'Explore foods, sweets and local products across all 64 districts.'}
+          {lang === 'bn' ? 'বাংলাদেশের স্থানীয় বিশেষ খাবার, মিষ্টি ও পণ্য ঘুরে দেখুন।' : 'Explore local specialty foods, sweets and products from across Bangladesh.'}
         </p>
       </div>
 
