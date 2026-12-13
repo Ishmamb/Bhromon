@@ -71,6 +71,15 @@ async function refreshFoodCatalog() {
         await tx.catalogMigration.create({ data: { id: FOOD_CATALOG_RELEASE } });
     }, { timeout: 30000 });
 }
+// Apply corrections to the bundled food photos without overwriting an admin's upload.
+async function refreshFoodPhotos() {
+    const updates = JSON.parse(fs.readFileSync(path.resolve('server/data/food-image-updates.json'), 'utf8'));
+    await prisma.$transaction(async tx => {
+        for (const { id, previousImageUrl, imageUrl } of updates) {
+            await tx.foodProduct.updateMany({ where: { id, imageUrl: previousImageUrl }, data: { imageUrl } });
+        }
+    }, { timeout: 30000 });
+}
 // Remove the retired fruit category even from databases that already applied
 // the original catalogue migration. Preserve all other items and bookmarks.
 async function removeFruitCatalog() {
@@ -117,6 +126,7 @@ export async function initDb() {
     }
     await refreshPlacePhotos();
     await refreshFoodCatalog();
+    await refreshFoodPhotos();
     await removeFruitCatalog();
     await reload();
 }

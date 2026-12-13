@@ -31,7 +31,7 @@
     "districtId": "dist-dhaka",
     "description": "Crisp syrup-soaked sweet popular in the city's sweet shops.",
     "recognition": "Regional example",
-    "imageUrl": "/public/images/food-catalog/jalebi.webp?photoContext=item"
+    "imageUrl": "/public/images/food-catalog/dataset-jilapi.webp?photoContext=item"
   },
   {
     "id": "local-gazipur-01",
@@ -1159,7 +1159,7 @@
     "districtId": "dist-natore",
     "description": "Soft fresh milk-curd sweet traditionally associated with Natore.",
     "recognition": "Specialty",
-    "imageUrl": "/public/images/food-catalog/sandesh.webp?photoContext=related",
+    "imageUrl": "/public/images/food-catalog/dataset-kachagolla.webp?photoContext=item",
     "previousImageUrl": "/public/images/real/food_sweets.jpg"
   },
   {

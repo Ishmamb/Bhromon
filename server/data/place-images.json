@@ -1840,5 +1840,53 @@
     "id": "dest-csv-242",
     "previousImageUrl": "/public/images/real/dest_heritage_brick.jpg",
     "imageUrl": "/public/images/places/dist-sherpur.webp?photoContext=district"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-174",
+    "previousImageUrl": "/public/images/places/dist-barguna.webp?photoContext=district",
+    "imageUrl": "/public/images/places/dest-csv-174-verified.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-100",
+    "previousImageUrl": "/public/images/places/dist-brahmanbaria.webp?photoContext=district",
+    "imageUrl": "/public/images/places/dest-csv-100-verified.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-153",
+    "previousImageUrl": "/public/images/places/dist-chuadanga.webp?photoContext=district",
+    "imageUrl": "/public/images/places/dest-csv-153-verified.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-84",
+    "previousImageUrl": "/public/images/places/dist-cumilla.webp?photoContext=district",
+    "imageUrl": "/public/images/places/dest-csv-84-verified.webp?photoContext=related"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-25",
+    "previousImageUrl": "/public/images/places/dist-faridpur.webp?photoContext=district",
+    "imageUrl": "/public/images/places/dest-csv-25-verified.webp?photoContext=related"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-223",
+    "previousImageUrl": "/public/images/places/dist-kurigram.webp?photoContext=district",
+    "imageUrl": "/public/images/places/dest-csv-223-verified.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-202",
+    "previousImageUrl": "/public/images/places/dist-rangpur.webp?photoContext=district",
+    "imageUrl": "/public/images/places/dest-csv-202-verified.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-232",
+    "previousImageUrl": "/public/images/places/dist-mymensingh.webp?photoContext=district",
+    "imageUrl": "/public/images/places/dest-csv-232-verified.webp"
   }
 ]
