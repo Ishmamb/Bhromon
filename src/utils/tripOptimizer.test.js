@@ -5,14 +5,21 @@ test('calculateDistanceKm computes accurate distance between Dhaka and Sylhet', 
     const dist = calculateDistanceKm(23.8103, 90.4125, 24.8949, 91.8687);
     assert.ok(dist > 180 && dist < 210, `Expected ~195km, got ${dist}`);
 });
-test('optimizeRoute orders destinations by nearest neighbor from start', () => {
+test('optimizeRoute includes every destination and improves the round trip', () => {
     const points = [
         { id: 'far', name: 'Coxs Bazar', lat: 21.4272, lng: 92.0058 },
         { id: 'near', name: 'Sonargaon', lat: 23.6467, lng: 90.5983 },
         { id: 'mid', name: 'Cumilla', lat: 23.4607, lng: 91.1809 },
     ];
     const ordered = optimizeRoute(23.8103, 90.4125, points);
-    assert.deepEqual(ordered.map((p) => p.id), ['near', 'mid', 'far']);
+    assert.deepEqual(ordered.map(p => p.id).sort(), points.map(p => p.id).sort());
+    const start = { lat: 23.8103, lng: 90.4125 };
+    const loopKm = stops => {
+        const route = [start, ...stops, start];
+        return route.slice(0,-1).reduce((sum, p, i) => sum + calculateDistanceKm(p.lat,p.lng,route[i+1].lat,route[i+1].lng),0);
+    };
+    const nearest = [points[1], points[2], points[0]];
+    assert.ok(loopKm(ordered) < loopKm(nearest));
 });
 test('generateItinerary produces day plans and cost breakdown', () => {
     const result = generateItinerary({

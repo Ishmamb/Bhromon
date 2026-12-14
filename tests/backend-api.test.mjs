@@ -110,12 +110,23 @@ test('backend modules, authorization, validation, rate limiting and restart pers
         assert.ok(bookmark.data.savedDestinationIds.includes(destinations[0].id));
         assert.equal((await request('/api/user/saved-foods/' + foods[0].id, 'POST', {}, token)).response.status, 200);
         const trip = { title: 'Weekend', startLocation: 'Dhaka', days: 2, people: 2, budgetBdt: 15000,
-            travelStyle: 'Standard', transportMode: 'Train', totalEstimatedBdt: 9000, destinationIds: [destinations[0].id] };
+            travelStyle: 'Standard', transportMode: 'Train', travelDate: '2027-01-15', totalEstimatedBdt: 1, destinationIds: [destinations[0].id] };
         assert.equal((await request('/api/user/trips', 'POST', { ...trip, days: -1 }, token)).response.status, 400);
         assert.equal((await request('/api/user/trips', 'POST', { ...trip, destinationIds: ['invalid'] }, token)).response.status, 400);
+        const estimate = await request('/api/trips/estimate', 'POST', trip);
+        assert.equal(estimate.response.status, 200);
+        assert.equal(estimate.data.calculatedBy, 'server');
+        assert.ok(estimate.data.costs.totalBdt > 1);
+        assert.equal(estimate.data.dayPlans.length, trip.days);
+        assert.equal(estimate.data.dayPlans[0].date, trip.travelDate);
+        assert.equal((await request('/api/trips/estimate', 'POST', { ...trip, travelDate: '2027-02-30' })).response.status, 400);
+        assert.equal((await request('/api/trips/estimate', 'POST', { ...trip, startLocation: 'unknown' })).response.status, 400);
         const saved = await request('/api/user/trips', 'POST', trip, token);
         assert.equal(saved.response.status, 201);
         assert.equal(saved.data.title, trip.title);
+        assert.equal(saved.data.totalEstimatedBdt, estimate.data.costs.totalBdt);
+        assert.deepEqual(saved.data.destinationIds, estimate.data.orderedDestinations.map(d => d.id));
+        assert.deepEqual(saved.data.warnings, estimate.data.warnings);
         const admin = await request('/api/auth/login', 'POST', { email: 'admin@banglavoyage.com', password: adminPassword });
         assert.equal(admin.response.status, 200);
         assert.equal((await request('/api/admin/overview', 'GET', undefined, admin.data.token)).response.status, 200);
@@ -133,7 +144,9 @@ test('backend modules, authorization, validation, rate limiting and restart pers
 
         await stop();
         await start();
-        assert.equal((await request('/api/user/trips', 'GET', undefined, token)).data[0].id, saved.data.id);
+        const persistedTrips = (await request('/api/user/trips', 'GET', undefined, token)).data;
+        assert.equal(persistedTrips[0].id, saved.data.id);
+        assert.equal(persistedTrips[0].totalEstimatedBdt, estimate.data.costs.totalBdt);
         assert.ok((await request('/api/auth/me', 'GET', undefined, token)).data.user.savedDestinationIds.includes(destinations[0].id));
         const loggedIn = await request('/api/auth/login', 'POST', { email, password });
         assert.equal(loggedIn.response.status, 200);

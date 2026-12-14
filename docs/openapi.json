@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "BanglaVoyage REST API",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "description": "Public Bangladesh travel catalogue, private journeys and administrator content management. Authenticate with the bv_token cookie or a Bearer token. Admin operations additionally require the ADMIN role. Existing catalogue record responses may include additional fields."
   },
   "servers": [
@@ -1016,7 +1016,29 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Trip"
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Trip"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "travelDate": {
+                          "type": "string",
+                          "format": "date"
+                        },
+                        "warnings": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/TripWarning"
+                          }
+                        },
+                        "isFeasible": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             }
@@ -1059,7 +1081,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Recalculate total and stop order server-side before saving. The response adds planning warnings, estimated feasibility and travelDate. The existing SQLite schema stores the total and stop order, but not the chosen date or warning list."
       }
     },
     "/api/user/trips/{id}": {
@@ -2229,6 +2252,47 @@
           }
         }
       }
+    },
+    "/api/trips/estimate": {
+      "post": {
+        "summary": "Calculate a trip estimate and itinerary",
+        "tags": [
+          "My Journey"
+        ],
+        "description": "Public read-only preview. Estimates use authoritative catalogue data, estimated distances, seasonal assumptions and source-checked rail fares when available. No booking or live navigation is performed.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TripEstimateInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Server-calculated estimate",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TripEstimate"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid trip inputs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -2535,7 +2599,8 @@
           },
           "startLocation": {
             "type": "string",
-            "maxLength": 180
+            "maxLength": 180,
+            "description": "Starting district name or district ID."
           },
           "days": {
             "type": "integer",
@@ -2579,7 +2644,7 @@
             "minimum": 0,
             "maximum": 2147483647,
             "default": 0,
-            "description": "Client planning estimate, not a live fare or server-verified price."
+            "description": "Legacy client field; ignored. The server recalculates the estimate from its own catalogue, season and selected route."
           },
           "destinationIds": {
             "type": "array",
@@ -2587,7 +2652,18 @@
               "type": "string"
             },
             "minItems": 1,
-            "uniqueItems": true
+            "uniqueItems": true,
+            "maxItems": 200
+          },
+          "travelDate": {
+            "type": "string",
+            "format": "date",
+            "description": "Optional start date; defaults to today in Asia/Dhaka. Used for the estimate, not stored in the unchanged SQLite schema."
+          },
+          "optimize": {
+            "type": "boolean",
+            "default": false,
+            "description": "If true, optimize the round trip. Otherwise preserve the submitted stop order."
           }
         },
         "required": [
@@ -2655,7 +2731,7 @@
             "minimum": 0,
             "maximum": 2147483647,
             "default": 0,
-            "description": "Client planning estimate, not a live fare or server-verified price."
+            "description": "Saved server-computed planning estimate in BDT for new trips. Legacy trips retain their stored totals."
           },
           "destinationIds": {
             "type": "array",
@@ -2894,6 +2970,287 @@
             "type": "integer"
           }
         }
+      },
+      "TripWarning": {
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "TripEstimate": {
+        "type": "object",
+        "required": [
+          "orderedDestinations",
+          "dayPlans",
+          "costs",
+          "totalDistanceKm",
+          "warnings",
+          "isFeasible",
+          "travelDate",
+          "calculatedBy"
+        ],
+        "properties": {
+          "orderedDestinations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Destination"
+            }
+          },
+          "dayPlans": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "day": {
+                  "type": "integer"
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "stops": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Destination"
+                  }
+                },
+                "legs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "from": {
+                        "type": "string"
+                      },
+                      "to": {
+                        "type": "string"
+                      },
+                      "mode": {
+                        "type": "string",
+                        "enum": [
+                          "Train",
+                          "Bus",
+                          "Car",
+                          "Local"
+                        ]
+                      },
+                      "distanceKm": {
+                        "type": "number"
+                      },
+                      "travelTimeHours": {
+                        "type": "number"
+                      },
+                      "fareUnitBdt": {
+                        "type": "number"
+                      },
+                      "fareUnit": {
+                        "type": "string",
+                        "enum": [
+                          "person",
+                          "vehicle"
+                        ]
+                      },
+                      "fareSource": {
+                        "type": "string",
+                        "enum": [
+                          "verified",
+                          "catalogue-reference",
+                          "estimated",
+                          "local-allowance"
+                        ]
+                      },
+                      "sourceUrl": {
+                        "type": "string",
+                        "format": "uri"
+                      },
+                      "verifiedOn": {
+                        "type": "string",
+                        "format": "date"
+                      }
+                    }
+                  }
+                },
+                "distanceKm": {
+                  "type": "number"
+                },
+                "travelTimeHours": {
+                  "type": "number"
+                },
+                "activeHours": {
+                  "type": "number"
+                },
+                "overloaded": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "costs": {
+            "type": "object",
+            "properties": {
+              "transportBdt": {
+                "type": "integer"
+              },
+              "localTransportBdt": {
+                "type": "integer"
+              },
+              "hotelBdt": {
+                "type": "integer"
+              },
+              "foodBdt": {
+                "type": "integer"
+              },
+              "entryFeesBdt": {
+                "type": "integer"
+              },
+              "subtotalBdt": {
+                "type": "integer"
+              },
+              "contingencyBdt": {
+                "type": "integer"
+              },
+              "totalBdt": {
+                "type": "integer"
+              },
+              "lowBdt": {
+                "type": "integer"
+              },
+              "highBdt": {
+                "type": "integer"
+              },
+              "perPersonBdt": {
+                "type": "integer"
+              },
+              "budgetDifferenceBdt": {
+                "type": "integer"
+              },
+              "withinBudget": {
+                "type": "boolean"
+              },
+              "assumptions": {
+                "type": "object"
+              }
+            }
+          },
+          "totalDistanceKm": {
+            "type": "number"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TripWarning"
+            }
+          },
+          "isFeasible": {
+            "type": "boolean"
+          },
+          "travelDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "calculatedBy": {
+            "type": "string",
+            "enum": [
+              "server"
+            ]
+          },
+          "assumptions": {
+            "type": "object"
+          }
+        }
+      },
+      "TripEstimateInput": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 180
+          },
+          "startLocation": {
+            "type": "string",
+            "maxLength": 180,
+            "description": "Starting district name or district ID."
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 15,
+            "default": 3
+          },
+          "people": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 2
+          },
+          "budgetBdt": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647,
+            "default": 20000
+          },
+          "travelStyle": {
+            "type": "string",
+            "enum": [
+              "Budget",
+              "Standard",
+              "Comfortable"
+            ],
+            "default": "Standard"
+          },
+          "transportMode": {
+            "type": "string",
+            "enum": [
+              "Train",
+              "Bus",
+              "Car",
+              "Mixed"
+            ],
+            "default": "Train"
+          },
+          "totalEstimatedBdt": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647,
+            "default": 0,
+            "description": "Legacy client field; ignored. The server recalculates the estimate from its own catalogue, season and selected route."
+          },
+          "destinationIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "uniqueItems": true,
+            "maxItems": 200
+          },
+          "travelDate": {
+            "type": "string",
+            "format": "date",
+            "description": "Optional start date; defaults to today in Asia/Dhaka. Used for the estimate, not stored in the unchanged SQLite schema."
+          },
+          "optimize": {
+            "type": "boolean",
+            "default": false,
+            "description": "If true, optimize the round trip. Otherwise preserve the submitted stop order."
+          }
+        },
+        "required": [
+          "startLocation",
+          "destinationIds"
+        ]
       }
     }
   }

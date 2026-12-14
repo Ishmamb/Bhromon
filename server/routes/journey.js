@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { db, saveDb } from '../db.js';
-import { validateTrip } from '../validation.js';
+import { planTrip } from '../tripPlanner.js';
 
 export function registerJourneyRoutes(app, { requireAuth, writeHandler }) {
     // --- USER JOURNEY (SAVED, VISITED, TRIPS, PASSPORT) ---
@@ -62,12 +62,20 @@ export function registerJourneyRoutes(app, { requireAuth, writeHandler }) {
             passportStamps: req.user.passportStamps,
         });
     }));
+    // Public read-only preview. The same model is used again when saving.
+    app.post('/api/trips/estimate', writeHandler(async (req, res) => {
+        const plan = planTrip(req.body, db);
+        res.json({ ...plan.itinerary, travelDate: plan.travelDate, calculatedBy: 'server' });
+    }));
     app.get('/api/user/trips', requireAuth, (req, res) => {
         const trips = db.trips.filter((t) => t.userId === req.user.id);
         res.json(trips);
     });
     app.post('/api/user/trips', requireAuth, writeHandler(async (req, res) => {
-        const fields = validateTrip(req.body, db.destinations);
+        const { fields, itinerary, travelDate } = planTrip(req.body, db, { requireTitle: true });
+        // Save the recomputed total and order, not the untrusted client claim.
+        // An overloaded itinerary may be saved as a draft plan but warnings
+        // accompany the response; it is not a confirmed travel booking.
         const trip = {
             id: `trip-${randomUUID()}`,
             userId: req.user.id,
@@ -76,7 +84,7 @@ export function registerJourneyRoutes(app, { requireAuth, writeHandler }) {
         };
         db.trips.unshift(trip);
         await saveDb('trips');
-        res.status(201).json(trip);
+        res.status(201).json({ ...trip, travelDate, warnings: itinerary.warnings, isFeasible: itinerary.isFeasible });
     }));
     app.delete('/api/user/trips/:id', requireAuth, writeHandler(async (req, res) => {
         const idx = db.trips.findIndex((t) => t.id === req.params.id && t.userId === req.user.id);
