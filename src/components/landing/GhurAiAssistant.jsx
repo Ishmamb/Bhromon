@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Sparkles, X } from 'lucide-react';
+import { X } from 'lucide-react';
 
 /**
  * GhurAi (ঘুরAI) — Bhromon's travel assistant entry point.
@@ -49,9 +49,17 @@ export const GhurAiAssistant = ({ lang, t }) => {
                 >
                     <span
                         aria-hidden="true"
-                        className="flex h-8 w-8 items-center justify-center bg-gold-500 text-forest-950 transition-transform duration-500 group-hover:rotate-12"
+                        className="flex h-8 w-8 items-center justify-center transition-transform duration-500 group-hover:rotate-12"
                     >
-                        <Sparkles className="h-4 w-4" />
+                        <img
+                            src="/brand/ghurai-mascot.svg"
+                            alt=""
+                            width="32"
+                            height="32"
+                            loading="lazy"
+                            decoding="async"
+                            className="h-8 w-8"
+                        />
                     </span>
                     {/* The label is hidden on the narrowest screens so the entry
                         point stays out of the way of page content. */}
@@ -83,14 +91,30 @@ export const GhurAiAssistant = ({ lang, t }) => {
                             <div className="flex items-center gap-3">
                                 <span
                                     aria-hidden="true"
-                                    className="flex h-10 w-10 items-center justify-center bg-gold-500 text-forest-950"
+                                    className="flex h-10 w-10 items-center justify-center"
                                 >
-                                    <Sparkles className="h-5 w-5" />
+                                    <img
+                                        src="/brand/ghurai-mascot.svg"
+                                        alt=""
+                                        width="40"
+                                        height="40"
+                                        loading="lazy"
+                                        decoding="async"
+                                        className="h-10 w-10"
+                                    />
                                 </span>
                                 <div>
                                     <p className="eyebrow text-gold-300">{t.ghuraiComingSoon}</p>
-                                    <h2 className="display-heading mt-1 text-xl text-cream-100">
-                                        {t.ghuraiNameBn} <span className="text-cream-200/50">/</span> {t.ghuraiName}
+                                    <h2 className="mt-1 flex items-center gap-3">
+                                        <img
+                                            src="/brand/ghurai-lockup.svg"
+                                            alt={`${t.ghuraiNameBn} / ${t.ghuraiName}`}
+                                            width="160"
+                                            height="48"
+                                            loading="lazy"
+                                            decoding="async"
+                                            className="h-12 w-auto"
+                                        />
                                     </h2>
                                 </div>
                             </div>

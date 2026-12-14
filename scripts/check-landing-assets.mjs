@@ -3,15 +3,38 @@
  * exists on disk. Usage: node scripts/check-landing-assets.mjs
  */
 import fs from 'node:fs';
+import path from 'node:path';
 
-const source = fs.readFileSync('src/data/landingContent.js', 'utf8');
-const paths = [...source.matchAll(/'(\/public\/[^']+)'/g)].map((m) => m[1]);
+const content = fs.readFileSync('src/data/landingContent.js', 'utf8');
+const paths = [...content.matchAll(/'(\/public\/[^']+)'/g)].map((m) => m[1]);
+
+/*
+ * Brand assets are referenced directly from components rather than from the
+ * content module, so they are collected separately. Both forms live under
+ * the repo's public/ directory: `/public/...` and `/brand/...`.
+ */
+const componentDir = path.join('src', 'components', 'landing');
+const componentFiles = fs
+    .readdirSync(componentDir, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith('.jsx'))
+    .map((entry) => path.join(componentDir, entry.name));
+
+for (const file of componentFiles) {
+    const source = fs.readFileSync(file, 'utf8');
+    for (const match of source.matchAll(/src="(\/(?:public|brand)\/[^"]+)"/g)) {
+        paths.push(match[1]);
+    }
+}
 
 const missing = [];
 for (const urlPath of [...new Set(paths)]) {
     // The app serves /public from the repo's public/ directory, so the
     // on-disk path is the URL path without its leading slash.
-    const diskPath = urlPath.replace(/^\/public\//, 'public/');
+    // `/public/x` is stored as `public/x`; `/brand/x` is stored under the
+    // served root as `public/brand/x`.
+    const diskPath = urlPath.startsWith('/public/')
+        ? urlPath.replace(/^\//, '')
+        : path.join('public', urlPath.replace(/^\//, ''));
     if (!fs.existsSync(diskPath)) missing.push(`${urlPath}  (disk: ${diskPath})`);
 }
 

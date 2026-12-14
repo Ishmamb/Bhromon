@@ -22,8 +22,6 @@ export const heroMedia = {
     youtubeId: 'h-OkBhRrhe8',
     youtubeStart: 7,
     alt: 'The launches of Sadarghat seen from the river at Dhaka',
-    credit: '“বাংলাদেশের সবচেয়ে সুন্দর ১০ টি জায়গা” — Top Ten Tourist Places In Bangladesh',
-    creditUrl: 'https://www.youtube.com/watch?v=h-OkBhRrhe8',
 };
 
 /**

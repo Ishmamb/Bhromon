@@ -88,13 +88,26 @@ export const YouTubeBackdrop = ({
                         autoplay: 1,
                         mute: 1,
                         loop: 1,
-                        controls: 0,
+                        /*
+                         * The player chrome is switched off entirely. The
+                         * value is a string because the player reads these
+                         * as query-string flags, and `0` is what the
+                         * underlying `controls` flag expects.
+                         */
+                        controls: '0',
                         disablekb: 1,
                         fs: 0,
                         iv_load_policy: 3,
                         modestbranding: 1,
                         playsinline: 1,
                         rel: 0,
+                        /*
+                         * Keeps the player in the embedded experience,
+                         * which is what suppresses the floating
+                         * play/pause affordance YouTube shows over an
+                         * embedded player on hover.
+                         */
+                        enablejsapi: 1,
                         origin: window.location.origin,
                     },
                     events: {

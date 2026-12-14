@@ -332,11 +332,20 @@
 .yt-backdrop {
   position: relative;
   overflow: hidden;
+  /*
+    The backdrop is decorative only. Blocking pointer events on the
+    container — not just the iframe — stops the browser from ever
+    dispatching a hover into the player document, which is what makes
+    YouTube reveal its floating play/pause button. Without this the
+    button appears over the hero as soon as the cursor crosses it.
+  */
+  pointer-events: none;
 }
 
 .yt-backdrop__target {
   position: absolute;
   inset: 0;
+  pointer-events: none;
 }
 
 .yt-backdrop iframe {

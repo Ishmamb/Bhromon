@@ -94,18 +94,6 @@ export const Hero = ({ lang, t, onNavigate, onQuickSearch }) => {
                 </div>
             )}
 
-            {/* Video credit */}
-            {canPlayVideo && videoReady && (
-                <a
-                    href={heroMedia.creditUrl}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="absolute bottom-3 right-4 z-10 hidden max-w-[46%] text-right text-[0.6rem] leading-snug text-cream-200/45 transition-colors hover:text-cream-200/80 sm:block"
-                >
-                    {heroMedia.credit}
-                </a>
-            )}
-
             {/* Readability scrim: darker at the base, lighter at the top. */}
             <div
                 aria-hidden="true"
@@ -119,12 +107,7 @@ export const Hero = ({ lang, t, onNavigate, onQuickSearch }) => {
             {/* Content */}
             <div className="editorial-shell relative w-full pb-28 pt-32 sm:pb-20 lg:pb-24 lg:pt-40">
                 <div className="max-w-4xl">
-                    <p className="eyebrow flex items-center gap-3 text-gold-300">
-                        <span aria-hidden="true" className="inline-block h-px w-10 bg-gold-500" />
-                        {t.heroEyebrow}
-                    </p>
-
-                    <h1 className="display-heading heading-hero mt-6 text-cream-100">
+                    <h1 className="display-heading heading-hero text-cream-100">
                         <span className="block">{t.heroTitleLine1}</span>
                         <span className="block italic text-gold-300">{t.heroTitleLine2}</span>
                     </h1>
