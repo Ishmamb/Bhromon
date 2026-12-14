@@ -1,21 +1,17 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { SectionHeading, EditorialLink } from '../Editorial.jsx';
 import { Reveal } from '../Reveal.jsx';
 import { regionStories } from '../../data/landingContent.js';
-import {
-    DELTA_SHAPE_PATH,
-    DELTA_SHAPE_BOUNDS,
-    DELTA_SHAPE_VIEW,
-} from '../../data/deltaShape.js';
+import { BdDistrictMap } from './BdDistrictMap.jsx';
 
 /**
  * Bangladesh geographical storytelling.
  *
- * The country outline is the real national boundary, taken from Natural Earth
- * (public domain) and simplified for display. The 64 district markers are
- * placed from the real latitude/longitude already stored in the database, and
- * the marked rivers follow the documented courses of the Jamuna, Padma and
- * Meghna. Nothing on this map is invented.
+ * The map is drawn from the real 64-district boundary set published by
+ * geoBoundaries (Bangladesh Bureau of Statistics and OCHA ROAP, CC BY-IGO
+ * 3.0). Every polygon is a genuine administrative boundary, so a district
+ * can be highlighted, searched and opened rather than merely marked with a
+ * dot on an outline.
  */
 
 /* The three great rivers of the delta, as documented courses. */
@@ -69,79 +65,33 @@ const RIVERS = [
     },
 ];
 
-/* Shared with the generated outline so both use one projection. */
-const BOUNDS = DELTA_SHAPE_BOUNDS;
-const VIEW_W = DELTA_SHAPE_VIEW.width;
-const VIEW_H = DELTA_SHAPE_VIEW.height;
-
-const project = (lat, lng) => {
-    const x = ((lng - BOUNDS.minLng) / (BOUNDS.maxLng - BOUNDS.minLng)) * VIEW_W;
-    // Latitude increases northwards; SVG y grows downwards.
-    const y = ((BOUNDS.maxLat - lat) / (BOUNDS.maxLat - BOUNDS.minLat)) * VIEW_H;
-    return [x, y];
-};
-
-const toPath = (points) =>
-    points
-        .map(([lat, lng], index) => {
-            const [x, y] = project(lat, lng);
-            return `${index === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
-        })
-        .join(' ');
-
-/**
- * Render a river as a smooth curve rather than a polyline.
- *
- * The control points are real positions along the documented course; the
- * Catmull-Rom spline simply interpolates between them so the river reads as
- * water rather than as a chain of straight segments.
- */
-const toSmoothPath = (points) => {
-    if (points.length < 2) return toPath(points);
-
-    const projected = points.map(([lat, lng]) => project(lat, lng));
-    const get = (index) => {
-        if (index < 0) return projected[0];
-        if (index >= projected.length) return projected[projected.length - 1];
-        return projected[index];
-    };
-
-    let d = `M${projected[0][0].toFixed(1)},${projected[0][1].toFixed(1)}`;
-
-    for (let i = 0; i < projected.length - 1; i += 1) {
-        const p0 = get(i - 1);
-        const p1 = get(i);
-        const p2 = get(i + 1);
-        const p3 = get(i + 2);
-
-        const c1x = p1[0] + (p2[0] - p0[0]) / 6;
-        const c1y = p1[1] + (p2[1] - p0[1]) / 6;
-        const c2x = p2[0] - (p3[0] - p1[0]) / 6;
-        const c2y = p2[1] - (p3[1] - p1[1]) / 6;
-
-        d += ` C${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
-    }
-    return d;
-};
-
 export const MapSection = ({ lang, t, districts, onNavigate }) => {
-    const [hovered, setHovered] = useState(null);
-    const [selected, setSelected] = useState(null);
-    const svgRef = useRef(null);
+    const [selectedId, setSelectedId] = useState(null);
+    const [query, setQuery] = useState('');
     const isBn = lang === 'bn';
 
-    const points = useMemo(() => {
-        if (!districts?.length) return [];
-        return districts.map((district) => {
-            const [x, y] = project(district.lat, district.lng);
-            return { ...district, x, y };
-        });
-    }, [districts]);
+    const ordered = useMemo(
+        () => [...(districts ?? [])].sort((a, b) => a.name.localeCompare(b.name)),
+        [districts],
+    );
 
-    const active = useMemo(() => {
-        if (!selected) return null;
-        return points.find((point) => point.id === selected.id) || null;
-    }, [selected, points]);
+    /* Filter the district list by the search box. */
+    const matches = useMemo(() => {
+        const term = query.trim().toLowerCase();
+        if (!term) return [];
+        return ordered.filter((district) => {
+            const haystack = [
+                district.name,
+                district.nameBn,
+                district.mainAttraction,
+                district.mainAttractionBn,
+            ]
+                .filter(Boolean)
+                .join(' ')
+                .toLowerCase();
+            return haystack.includes(term);
+        });
+    }, [ordered, query]);
 
     const openDistrict = (district) => {
         if (!district) return;
@@ -153,7 +103,7 @@ export const MapSection = ({ lang, t, districts, onNavigate }) => {
             <div className="editorial-shell">
                 <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
                     {/* Editorial column */}
-                    <div className="lg:col-span-5">
+                    <div className="lg:col-span-6">
                         <Reveal>
                             <SectionHeading
                                 eyebrow={t.mapEyebrow}
@@ -176,13 +126,16 @@ export const MapSection = ({ lang, t, districts, onNavigate }) => {
                         <Reveal delay={2}>
                             <ul className="mt-10 space-y-5">
                                 {regionStories.map((story) => (
-                                    <li key={story.id} className="border-b border-charcoal-800/10 pb-4">
+                                    <li
+                                        key={story.id}
+                                        className="border-b border-charcoal-800/10 pb-4"
+                                    >
                                         <button
                                             type="button"
                                             onClick={() => onNavigate('explore')}
-                                            className="group flex w-full items-baseline justify-between gap-4 text-left cursor-pointer"
+                                            className="group flex w-full cursor-pointer items-baseline justify-between gap-4 text-left"
                                         >
-                                            <span className="text-[0.95rem] font-medium text-charcoal-900 group-hover:text-forest-700 transition-colors">
+                                            <span className="text-[0.95rem] font-medium text-charcoal-900 transition-colors group-hover:text-forest-700">
                                                 {isBn ? story.nameBn : story.name}
                                             </span>
                                             <span className="shrink-0 text-[0.75rem] text-charcoal-400">
@@ -208,143 +161,88 @@ export const MapSection = ({ lang, t, districts, onNavigate }) => {
                     </div>
 
                     {/* Map canvas */}
-                    <div className="lg:col-span-7">
+                    <div className="lg:col-span-6">
                         <Reveal delay={1}>
+                            {/*
+                                Bangladesh is taller than it is wide, so the
+                                canvas is proportioned to the country rather
+                                than to a square. The map fills the frame
+                                instead of floating in a tall empty box.
+                            */}
                             <div className="relative border border-charcoal-800/10 bg-cream-50">
-                                <svg
-                                    ref={svgRef}
-                                    viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
-                                    role="img"
-                                    aria-label={t.mapCaption}
-                                    className="h-auto w-full"
-                                >
-                                    <defs>
-                                        <radialGradient id="bdGlow" cx="50%" cy="55%" r="62%">
-                                            <stop offset="0%" stopColor="#DCE9E3" stopOpacity="0.9" />
-                                            <stop offset="100%" stopColor="#FBF9F4" stopOpacity="0" />
-                                        </radialGradient>
-                                        <filter id="bdSoft" x="-30%" y="-30%" width="160%" height="160%">
-                                            <feGaussianBlur stdDeviation="9" />
-                                        </filter>
-                                    </defs>
+                                <div className="relative h-[clamp(32rem,78vh,54rem)] w-full overflow-hidden">
+                                    <BdDistrictMap
+                                        districts={ordered}
+                                        lang={lang}
+                                        t={t}
+                                        selectedId={selectedId}
+                                        onSelect={setSelectedId}
+                                        onOpen={openDistrict}
+                                    />
+                                </div>
 
-                                    <rect width={VIEW_W} height={VIEW_H} fill="url(#bdGlow)" />
+                                {/* District search */}
+                                <div className="border-t border-charcoal-800/10 bg-cream-50 px-5 py-4 sm:px-6">
+                                    <label
+                                        htmlFor="bd-district-search"
+                                        className="block text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-charcoal-500"
+                                    >
+                                        {t.mapSearchLabel}
+                                    </label>
+                                    <input
+                                        id="bd-district-search"
+                                        type="search"
+                                        value={query}
+                                        onChange={(event) => {
+                                            setQuery(event.target.value);
+                                            if (event.target.value.trim()) {
+                                                setSelectedId(null);
+                                            }
+                                        }}
+                                        placeholder={t.mapSearchPlaceholder}
+                                        className="mt-2 w-full border border-charcoal-800/15 bg-white px-4 py-2.5 text-sm text-charcoal-900 outline-none transition-colors placeholder:text-charcoal-400 focus:border-forest-700 focus:ring-2 focus:ring-forest-700/20"
+                                    />
 
-                                    {/* Real national boundary (Natural Earth, public domain) */}
-                                    <g>
-                                        <path
-                                            d={DELTA_SHAPE_PATH}
-                                            fill="#E3EDE8"
-                                            stroke="#1F6653"
-                                            strokeWidth="2"
-                                            strokeLinejoin="round"
-                                        />
-                                        <path
-                                            d={DELTA_SHAPE_PATH}
-                                            fill="none"
-                                            stroke="#103D32"
-                                            strokeWidth="0.8"
-                                            strokeOpacity="0.25"
-                                            strokeLinejoin="round"
-                                        />
-                                    </g>
-
-                                    {/* Rivers */}
-                                    <g>
-                                        {RIVERS.map((river) => (
-                                            <g key={river.id}>
-                                                <path
-                                                    d={toSmoothPath(river.points)}
-                                                    fill="none"
-                                                    stroke="#2A7D66"
-                                                    strokeWidth="7"
-                                                    strokeLinecap="round"
-                                                    opacity="0.3"
-                                                    filter="url(#bdSoft)"
-                                                />
-                                                <path
-                                                    d={toSmoothPath(river.points)}
-                                                    fill="none"
-                                                    stroke="#1F6653"
-                                                    strokeWidth="2.4"
-                                                    strokeLinecap="round"
-                                                    opacity="0.85"
-                                                />
-                                            </g>
-                                        ))}
-                                    </g>
-
-                                    {/* District points, drawn from real coordinates */}
-                                    <g>
-                                        {points.map((point) => {
-                                            const isActive = active?.id === point.id;
-                                            const isHovered = hovered === point.id;
-                                            const radius = isActive ? 7 : isHovered ? 5.5 : 3.2;
-                                            return (
-                                                <g key={point.id}>
-                                                    {isActive && (
-                                                        <circle
-                                                            cx={point.x}
-                                                            cy={point.y}
-                                                            r="16"
-                                                            fill="#D9AA52"
-                                                            opacity="0.28"
-                                                        />
-                                                    )}
-                                                    <circle
-                                                        cx={point.x}
-                                                        cy={point.y}
-                                                        r={radius}
-                                                        fill={isActive ? '#D9AA52' : '#103D32'}
-                                                        stroke="#FBF9F4"
-                                                        strokeWidth="1.1"
-                                                        className="cursor-pointer transition-all duration-200"
-                                                        tabIndex={0}
-                                                        role="button"
-                                                        aria-label={`${isBn ? point.nameBn : point.name}`}
-                                                        onMouseEnter={() => setHovered(point.id)}
-                                                        onMouseLeave={() => setHovered(null)}
-                                                        onFocus={() => setHovered(point.id)}
-                                                        onBlur={() => setHovered(null)}
-                                                        onClick={() => setSelected(point)}
-                                                        onKeyDown={(event) => {
-                                                            if (event.key === 'Enter' || event.key === ' ') {
-                                                                event.preventDefault();
-                                                                setSelected(point);
-                                                            }
+                                    {matches.length > 0 && (
+                                        <ul className="mt-3 max-h-56 overflow-y-auto border border-charcoal-800/10 bg-white">
+                                            {matches.map((district) => (
+                                                <li key={district.id}>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                            setQuery('');
+                                                            setSelectedId(district.id);
                                                         }}
-                                                    />
-                                                </g>
-                                            );
-                                        })}
-                                    </g>
-                                </svg>
+                                                        onMouseEnter={() =>
+                                                            setSelectedId(district.id)
+                                                        }
+                                                        className="flex w-full items-baseline justify-between gap-3 border-b border-charcoal-800/5 px-4 py-2.5 text-left transition-colors last:border-b-0 hover:bg-cream-50"
+                                                    >
+                                                        <span className="text-sm font-medium text-charcoal-900">
+                                                            {isBn
+                                                                ? district.nameBn
+                                                                : district.name}
+                                                        </span>
+                                                        <span className="truncate text-xs text-charcoal-500">
+                                                            {isBn
+                                                                ? district.mainAttractionBn
+                                                                : district.mainAttraction}
+                                                        </span>
+                                                    </button>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    )}
 
-                                {/* Hover / selected label */}
-                                <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-2 p-5 sm:p-6">
-                                    {active ? (
-                                        <div className="pointer-events-auto flex flex-col gap-3 border-l-2 border-gold-500 bg-forest-950/90 p-4 text-cream-100 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between">
-                                            <div>
-                                                <p className="display-heading text-lg">
-                                                    {isBn ? active.nameBn : active.name}
-                                                </p>
-                                                <p className="mt-0.5 text-xs text-cream-200/70">
-                                                    {isBn ? active.mainAttractionBn : active.mainAttraction}
-                                                </p>
-                                            </div>
-                                            <button
-                                                type="button"
-                                                onClick={() => openDistrict(active)}
-                                                className="btn-editorial btn-editorial--gold shrink-0 self-start"
-                                            >
-                                                {t.viewGuide}
-                                            </button>
-                                        </div>
-                                    ) : (
-                                        <p className="text-[0.75rem] leading-relaxed text-charcoal-600">
-                                            {t.mapCaption}
+                                    {query.trim() && matches.length === 0 && (
+                                        <p className="mt-3 text-xs text-charcoal-500">
+                                            {t.mapNoResults}
                                         </p>
                                     )}
+
+                                    <p className="mt-3 text-xs text-charcoal-400">
+                                        {t.mapHoverHint}
+                                    </p>
                                 </div>
                             </div>
                         </Reveal>
@@ -354,34 +252,41 @@ export const MapSection = ({ lang, t, districts, onNavigate }) => {
                             <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3">
                                 {RIVERS.map((river) => (
                                     <div key={river.id} className="flex items-center gap-2.5">
-                                        <span aria-hidden="true" className="h-px w-7 bg-forest-700" />
+                                        <span
+                                            aria-hidden="true"
+                                            className="h-px w-7 bg-forest-700"
+                                        />
                                         <span className="text-xs text-charcoal-600">
                                             <span className="font-medium text-charcoal-900">
                                                 {isBn ? river.nameBn : river.name}
                                             </span>
-                                            <span className="text-charcoal-400"> — {isBn ? river.noteBn : river.note}</span>
+                                            <span className="text-charcoal-400">
+                                                {' '}
+                                                — {isBn ? river.noteBn : river.note}
+                                            </span>
                                         </span>
                                     </div>
                                 ))}
                                 <div className="flex items-center gap-2.5">
-                                    <span aria-hidden="true" className="h-2 w-2 rounded-full bg-forest-900" />
+                                    <span
+                                        aria-hidden="true"
+                                        className="h-2 w-2 rounded-full bg-forest-900"
+                                    />
                                     <span className="text-xs text-charcoal-600">
-                                        {points.length} {isBn ? 'জেলা' : 'districts'}
+                                        {t.mapDistrictCount}
                                     </span>
                                 </div>
-                                <span className="text-xs text-charcoal-400">
-                                    {isBn
-                                        ? 'সীমানা: ন্যাচারাল আর্থ (পাবলিক ডোমেইন)'
-                                        : 'Boundary: Natural Earth (public domain)'}
-                                </span>
                             </div>
                         </Reveal>
 
                         <Reveal delay={3}>
-                            <div className="mt-8">
+                            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                                 <EditorialLink onClick={() => onNavigate('maps')}>
                                     {t.footerExploreMap}
                                 </EditorialLink>
+                                <span className="text-xs text-charcoal-400">
+                                    {t.mapSource}
+                                </span>
                             </div>
                         </Reveal>
                     </div>

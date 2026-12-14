@@ -83,6 +83,13 @@ export const translations = {
         mapCaption: 'The national boundary, with the 64 districts marked at their real coordinates. Select a district to open its guide.',
         mapLegendTitle: 'The circulatory system',
         mapLegendBody: 'Every line on this map is a real, named river. The country is arranged around its water — watch the pulse, that is the direction the water goes, off the Himalaya, across the delta, into the Bay of Bengal.',
+        mapSearchLabel: 'Find a district',
+        mapSearchPlaceholder: 'Search 64 districts',
+        mapNoResults: 'No district matches that name.',
+        mapDistrictCount: '64 districts',
+        mapHoverHint: 'Hover a district on the map, or search by name.',
+        mapWholeCountry: 'Whole country',
+        mapSource: 'Boundaries: geoBoundaries / BBS / OCHA ROAP (CC BY-IGO 3.0)',
 
         // --- Landing page: experiences ----------------------------------
         experiencesEyebrow: 'Experiences',
@@ -237,6 +244,13 @@ export const translations = {
         mapCaption: 'জাতীয় সীমানা, আর ৬৪টি জেলা তাদের প্রকৃত অবস্থানে চিহ্নিত। গাইড খুলতে একটি জেলা বেছে নিন।',
         mapLegendTitle: 'দেশের সঞ্চালনতন্ত্র',
         mapLegendBody: 'এই মানচিত্রের প্রতিটি রেখাই একটি সত্যিকারের নদী। দেশ তার জলকে ঘিরেই সাজানো — ধনুবন থেকে ব-দ্বীপ পেরিয়ে বঙ্গোপসাগরে পানির যে দিকে যায়, সেই নিজেই দেশের নাড়ি।',
+        mapSearchLabel: 'জেলা খুঁজুন',
+        mapSearchPlaceholder: '৬৪ জেলার মধ্যে খুঁজুন',
+        mapNoResults: 'এই নামে কোনো জেলা পাওয়া যায়নি।',
+        mapDistrictCount: '৬৪ জেলা',
+        mapHoverHint: 'মানচিত্রে জেলার উপর মাউস রাখুন, অথবা নাম দিয়ে খুঁজুন।',
+        mapWholeCountry: 'পুরো দেশ',
+        mapSource: 'সীমানা: geoBoundaries / BBS / OCHA ROAP (CC BY-IGO 3.0)',
 
         // --- Landing page: experiences ----------------------------------
         experiencesEyebrow: 'অভিজ্ঞতা',

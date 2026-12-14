@@ -11,9 +11,10 @@ prisma/*.sqlite*
 
 public/images/admin-uploads/
 
-# Natural Earth GeoJSON cache used by scripts/build-delta-shape.mjs.
-# The simplified outline is committed as src/data/deltaShape.js, so the
-# cache is only a convenience for regenerating it — not a source artifact.
+# Boundary GeoJSON cache used by scripts/build-bd-districts.mjs.
+# The simplified district boundaries are committed as
+# src/data/bdDistricts.js, so the cache is only a convenience for
+# regenerating them — not a source artifact.
 scripts/.cache/
 
 # Local dev-server logs

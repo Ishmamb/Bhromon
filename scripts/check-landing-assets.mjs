@@ -26,6 +26,18 @@ for (const file of componentFiles) {
     }
 }
 
+/*
+ * The district boundary set is imported by the map component. It is code
+ * rather than an asset, but the map cannot render without it, so it is
+ * checked here as well.
+ */
+const districtData = path.join('src', 'data', 'bdDistricts.js');
+if (!fs.existsSync(districtData)) {
+    console.log(`MISSING: ${districtData}`);
+    console.log('  Regenerate with: node scripts/build-bd-districts.mjs --refresh');
+    process.exitCode = 1;
+}
+
 const missing = [];
 for (const urlPath of [...new Set(paths)]) {
     // The app serves /public from the repo's public/ directory, so the

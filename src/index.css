@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Bhromon — editorial travel design system
+   Bhromon â€” editorial travel design system
    Brand palette: forest green, warm gold, cream, charcoal.
    ========================================================================== */
 
@@ -225,7 +225,7 @@
   transform: scaleX(1);
 }
 
-/* Square-edged editorial button — no pill, no blur. */
+/* Square-edged editorial button â€” no pill, no blur. */
 .btn-editorial {
   display: inline-flex;
   align-items: center;
@@ -322,7 +322,7 @@
 
    The player is created by the YouTube API, which replaces the element it is
    given with its own iframe. That iframe keeps a fixed 16:9 shape, so it is
-   sized to cover the backdrop and then scaled up slightly — otherwise it
+   sized to cover the backdrop and then scaled up slightly â€” otherwise it
    would letterbox inside a tall hero and leave bars at the top and bottom.
 
    The target element is the one the API replaces; the container around it
@@ -334,7 +334,7 @@
   overflow: hidden;
   /*
     The backdrop is decorative only. Blocking pointer events on the
-    container — not just the iframe — stops the browser from ever
+    container â€” not just the iframe â€” stops the browser from ever
     dispatching a hover into the player document, which is what makes
     YouTube reveal its floating play/pause button. Without this the
     button appears over the hero as soon as the cursor crosses it.
@@ -360,6 +360,155 @@
   transform: translate(-50%, -50%) scale(1.35);
   transform-origin: center center;
   pointer-events: none;
+}
+/* --------------------------------------------------------------------------
+   Bangladesh district map
+
+   The map is drawn with Leaflet from the real 64-district boundary set.
+   The styles here restyle Leaflet's defaults to match the editorial
+   palette, and add the transitions that make selecting a district read
+   as one continuous move rather than a repaint.
+   -------------------------------------------------------------------------- */
+
+.bd-district-map,
+.bd-district-map .leaflet-container {
+  font-family: inherit;
+  background: #cfe3db;
+}
+
+/*
+  Leaflet draws vector layers as SVG paths. The transition on fill and
+  stroke is what makes the hover and selection states animate.
+*/
+.bd-district-map path {
+  transition:
+    fill 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    fill-opacity 0.35s ease,
+    stroke 0.35s ease,
+    stroke-width 0.35s ease;
+}
+
+.bd-district-map path.bd-district--selected {
+  filter: drop-shadow(0 3px 8px rgba(15, 52, 43, 0.4));
+}
+
+/*
+  The selected district gets a slow pulse so it reads as the current
+  selection rather than a static fill.
+*/
+.bd-district-map path.bd-district--selected {
+  animation: bd-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes bd-pulse {
+  0%,
+  100% {
+    stroke-opacity: 1;
+  }
+  50% {
+    stroke-opacity: 0.55;
+  }
+}
+
+/*
+  District labels are drawn as SVG text inside the map's own overlay, so
+  they share a coordinate space with the district shapes and stay locked
+  to them when the map pans or zooms.
+*/
+.bd-label-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.bd-label {
+  fill: #103d32;
+  stroke: #cfe3db;
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.25s ease;
+}
+
+/*
+  A district whose name would have collided with another is hidden until
+  the cursor is over it.
+*/
+.bd-label--hidden {
+  opacity: 0;
+}
+
+/* Tooltips. */
+.bd-tooltip {
+  background: #0f342b;
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 6px 18px rgba(15, 52, 43, 0.24);
+  color: #f7f4ed;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.3rem 0.6rem;
+}
+
+.bd-tooltip::before {
+  border-top-color: #0f342b;
+}
+
+.bd-tip-name {
+  white-space: nowrap;
+}
+
+/* Leaflet control buttons, restyled to the editorial palette. */
+.bd-district-map .leaflet-control-zoom {
+  border: 1px solid rgba(31, 102, 83, 0.25);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.bd-district-map .leaflet-control-zoom a {
+  background: rgba(250, 248, 243, 0.95);
+  color: #1f6653;
+  border-bottom-color: rgba(31, 102, 83, 0.2);
+  font-weight: 400;
+}
+
+.bd-district-map .leaflet-control-zoom a:hover {
+  background: #1f6653;
+  color: #faf8f3;
+}
+
+.bd-district-map .leaflet-control-attribution {
+  background: rgba(250, 248, 243, 0.78);
+  color: #6b7a72;
+  font-size: 0.5625rem;
+  padding: 1px 5px;
+}
+
+/*
+  The map is decorative next to the editorial copy, so the browser's own
+  focus ring on the container is replaced with a quieter one that still
+  shows where keyboard focus is.
+*/
+.bd-district-map .leaflet-container:focus-visible {
+  outline: 2px solid #c9a227;
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bd-district-map path {
+    transition: none;
+  }
+
+  .bd-district-map path.bd-district--selected {
+    animation: none;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -455,3 +604,4 @@
     transition: none;
   }
 }
+
