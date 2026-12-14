@@ -170,7 +170,14 @@ export const MapSection = ({ lang, t, districts, onNavigate }) => {
                                 instead of floating in a tall empty box.
                             */}
                             <div className="relative border border-charcoal-800/10 bg-cream-50">
-                                <div className="relative h-[clamp(32rem,78vh,54rem)] w-full overflow-hidden">
+                                {/*
+                                    Bangladesh is taller than it is wide, so the
+                                    canvas is proportioned to the country rather
+                                    than to a square. The width is capped so the
+                                    map reads as a portrait of the country
+                                    instead of leaving wide empty margins.
+                                */}
+                                <div className="relative mx-auto h-[clamp(34rem,82vh,58rem)] w-full max-w-[33rem] overflow-hidden">
                                     <BdDistrictMap
                                         districts={ordered}
                                         lang={lang}

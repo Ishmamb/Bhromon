@@ -20,3 +20,7 @@ scripts/.cache/
 # Local dev-server logs
 .devserver.log
 .devserver.err
+
+# Local screenshot scratch space and the throwaway scripts that fill it.
+.tmp-shots/
+scripts/.tmp-*.mjs

@@ -512,6 +512,257 @@
 }
 
 /* --------------------------------------------------------------------------
+   Bangladesh locator map
+
+   The map used on district and place pages. The country outline is always
+   the whole of Bangladesh and the camera never moves, so a reader always
+   knows where in the delta they are looking.
+
+   The active district is lifted out of the background: it keeps its true
+   fill, the rest of the country recedes to a pale wash, and a red ring is
+   drawn around the active district.
+   -------------------------------------------------------------------------- */
+
+.bd-loc-map,
+.bd-loc-map .leaflet-container {
+  font-family: inherit;
+  background: #7fb5a6;
+}
+
+.bd-loc-map path {
+  transition:
+    fill 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    fill-opacity 0.4s ease,
+    stroke 0.4s ease,
+    stroke-width 0.4s ease;
+}
+
+/*
+  The active district gets a soft shadow so it reads as lifted above the
+  rest of the country rather than merely recoloured.
+*/
+.bd-loc-map path.bd-loc-district--active {
+  filter: drop-shadow(0 3px 8px rgba(11, 58, 46, 0.45));
+}
+
+/*
+  The halo around the country. It breathes slowly, so the coastline reads
+  as alive rather than as a flat shape cut out of a background.
+*/
+.bd-loc-halo {
+  animation: bd-loc-halo 6s ease-in-out infinite;
+}
+
+@keyframes bd-loc-halo {
+  0%,
+  100% {
+    stroke-opacity: 0.3;
+  }
+  50% {
+    stroke-opacity: 0.62;
+  }
+}
+
+/*
+  The red ring around the active district. It breathes slowly so the eye
+  finds it without it demanding attention.
+*/
+.bd-loc-ring {
+  animation: bd-loc-ring 3s ease-in-out infinite;
+}
+
+@keyframes bd-loc-ring {
+  0%,
+  100% {
+    stroke-opacity: 1;
+    stroke-width: 2.6px;
+  }
+  50% {
+    stroke-opacity: 0.5;
+    stroke-width: 3.6px;
+  }
+}
+
+/* District labels, drawn in the map's own SVG overlay. */
+.bd-loc-label-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.bd-loc-label {
+  fill: #14382f;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.25s ease;
+}
+
+.bd-loc-label--hidden {
+  opacity: 0;
+}
+
+.bd-loc-map .leaflet-control-attribution {
+  margin: 0;
+  padding: 2px 6px;
+  border-radius: 0 0 4px 0;
+  background: rgba(11, 58, 46, 0.62);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.5rem;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+
+.bd-loc-map .leaflet-control-attribution a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+}
+
+.bd-loc-map .leaflet-control-attribution a:hover {
+  text-decoration: underline;
+}
+
+/*
+  A place marker: a solid dot with a ripple spreading out of it, so the
+  marked places read as live points on the map rather than pins.
+*/
+.bd-loc-marker {
+  background: none;
+  border: 0;
+}
+
+.bd-loc-marker__dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  border-radius: 999px;
+  background: var(--marker-color, #f42a41);
+  border: 2px solid #fffdf8;
+  box-shadow:
+    0 0 0 1px rgba(11, 58, 46, 0.35),
+    0 2px 6px rgba(11, 58, 46, 0.5);
+}
+
+.bd-loc-marker__ripple {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  border-radius: 999px;
+  background: var(--marker-color, #f42a41);
+  opacity: 0;
+  animation: bd-loc-ripple 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes bd-loc-ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(4.2);
+    opacity: 0;
+  }
+}
+
+/*
+  The popup that opens on a place marker. It is styled here rather than
+  inline because Leaflet appends it to the map's own container.
+*/
+.bd-loc-popup .leaflet-popup-content-wrapper {
+  border-radius: 2px;
+  background: #fffdf8;
+  color: #14382f;
+  box-shadow:
+    0 0 0 1px rgba(11, 58, 46, 0.16),
+    0 8px 22px rgba(11, 58, 46, 0.28);
+}
+
+.bd-loc-popup .leaflet-popup-content {
+  margin: 0;
+  width: 176px !important;
+  line-height: 1.35;
+}
+
+.bd-loc-popup .leaflet-popup-tip {
+  background: #fffdf8;
+  box-shadow: none;
+}
+
+.bd-loc-pop {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  font-family: inherit;
+}
+
+.bd-loc-pop__img {
+  height: 2.75rem;
+  width: 2.75rem;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.bd-loc-pop__body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+}
+
+.bd-loc-pop__kind {
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--marker-color, #f42a41);
+}
+
+.bd-loc-pop__name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #14382f;
+}
+
+.bd-loc-pop__place {
+  font-size: 0.62rem;
+  color: rgba(20, 56, 47, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bd-loc-map path {
+    transition: none;
+  }
+
+  .bd-loc-ring {
+    animation: none;
+  }
+
+  .bd-loc-halo {
+    animation: none;
+  }
+
+  .bd-loc-marker__ripple {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
    Scroll reveal
    -------------------------------------------------------------------------- */
 

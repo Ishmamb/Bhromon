@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Bookmark, Hotel, Utensils, ShieldAlert, Train } from 'lucide-react';
 import { translations } from '../i18n/translations.js';
 import { SafeImage } from '../components/SafeImage.jsx';
-import { LeafletMap } from '../components/LeafletMap.jsx';
+import { BdBangladeshMap } from '../components/BdBangladeshMap.jsx';
 export const DestinationDetailPage = ({ destinationId, lang, user, onToggleSave, onNavigate, }) => {
     const t = translations[lang];
     const [data, setData] = useState(null);
@@ -134,10 +134,27 @@ export const DestinationDetailPage = ({ destinationId, lang, user, onToggleSave,
             </div>
           </div>
 
-          {/* Map */}
+          {/*
+              The Bangladesh locator map. The place is marked on the real
+              country outline and its district is lifted out of the
+              background.
+          */}
           <div className="pt-4 border-t border-slate-100">
-            <h3 className="text-sm font-bold text-slate-900 mb-3">Location on Map</h3>
-            <LeafletMap center={[data.lat, data.lng]} zoom={12} heightClass="h-64" markers={[{ id: data.id, lat: data.lat, lng: data.lng, title: data.name }]}/>
+            <div className="flex items-center justify-between gap-3 mb-3">
+              <h3 className="text-sm font-bold text-slate-900">Where it sits</h3>
+              <span className="text-[0.65rem] uppercase tracking-[0.14em] text-slate-400">
+                {lang === 'bn' ? 'বাংলাদেশ' : 'Bangladesh'}
+              </span>
+            </div>
+            <div className="overflow-hidden rounded-xl border border-slate-200">
+              <BdBangladeshMap
+                districtId={data.district?.id}
+                destinations={[{ ...data, nameBn: data.nameBn, lat: data.lat, lng: data.lng }]}
+                lang={lang}
+                className="mx-auto w-full max-w-[22rem]"
+                aspectRatio="13 / 18"
+              />
+            </div>
           </div>
         </div>
       </div>

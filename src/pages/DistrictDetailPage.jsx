@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, MapPin, Phone, Train, Hotel, Calendar } from 'lucide-react';
+import { CheckCircle2, Phone, Train, Hotel, Calendar } from 'lucide-react';
 import { translations } from '../i18n/translations.js';
 import { SafeImage } from '../components/SafeImage.jsx';
-import { LeafletMap } from '../components/LeafletMap.jsx';
+import { BdBangladeshMap } from '../components/BdBangladeshMap.jsx';
 export const DistrictDetailPage = ({ districtId, lang, user, onToggleVisited, onNavigate, }) => {
     const t = translations[lang];
     const [data, setData] = useState(null);
@@ -82,6 +82,41 @@ export const DistrictDetailPage = ({ districtId, lang, user, onToggleVisited, on
             <p className="text-sm text-slate-700 leading-relaxed">
               {lang === 'bn' ? data.aboutBn : data.about}
             </p>
+          </div>
+
+          {/*
+              The Bangladesh locator map. The whole country is always drawn
+              and this district is lifted out of the background, so a reader
+              can see exactly where in the delta they are.
+          */}
+          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-6 pt-5">
+              <div>
+                <h2 className="text-xl font-bold text-slate-900">
+                  {lang === 'bn'
+                    ? `${data.nameBn} কোথায়`
+                    : `Where ${data.name} sits`}
+                </h2>
+                <p className="mt-1 text-sm text-slate-600">
+                  {lang === 'bn'
+                    ? 'নকশায় চিহ্নিত প্রতিটি বিন্দু এই জেলার একটি দর্শনীয় স্থান, খাবার বা পণ্য।'
+                    : 'Every point on the map is a place, dish or product this district is known for.'}
+                </p>
+              </div>
+              <span className="text-[0.65rem] uppercase tracking-[0.14em] text-slate-400">
+                {lang === 'bn' ? 'বাংলাদেশ' : 'Bangladesh'}
+              </span>
+            </div>
+            <div className="mt-4 px-4 pb-4 sm:px-6">
+              <BdBangladeshMap
+                districtId={data.id}
+                destinations={data.destinations}
+                foods={data.foods}
+                lang={lang}
+                className="mx-auto w-full max-w-[30rem]"
+                aspectRatio="13 / 18"
+              />
+            </div>
           </div>
 
           {/* Destinations in this District */}
@@ -168,24 +203,6 @@ export const DistrictDetailPage = ({ districtId, lang, user, onToggleVisited, on
                 <div className="text-slate-800">{data.emergency}</div>
               </div>
             </div>
-          </div>
-
-          {/* Interactive Map */}
-          <div className="space-y-2">
-            <h3 className="font-bold text-slate-900 text-sm flex items-center gap-1.5">
-              <MapPin className="w-4 h-4 text-[#006A4E]"/>
-              <span>District Map</span>
-            </h3>
-            <LeafletMap center={[data.lat, data.lng]} zoom={10} heightClass="h-64" markers={[
-            { id: data.id, lat: data.lat, lng: data.lng, title: data.name, visited: isVisited },
-            ...data.destinations.map((d) => ({
-                id: d.id,
-                lat: d.lat,
-                lng: d.lng,
-                title: d.name,
-                subtitle: d.category,
-            })),
-        ]}/>
           </div>
 
           {/* Nearby Districts */}
