@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { translations } from './i18n/translations.js';
-import { createNavigationHistory, navigateTo, goBack } from './utils/navigationHistory.js';
+import { createBrowserNavigation } from './utils/navigationHistory.js';
 import { Navbar } from './components/Navbar.jsx';
 import { SiteFooter } from './components/SiteFooter.jsx';
 import { HomePage } from './pages/HomePage.jsx';
@@ -14,8 +14,8 @@ import { FoodPage } from './pages/FoodPage.jsx';
 import { ProfilePage } from './pages/ProfilePage.jsx';
 const AdminPage = React.lazy(() => import('./pages/AdminPage.jsx').then(module => ({ default: module.AdminPage })));
 export default function App() {
-    const [navigationHistory, setNavigationHistory] = useState(createNavigationHistory);
-    const { page, paramId, exploreQuery } = navigationHistory.at(-1);
+    const [navigation] = useState(() => createBrowserNavigation(window));
+    const [{ page, paramId, exploreQuery, canGoBack }, setRoute] = useState(navigation.snapshot);
     const [lang, setLang] = useState(() => {
         const saved = localStorage.getItem('bv_lang');
         return saved === 'bn' ? 'bn' : 'en';
@@ -34,6 +34,7 @@ export default function App() {
     const [destinations, setDestinations] = useState([]);
     const [foods, setFoods] = useState([]);
     const [user, setUser] = useState(null);
+    const [loadingSession, setLoadingSession] = useState(true);
     const [toast, setToast] = useState(null);
     const notify = useCallback((msg) => {
         setToast(msg);
@@ -66,25 +67,34 @@ export default function App() {
         catch {
             // ignore
         }
+        finally {
+            setLoadingSession(false);
+        }
     }, []);
     useEffect(() => {
         loadAllData();
     }, [loadAllData]);
+    useEffect(() => {
+        setRoute(navigation.initialize());
+        return navigation.subscribe(next => {
+            setRoute(next);
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        });
+    }, [navigation]);
     const handleToggleLang = (next) => {
         setLang(next);
         localStorage.setItem('bv_lang', next);
     };
     const handleNavigate = (nextPage, param) => {
-        setNavigationHistory(history => navigateTo(history, nextPage, param));
+        setRoute(navigation.navigate(nextPage, param));
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     const handleQuickSearch = (q) => {
-        setNavigationHistory(history => navigateTo(history, 'explore', '', q));
+        setRoute(navigation.navigate('explore', '', q));
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     const handleBack = () => {
-        setNavigationHistory(goBack);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        navigation.back();
     };
     const handleToggleVisitedDistrict = async (districtId) => {
         if (!user) {
@@ -138,7 +148,7 @@ export default function App() {
       <Navbar currentPage={page} onNavigate={handleNavigate} lang={lang} onToggleLang={handleToggleLang} user={user} overlay/>
 
       <main className="flex-1">
-        {page !== 'home' && navigationHistory.length > 1 && (
+        {page !== 'home' && canGoBack && (
           <div className="page-shell pt-5 -mb-3 no-print">
             <button type="button" onClick={handleBack} className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:border-[#006A4E] hover:text-[#006A4E] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006A4E]">
               <ArrowLeft className="w-4 h-4" aria-hidden="true"/>
@@ -146,19 +156,25 @@ export default function App() {
             </button>
           </div>
         )}
+        {page === 'notFound' && (<div className="page-shell py-16 text-center">
+          <h1 className="text-2xl font-bold">{lang === 'bn' ? 'পৃষ্ঠা পাওয়া যায়নি' : 'Page not found'}</h1>
+          <button type="button" onClick={() => handleNavigate('home')} className="mt-4 px-4 py-2 rounded-xl text-white bg-[#006A4E]">
+            {lang === 'bn' ? 'প্রথম পাতায় ফিরে যান' : 'Return to home'}
+          </button>
+        </div>)}
         {page === 'home' && (<HomePage lang={lang} destinations={destinations} districts={districts} foods={foods} onNavigate={handleNavigate} onQuickSearch={handleQuickSearch}/>)}
         {page === 'explore' && (<ExplorePage key={exploreQuery} lang={lang} divisions={divisions} districts={districts} destinations={destinations} initialQuery={exploreQuery} onNavigate={handleNavigate}/>)}
         {page === 'district' && (<DistrictDetailPage districtId={paramId} lang={lang} user={user} onToggleVisited={handleToggleVisitedDistrict} onNavigate={handleNavigate}/>)}
         {page === 'destination' && (<DestinationDetailPage destinationId={paramId} lang={lang} user={user} onToggleSave={handleToggleSaveDestination} onNavigate={handleNavigate}/>)}
-        {page === 'planner' && (<TripPlannerPage lang={lang} districts={districts} destinations={destinations} user={user} onTripSaved={loadAllData} onNotify={notify}/>)}
+        {page === 'planner' && (<TripPlannerPage lang={lang} divisions={divisions} districts={districts} destinations={destinations} user={user} onTripSaved={loadAllData} onNotify={notify}/>)}
         {page === 'maps' && (<MapsPage lang={lang} divisions={divisions} districts={districts} destinations={destinations} user={user} onToggleVisitedDistrict={handleToggleVisitedDistrict} onNavigate={handleNavigate}/>)}
-        {page === 'food' && (<FoodPage lang={lang} foods={foods} user={user} onToggleSaveFood={handleToggleSaveFood}/>)}
+        {page === 'food' && (<FoodPage lang={lang} foods={foods} districts={districts} divisions={divisions} user={user} onToggleSaveFood={handleToggleSaveFood}/>)}
         {page === 'profile' && (<ProfilePage lang={lang} user={user} districts={districts} destinations={destinations} foods={foods} onAuthSuccess={(u) => {
                 setUser(u);
                 notify(`Welcome, ${u.name}!`);
                 if (u.role === 'ADMIN') handleNavigate('admin');
             }} divisions={divisions} onToggleVisitedDistrict={handleToggleVisitedDistrict} onLogout={handleLogout} onNavigate={handleNavigate}/>)}
-        {page === 'admin' && (<React.Suspense fallback={<div className="page-shell py-12 text-sm text-slate-500">Loading admin dashboard…</div>}><AdminPage user={user} districts={districts} onRefreshData={loadAllData}/></React.Suspense>)}
+        {page === 'admin' && (loadingSession ? <div className="page-shell py-12 text-sm text-slate-500">Loading session…</div> : <React.Suspense fallback={<div className="page-shell py-12 text-sm text-slate-500">Loading admin dashboard…</div>}><AdminPage user={user} districts={districts} onRefreshData={loadAllData}/></React.Suspense>)}
       </main>
 
       <SiteFooter lang={lang} onNavigate={handleNavigate}/>

@@ -45,16 +45,20 @@ function adminFields(body, districts, creating, kind) {
     return v;
   }, true);
   take('description', v => text(v, 'Description', 8000));
+  take('descriptionBn', v => text(v, 'Bangla description', 8000));
   take('imageUrl', photo);
   if (kind === 'food') {
     take('type', v => {
       if (!FOOD_TYPES.includes(v)) fail('Invalid food or product type.');
       return v;
     });
-    take('recognition', v => text(v, 'Recognition', 300));
+    take('recognition', v => {
+      const result = text(v, 'Recognition', 300);
+      if (result.toLowerCase() === 'regional example') fail('Regional examples are no longer included in the catalogue.');
+      return result;
+    });
   } else {
     take('category', v => text(v, 'Category', 80, true), true);
-    take('descriptionBn', v => text(v, 'Bangla description', 8000));
     for (const key of ['bestTime', 'nearbyHotels', 'nearbyRestaurants', 'transportInfo', 'safetyNotes', 'openingHours']) {
       take(key, v => text(v, key, 2000));
     }

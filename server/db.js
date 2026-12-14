@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { PrismaClient } from '@prisma/client';
 import { createInitialUsers, } from './data/seedData.js';
+import { refreshCatalogueLanguage } from './languageCorrections.js';
 // SQLite is the authoritative store. The in-process arrays retain the existing
 // REST API's filtering/sorting logic and are rehydrated on every restart.
 process.env.DATABASE_URL ||= 'file:./bhromon.sqlite';
@@ -71,14 +72,76 @@ async function refreshFoodCatalog() {
         await tx.catalogMigration.create({ data: { id: FOOD_CATALOG_RELEASE } });
     }, { timeout: 30000 });
 }
-// Remove the retired fruit category even from databases that already applied
-// the original catalogue migration. Preserve all other items and bookmarks.
-async function removeFruitCatalog() {
-    await prisma.$transaction(async (tx) => {
-        const fruits = await tx.foodProduct.findMany({ where: { type: 'Fruits' }, select: { id: true } });
-        if (!fruits.length)
+// Import the administrator's additions and name corrections once. The uploaded
+// SQLite file is deliberately not distributed: only public catalogue data is used.
+const ADMIN_CONTENT_RELEASE = 'admin-content-20261213-v1';
+async function importAdminContent() {
+    const manifest = JSON.parse(fs.readFileSync(path.resolve('server/data/admin-content-import.json'), 'utf8'));
+    const catalogue = JSON.parse(fs.readFileSync(path.resolve('server/data/food-catalog.json'), 'utf8'));
+    const byId = new Map(catalogue.map(item => [item.id, item]));
+    await prisma.$transaction(async tx => {
+        if (await tx.catalogMigration.findUnique({ where: { id: ADMIN_CONTENT_RELEASE } }))
             return;
-        const removed = new Set(fruits.map(f => f.id));
+        let sortOrder = (await tx.foodProduct.aggregate({ _max: { sortOrder: true } }))._max.sortOrder ?? -1;
+        for (const id of manifest.addedFoodIds) {
+            const { previousImageUrl, ...item } = byId.get(id);
+            const existing = await tx.foodProduct.findUnique({ where: { id } });
+            if (!existing)
+                await tx.foodProduct.create({ data: { ...item, sortOrder: ++sortOrder } });
+            else if (!existing.catalogId)
+                await tx.foodProduct.update({ where: { id }, data: { catalogId: item.catalogId } });
+        }
+        for (const { id, field, previous, value } of manifest.foodNameUpdates) {
+            // Do not overwrite subsequent edits on another deployed database.
+            if (!['name', 'nameBn'].includes(field))
+                continue;
+            await tx.foodProduct.updateMany({ where: { id, [field]: previous }, data: { [field]: value } });
+        }
+        for (const { id, previous, value } of manifest.foodDistrictUpdates) {
+            // Correct the submitted district only when it still has the original assignment.
+            await tx.foodProduct.updateMany({ where: { id, districtId: previous }, data: { districtId: value } });
+        }
+        if (manifest.deletedFoodIds.length) {
+            const deleted = new Set(manifest.deletedFoodIds);
+            for (const user of await tx.user.findMany({ select: { id: true, savedFoodIds: true } })) {
+                if (!Array.isArray(user.savedFoodIds))
+                    continue;
+                const saved = user.savedFoodIds.filter(id => !deleted.has(id));
+                if (saved.length !== user.savedFoodIds.length)
+                    await tx.user.update({ where: { id: user.id }, data: { savedFoodIds: saved } });
+            }
+            await tx.foodProduct.deleteMany({ where: { id: { in: manifest.deletedFoodIds } } });
+        }
+        await tx.catalogMigration.create({ data: { id: ADMIN_CONTENT_RELEASE } });
+    }, { timeout: 30000 });
+}
+// Apply corrections to the bundled food photos without overwriting an admin's upload.
+async function refreshFoodPhotos() {
+    const updates = JSON.parse(fs.readFileSync(path.resolve('server/data/food-image-updates.json'), 'utf8'));
+    await prisma.$transaction(async tx => {
+        for (const { id, previousImageUrl, imageUrl } of updates) {
+            await tx.foodProduct.updateMany({ where: { id, imageUrl: previousImageUrl }, data: { imageUrl } });
+        }
+    }, { timeout: 30000 });
+}
+// Remove retired fruits and regional examples from existing databases without
+// replacing other admin-edited records. Keep reclassified specialties.
+async function removeRetiredFoodItems() {
+    const retiredRegionalIds = JSON.parse(fs.readFileSync(path.resolve('server/data/retired-regional-food-ids.json'), 'utf8'));
+    const retired = new Set(retiredRegionalIds);
+    await prisma.$transaction(async (tx) => {
+        const foods = await tx.foodProduct.findMany({ select: { id: true, type: true, recognition: true } });
+        const existing = new Set(foods.map(food => food.id));
+        const removed = new Set(retiredRegionalIds.filter(id => !existing.has(id)));
+        const toDelete = foods.filter(food => {
+            const recognition = (food.recognition || '').trim().toLowerCase();
+            return food.type === 'Fruits' || recognition === 'regional example' ||
+                (!recognition && retired.has(food.id));
+        }).map(food => food.id);
+        for (const id of toDelete)
+            removed.add(id);
+        if (!removed.size)
+            return;
         for (const user of await tx.user.findMany({ select: { id: true, savedFoodIds: true } })) {
             if (!Array.isArray(user.savedFoodIds))
                 continue;
@@ -87,7 +150,8 @@ async function removeFruitCatalog() {
                 await tx.user.update({ where: { id: user.id }, data: { savedFoodIds: saved } });
             }
         }
-        await tx.foodProduct.deleteMany({ where: { type: 'Fruits' } });
+        if (toDelete.length)
+            await tx.foodProduct.deleteMany({ where: { id: { in: toDelete } } });
     }, { timeout: 30000 });
 }
 // A fresh database is seeded once. Subsequent runs never overwrite changes.
@@ -117,7 +181,10 @@ export async function initDb() {
     }
     await refreshPlacePhotos();
     await refreshFoodCatalog();
-    await removeFruitCatalog();
+    await importAdminContent();
+    await refreshFoodPhotos();
+    await removeRetiredFoodItems();
+    await refreshCatalogueLanguage(prisma);
     await reload();
 }
 // Persist only changed rows using Prisma, within an atomic transaction.

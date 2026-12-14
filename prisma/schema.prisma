@@ -79,6 +79,7 @@ model FoodProduct {
   type String
   districtId String
   description String
+  descriptionBn String @default("")
   imageUrl String
   recognition String?
   catalogId String?

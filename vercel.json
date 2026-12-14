@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    { "source": "/explore", "destination": "/index.html" },
+    { "source": "/planner", "destination": "/index.html" },
+    { "source": "/maps", "destination": "/index.html" },
+    { "source": "/food", "destination": "/index.html" },
+    { "source": "/profile", "destination": "/index.html" },
+    { "source": "/admin", "destination": "/index.html" },
+    { "source": "/district/:id", "destination": "/index.html" },
+    { "source": "/destination/:id", "destination": "/index.html" }
+  ]
+}

@@ -56,6 +56,17 @@ test('React REST API, registration, trip and bookmark persistence across restart
     const dhaka = (await request('/api/districts')).find(d=>d.id==='dist-dhaka');
     assert.ok(dhaka.imageUrl.startsWith('/public/images/places/'));
     assert.ok(dests.every(d=>d.imageUrl.startsWith('/public/images/places/')));
+    const correctedPlaces = ['174','100','153','84','25','223','202','232'];
+    for (const suffix of correctedPlaces) {
+      const id = 'dest-csv-' + suffix;
+      const expected = '/public/images/places/' + id + '-verified.webp' +
+        (['84','25'].includes(suffix) ? '?photoContext=related' : '');
+      assert.equal(dests.find(d=>d.id===id).imageUrl,expected);
+      const response = await fetch(base + expected);
+      assert.equal(response.status,200,expected);
+      assert.match(response.headers.get('Content-Type'), /^image\/webp/, expected);
+      await response.arrayBuffer();
+    }
     const firstPhoto = await fetch(base + dests[0].imageUrl);
     assert.equal(firstPhoto.status, 200);
     assert.ok(firstPhoto.headers.get('Content-Type').startsWith('image/'));
@@ -63,15 +74,14 @@ test('React REST API, registration, trip and bookmark persistence across restart
     assert.ok((await credits.text()).includes('Bhromon · Place photo credits'));
     assert.ok((await request('/api/trains')).length > 0);
     const foods = await request('/api/foods');
-    assert.equal(foods.length, 138);
-    assert.equal(new Set(foods.map(f=>f.districtId)).size, 64);
-    assert.equal(new Set(foods.map(f=>f.id)).size, 138);
-    for (const district of await request('/api/districts')) {
-      const items = foods.filter(f=>f.districtId===district.id);
-      assert.ok(items.every(f=>f.type!=='Fruits'));
-      assert.ok(items.some(f=>['Famous Food','Sweets'].includes(f.type)));
-      assert.ok(items.some(f=>['Traditional Products','Handicrafts','Clothing'].includes(f.type)));
-    }
+    assert.equal(foods.length, 80);
+    assert.equal(foods.find(f=>f.id==='food-7').imageUrl,'/public/images/food-catalog/dataset-kachagolla.webp?photoContext=item');
+    assert.ok(!foods.some(f=>f.id==='local-dhaka-04' || f.id==='food-25'));
+    assert.equal(new Set(foods.map(f=>f.districtId)).size, 50);
+    assert.equal(new Set(foods.map(f=>f.id)).size, 80);
+    assert.ok(foods.every(f=>f.type!=='Fruits' && f.recognition==='Specialty'));
+    assert.deepEqual(await request('/api/foods?districtId=dist-gazipur'), []);
+    assert.equal((await fetch(base+'/api/foods?id=local-dhaka-04')).status,404);
     const filtered = await request('/api/foods?districtId=dist-dhaka&type=Famous%20Food');
     assert.ok(filtered.length && filtered.every(f=>f.districtId==='dist-dhaka' && f.type==='Famous Food'));
     assert.deepEqual(await request('/api/foods?type=Fruits'), []);
@@ -131,16 +141,23 @@ test('React REST API, registration, trip and bookmark persistence across restart
     // A custom image chosen by the admin must not be overwritten.
     const custom = dests[1];
     await client.destination.update({where:{id:custom.id},data:{imageUrl:'/public/images/custom/my-photo.jpg'}});
+    // A bundled district fallback should upgrade, but a custom photo for a corrected attraction should remain.
+    await client.destination.update({where:{id:'dest-csv-174'},data:{imageUrl:'/public/images/places/dist-barguna.webp?photoContext=district'}});
+    await client.destination.update({where:{id:'dest-csv-100'},data:{imageUrl:'/public/images/custom/haripur.jpg'}});
     // Simulate the older 30-row food catalogue and absence of its migration marker.
     await client.foodProduct.deleteMany({where:{id:{startsWith:'local-'}}});
     await client.foodProduct.update({where:{id:'food-1'},data:{imageUrl:'/public/images/real/food_sweets.jpg',recognition:null,catalogId:null}});
     await client.foodProduct.update({where:{id:'food-2'},data:{imageUrl:'/public/images/custom/doi.jpg'}});
+    await client.foodProduct.update({where:{id:'food-7'},data:{imageUrl:'/public/images/food-catalog/sandesh.webp?photoContext=related'}});
     const customFood = {...foods[0], id:'custom-food', name:'Custom item'};
     delete customFood.districtName; delete customFood.districtNameBn;
     await client.foodProduct.create({data:{...customFood,sortOrder:300,catalogId:null}});
     await client.catalogMigration.deleteMany();
+    // An old seed may predate the recognition field; its retired ID is still known.
+    await client.foodProduct.create({data:{...customFood,id:'food-25',name:'Taler Bora',recognition:null,sortOrder:302,catalogId:null}});
+    await client.foodProduct.create({data:{...customFood,id:'custom-regional',recognition:' Regional Example ',sortOrder:303,catalogId:null}});
     await client.foodProduct.create({data:{...customFood,id:'old-fruit',name:'Old fruit',type:'Fruits',sortOrder:301,catalogId:null}});
-    await client.user.update({where:{id:registration.user.id},data:{savedFoodIds:['food-1','old-fruit']}});
+    await client.user.update({where:{id:registration.user.id},data:{savedFoodIds:['food-1','old-fruit','food-25','custom-regional','local-dhaka-04']}});
     await client.$disconnect();
     await stop();
     await start();
@@ -150,21 +167,33 @@ test('React REST API, registration, trip and bookmark persistence across restart
     assert.deepEqual(login.user.visitedDistrictIds,['dist-sylhet']);
     assert.equal(login.user.passportStamps.length,1);
     assert.equal(login.user.visitedCountryCodes,undefined);
+    assert.equal((await request('/api/destinations/dest-csv-174')).imageUrl,dests.find(d=>d.id==='dest-csv-174').imageUrl);
+    assert.equal((await request('/api/destinations/dest-csv-100')).imageUrl,'/public/images/custom/haripur.jpg');
     const upgradedFoods = await request('/api/foods');
-    assert.equal(upgradedFoods.length,139);
+    assert.equal(upgradedFoods.length,81);
     assert.equal(upgradedFoods.find(f=>f.id==='food-1').imageUrl,foods.find(f=>f.id==='food-1').imageUrl);
     assert.equal(upgradedFoods.find(f=>f.id==='food-2').imageUrl,'/public/images/custom/doi.jpg');
+    assert.equal(upgradedFoods.find(f=>f.id==='food-7').imageUrl,foods.find(f=>f.id==='food-7').imageUrl);
+    assert.ok(!upgradedFoods.some(f=>['food-25','local-dhaka-04','custom-regional'].includes(f.id)));
     assert.ok(upgradedFoods.some(f=>f.id==='custom-food'));
     await stop();
     // Existing migrated catalogue: the retired category must still be removed.
     const migratedClient = new PrismaClient({datasourceUrl:env.DATABASE_URL});
+    await migratedClient.foodProduct.update({where:{id:'food-7'},data:{imageUrl:'/public/images/food-catalog/sandesh.webp?photoContext=related'}});
+    await migratedClient.foodProduct.create({data:{...customFood,id:'local-dhaka-04',recognition:'Regional example',imageUrl:'/public/images/custom/jilapi.jpg',sortOrder:302,catalogId:null}});
+    // A former example explicitly reclassified as a specialty is not a regional example anymore.
+    await migratedClient.foodProduct.create({data:{...customFood,id:'local-bagerhat-01',recognition:'Specialty',imageUrl:'/public/images/custom/specialty.jpg',sortOrder:303,catalogId:null}});
     await migratedClient.foodProduct.create({data:{...customFood,id:'old-fruit',name:'Old fruit',type:'Fruits',sortOrder:301,catalogId:null}});
-    await migratedClient.user.update({where:{id:registration.user.id},data:{savedFoodIds:['food-1','old-fruit']}});
+    await migratedClient.user.update({where:{id:registration.user.id},data:{savedFoodIds:['food-1','old-fruit','local-dhaka-04','local-bagerhat-01']}});
     await migratedClient.$disconnect();
     await start();
-    assert.equal((await request('/api/foods')).length,139);
+    const migratedFoods = await request('/api/foods');
+    assert.equal(migratedFoods.length,82);
+    assert.equal(migratedFoods.find(f=>f.id==='food-7').imageUrl,foods.find(f=>f.id==='food-7').imageUrl);
+    assert.ok(!migratedFoods.some(f=>f.id==='local-dhaka-04'));
+    assert.equal(migratedFoods.find(f=>f.id==='local-bagerhat-01').imageUrl,'/public/images/custom/specialty.jpg');
     const afterRestart = await request('/api/auth/login','POST',{email:'test@example.com',password:registrationPassword});
-    assert.deepEqual(afterRestart.user.savedFoodIds,['food-1']);
+    assert.deepEqual(afterRestart.user.savedFoodIds,['food-1','local-bagerhat-01']);
     assert.equal((await fetch(base+'/api/user/saved-foods/old-fruit',{method:'POST',headers:{Authorization:'Bearer '+afterRestart.token}})).status,404);
     assert.equal((await request('/api/destinations/'+dests[0].id)).imageUrl,dests[0].imageUrl);
     assert.equal((await request('/api/districts/dist-dhaka')).imageUrl,dhaka.imageUrl);
@@ -178,6 +207,7 @@ test('React REST API, registration, trip and bookmark persistence across restart
     assert.equal(overview.quizQuestions,undefined);
     assert.equal((await fetch(base+'/api/admin/articles',{method:'POST',headers:{Authorization:'Bearer '+admin.token,'Content-Type':'application/json'},body:JSON.stringify({title:'Retired'})})).status,404);
     assert.equal((await fetch(base+'/api/admin/foods',{method:'POST',headers:{Authorization:'Bearer '+admin.token,'Content-Type':'application/json'},body:JSON.stringify({name:'Old fruit',districtId:'dist-dhaka',type:'Fruits'})})).status,400);
+    assert.equal((await fetch(base+'/api/admin/foods',{method:'POST',headers:{Authorization:'Bearer '+admin.token,'Content-Type':'application/json'},body:JSON.stringify({name:'Regional item',districtId:'dist-dhaka',type:'Sweets',recognition:'Regional example'})})).status,400);
     assert.equal(typeof overview.trips, 'number');
     assert.equal(overview.publishedDestinations + overview.drafts, overview.destinations);
     const adminHeaders = { Authorization: 'Bearer ' + admin.token, 'Content-Type': 'application/json' };
@@ -213,6 +243,7 @@ test('React REST API, registration, trip and bookmark persistence across restart
     await request('/api/admin/foods/'+food.id,'PATCH',{name:'Edited Food',description:'New description',type:'Traditional Products',imageUrl},admin.token);
     assert.equal((await request('/api/foods?id='+food.id)).name,'Edited Food');
     assert.equal((await fetch(base+'/api/admin/foods/'+food.id,{method:'PATCH',headers:adminHeaders,body:JSON.stringify({type:'Fruits'})})).status,400);
+    assert.equal((await fetch(base+'/api/admin/foods/'+food.id,{method:'PATCH',headers:adminHeaders,body:JSON.stringify({recognition:'Regional example'})})).status,400);
     const adminUsers = await request('/api/admin/users','GET',undefined,admin.token);
     assert.ok(adminUsers.every(u=>u.passwordHash===undefined && u.sessionVersion===undefined));
     assert.equal((await fetch(base+'/api/admin/users/'+admin.user.id,{method:'PATCH',headers:adminHeaders,body:JSON.stringify({isSuspended:true})})).status,400);

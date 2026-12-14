@@ -1,0 +1,43 @@
+{
+  "addedFoodIds": [
+    "food-57b3cfb9-6307-4110-bc28-293e7fd11135",
+    "food-f5c61214-f33b-44c2-b18b-10357aba28eb",
+    "food-b58aa100-fcb2-49c4-8fbb-eb04835d6726",
+    "food-7b44fcd9-cd10-439d-a9fb-437ff86baff0",
+    "food-5214c30f-4ff7-40ad-849e-38c776159e94",
+    "food-55230ce8-1ec4-4716-9307-49d170a057ba",
+    "food-4344dcc7-9f9d-4ec6-8293-4a6848836535",
+    "food-65fca693-3973-4876-98a6-95a349d04bbe",
+    "food-a6b4e042-8dd1-486f-83c1-b951f6ec077e",
+    "food-f8a5a681-9457-4522-b90c-282b3ba89266"
+  ],
+  "foodNameUpdates": [
+    {
+      "id": "local-rajbari-01",
+      "field": "name",
+      "previous": "Goalondo Steamer Chicken Curry",
+      "value": "Padma Fish"
+    },
+    {
+      "id": "local-rajbari-01",
+      "field": "nameBn",
+      "previous": "গোয়ালন্দের স্টিমার চিকেন কারি",
+      "value": "পদ্মার মাছ"
+    }
+  ],
+  "foodDistrictUpdates": [
+    {
+      "id": "food-55230ce8-1ec4-4716-9307-49d170a057ba",
+      "previous": "dist-dhaka",
+      "value": "dist-khulna"
+    },
+    {
+      "id": "food-65fca693-3973-4876-98a6-95a349d04bbe",
+      "previous": "dist-chattogram",
+      "value": "dist-dhaka"
+    }
+  ],
+  "deletedFoodIds": [
+    "local-mymensingh-03"
+  ]
+}

@@ -1840,5 +1840,1103 @@
     "id": "dest-csv-242",
     "previousImageUrl": "/public/images/real/dest_heritage_brick.jpg",
     "imageUrl": "/public/images/places/dist-sherpur.webp?photoContext=district"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-174",
+    "previousImageUrl": "/public/images/places/dist-barguna.webp?photoContext=district",
+    "imageUrl": "/public/images/places/dest-csv-174-verified.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-100",
+    "previousImageUrl": "/public/images/places/dist-brahmanbaria.webp?photoContext=district",
+    "imageUrl": "/public/images/places/dest-csv-100-verified.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-153",
+    "previousImageUrl": "/public/images/places/dist-chuadanga.webp?photoContext=district",
+    "imageUrl": "/public/images/places/dest-csv-153-verified.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-84",
+    "previousImageUrl": "/public/images/places/dist-cumilla.webp?photoContext=district",
+    "imageUrl": "/public/images/places/dest-csv-84-verified.webp?photoContext=related"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-25",
+    "previousImageUrl": "/public/images/places/dist-faridpur.webp?photoContext=district",
+    "imageUrl": "/public/images/places/dest-csv-25-verified.webp?photoContext=related"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-223",
+    "previousImageUrl": "/public/images/places/dist-kurigram.webp?photoContext=district",
+    "imageUrl": "/public/images/places/dest-csv-223-verified.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-202",
+    "previousImageUrl": "/public/images/places/dist-rangpur.webp?photoContext=district",
+    "imageUrl": "/public/images/places/dest-csv-202-verified.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-232",
+    "previousImageUrl": "/public/images/places/dist-mymensingh.webp?photoContext=district",
+    "imageUrl": "/public/images/places/dest-csv-232-verified.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-148",
+    "previousImageUrl": "/public/images/places/dest-csv-149-last.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-148.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-148",
+    "previousImageUrl": "/public/images/admin-uploads/94330508-242b-44f4-9149-f33d80572f09.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-148.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-149",
+    "previousImageUrl": "/public/images/places/dest-csv-149-last.webp",
+    "imageUrl": "/public/images/admin-import/dest-csv-149.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-149",
+    "previousImageUrl": "/public/images/admin-uploads/f5bcda1a-e6ec-4d21-8218-37194a5052b0.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-149.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-16",
+    "previousImageUrl": "/public/images/places/dest-16.webp",
+    "imageUrl": "/public/images/admin-import/dest-16.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-16",
+    "previousImageUrl": "/public/images/admin-uploads/696aa0ae-ec56-4aa8-a230-d7838e2848fe.webp",
+    "imageUrl": "/public/images/admin-import/dest-16.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-54",
+    "previousImageUrl": "/public/images/places/dist-sherpur.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-54.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-54",
+    "previousImageUrl": "/public/images/admin-uploads/8b0136e6-000f-4403-a911-7299d124de91.jpg",
+    "imageUrl": "/public/images/admin-import/dest-54.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-13",
+    "previousImageUrl": "/public/images/places/dist-narayanganj.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-13.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-13",
+    "previousImageUrl": "/public/images/admin-uploads/3b77fae1-fe54-4124-b86e-3a590eccbf24.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-13.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-15",
+    "previousImageUrl": "/public/images/places/dest-csv-15.webp",
+    "imageUrl": "/public/images/admin-import/dest-csv-15.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-15",
+    "previousImageUrl": "/public/images/admin-uploads/ffca6451-a39b-4fd5-819d-700c81b3a96b.webp",
+    "imageUrl": "/public/images/admin-import/dest-csv-15.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-16",
+    "previousImageUrl": "/public/images/places/dest-csv-16-updated.webp?photoContext=region",
+    "imageUrl": "/public/images/admin-import/dest-csv-16.webp?photoContext=related"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-16",
+    "previousImageUrl": "/public/images/admin-uploads/4f8c9cac-04dc-46dd-8624-85f0d5438933.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-16.webp?photoContext=related"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-17",
+    "previousImageUrl": "/public/images/places/dist-narsingdi.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-17.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-17",
+    "previousImageUrl": "/public/images/admin-uploads/7d79d551-0271-43a6-bc1e-32f1319b2a4a.webp",
+    "imageUrl": "/public/images/admin-import/dest-csv-17.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-20",
+    "previousImageUrl": "/public/images/places/dest-csv-20.webp",
+    "imageUrl": "/public/images/admin-import/dest-csv-20.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-20",
+    "previousImageUrl": "/public/images/admin-uploads/e03ed71a-924e-4119-93f8-8ba44db15073.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-20.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-22",
+    "previousImageUrl": "/public/images/places/dist-munshiganj.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-22.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-22",
+    "previousImageUrl": "/public/images/admin-uploads/5d1d57cb-71df-4bda-a692-87250c0be5df.webp",
+    "imageUrl": "/public/images/admin-import/dest-csv-22.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-23",
+    "previousImageUrl": "/public/images/places/dest-csv-23.webp?photoContext=region",
+    "imageUrl": "/public/images/admin-import/dest-csv-23.webp?photoContext=related"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-23",
+    "previousImageUrl": "/public/images/admin-uploads/82b17ef2-6cf3-4c30-823c-299b8a49908a.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-23.webp?photoContext=related"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-24",
+    "previousImageUrl": "/public/images/places/dist-munshiganj.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-24.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-24",
+    "previousImageUrl": "/public/images/admin-uploads/c5fc1ee6-a853-42e5-b2ca-07258cba6376.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-24.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-25",
+    "previousImageUrl": "/public/images/places/dest-csv-25-verified.webp?photoContext=related",
+    "imageUrl": "/public/images/admin-import/dest-csv-25.webp?photoContext=related"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-25",
+    "previousImageUrl": "/public/images/admin-uploads/af5ddeb4-bf09-422a-9a09-6d7f25f37260.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-25.webp?photoContext=related"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-29",
+    "previousImageUrl": "/public/images/places/dest-csv-28.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-29.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-29",
+    "previousImageUrl": "/public/images/admin-uploads/37a234ed-d87a-4b7a-a272-c4f457fba8f6.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-29.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-32",
+    "previousImageUrl": "/public/images/places/dest-csv-32.webp?photoContext=region",
+    "imageUrl": "/public/images/admin-import/dest-csv-32.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-32",
+    "previousImageUrl": "/public/images/admin-uploads/9465ceb3-786d-4ba5-804b-750b95ad2ff7.webp",
+    "imageUrl": "/public/images/admin-import/dest-csv-32.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-33",
+    "previousImageUrl": "/public/images/places/dist-rajbari.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-33.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-33",
+    "previousImageUrl": "/public/images/admin-uploads/97cf5039-267f-4de2-8d02-2a69564e0987.webp",
+    "imageUrl": "/public/images/admin-import/dest-csv-33.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-34",
+    "previousImageUrl": "/public/images/places/dist-rajbari.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-34.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-34",
+    "previousImageUrl": "/public/images/admin-uploads/772e8d95-ad5c-4be1-bd71-ea0a5765ec01.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-34.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-35",
+    "previousImageUrl": "/public/images/places/dest-csv-35.webp?photoContext=region",
+    "imageUrl": "/public/images/admin-import/dest-csv-35.webp?photoContext=related"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-35",
+    "previousImageUrl": "/public/images/admin-uploads/a008d259-4969-4cbf-adfc-badfd592e523.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-35.webp?photoContext=related"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-36",
+    "previousImageUrl": "/public/images/places/dist-shariatpur.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-36.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-36",
+    "previousImageUrl": "/public/images/admin-uploads/d8b94e2c-d521-47f1-bddf-239ce8930273.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-36.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-38",
+    "previousImageUrl": "/public/images/places/dist-kishoreganj.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-38.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-38",
+    "previousImageUrl": "/public/images/admin-uploads/3d4f97f1-9194-4612-ad09-ba9cd7748674.webp",
+    "imageUrl": "/public/images/admin-import/dest-csv-38.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-41",
+    "previousImageUrl": "/public/images/places/dist-kishoreganj.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-41.webp?photoContext=related"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-41",
+    "previousImageUrl": "/public/images/admin-uploads/cd30b651-04c0-47c6-9db9-c3a100b1120e.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-41.webp?photoContext=related"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-61",
+    "previousImageUrl": "/public/images/places/dist-cox-s-bazar.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-61.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-61",
+    "previousImageUrl": "/public/images/admin-uploads/10845d73-f108-4e6d-961e-1c53472ff96e.webp",
+    "imageUrl": "/public/images/admin-import/dest-csv-61.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-79",
+    "previousImageUrl": "/public/images/places/dist-khagrachhari.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-79.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-79",
+    "previousImageUrl": "/public/images/admin-uploads/389368c1-be0a-415d-950c-681f21c02071.webp",
+    "imageUrl": "/public/images/admin-import/dest-csv-79.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-80",
+    "previousImageUrl": "/public/images/places/dist-khagrachhari.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-80.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-80",
+    "previousImageUrl": "/public/images/admin-uploads/d9f92685-1cce-4de3-a4cd-c4edc2ca613b.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-80.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-84",
+    "previousImageUrl": "/public/images/places/dest-csv-84-verified.webp?photoContext=related",
+    "imageUrl": "/public/images/admin-import/dest-csv-84.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-84",
+    "previousImageUrl": "/public/images/admin-uploads/806d51db-eeb4-4d00-84b7-b12539e87f28.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-84.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-87",
+    "previousImageUrl": "/public/images/places/dist-feni.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-87.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-87",
+    "previousImageUrl": "/public/images/admin-uploads/eade9f07-d165-4938-8807-7ec823e5c0cf.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-87.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-91",
+    "previousImageUrl": "/public/images/places/dist-lakshmipur.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-91.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-91",
+    "previousImageUrl": "/public/images/admin-uploads/1e50c7a9-915d-40a2-a710-61496de662c1.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-91.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-92",
+    "previousImageUrl": "/public/images/places/dist-lakshmipur.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-92.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-92",
+    "previousImageUrl": "/public/images/admin-uploads/f196b404-2292-448d-9541-e77c7893a70f.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-92.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-94",
+    "previousImageUrl": "/public/images/places/dist-chandpur.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-94.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-94",
+    "previousImageUrl": "/public/images/admin-uploads/f06b1c50-1133-46c5-898c-056a8b5c98fd.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-94.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-95",
+    "previousImageUrl": "/public/images/places/dist-chandpur.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-95.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-95",
+    "previousImageUrl": "/public/images/admin-uploads/8d4450d0-237a-4e90-8d7f-dc3140ef331f.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-95.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-98",
+    "previousImageUrl": "/public/images/places/dist-brahmanbaria.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-98.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-98",
+    "previousImageUrl": "/public/images/admin-uploads/5f2892f8-fd48-458c-ba70-ff477668ce86.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-98.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-162",
+    "previousImageUrl": "/public/images/places/dist-patuakhali.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-162.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-162",
+    "previousImageUrl": "/public/images/admin-uploads/4d8a7deb-39e3-43da-8779-acc5a9d4f500.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-162.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-163",
+    "previousImageUrl": "/public/images/places/dist-patuakhali.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-163.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-163",
+    "previousImageUrl": "/public/images/admin-uploads/5a4906c3-db78-4d78-a4f4-0feb6b04d248.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-163.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-164",
+    "previousImageUrl": "/public/images/places/dist-patuakhali.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-164.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-164",
+    "previousImageUrl": "/public/images/admin-uploads/d167d8cd-83f2-44d1-a2ba-d088ba3f7d2e.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-164.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-167",
+    "previousImageUrl": "/public/images/places/dist-bhola.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-167.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-167",
+    "previousImageUrl": "/public/images/admin-uploads/e28e00a6-f4ff-4da9-ae52-b3233e44cc41.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-167.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-168",
+    "previousImageUrl": "/public/images/places/dest-csv-168.webp?photoContext=region",
+    "imageUrl": "/public/images/admin-import/dest-csv-168.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-168",
+    "previousImageUrl": "/public/images/admin-uploads/2df9132d-2c94-4508-bcf2-7e1de4efc446.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-168.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-169",
+    "previousImageUrl": "/public/images/places/dist-pirojpur.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-169.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-169",
+    "previousImageUrl": "/public/images/admin-uploads/53719d66-156d-46e6-a042-fd852d42970c.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-169.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-172",
+    "previousImageUrl": "/public/images/places/dist-jhalokati.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-172.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-172",
+    "previousImageUrl": "/public/images/admin-uploads/f1fc142b-ba00-4ce0-9449-9fa671991b60.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-172.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-173",
+    "previousImageUrl": "/public/images/places/dist-barguna.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-173.webp?photoContext=related"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-173",
+    "previousImageUrl": "/public/images/admin-uploads/5362685e-525c-4737-98ba-e1bcd0044bd2.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-173.webp?photoContext=related"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-175",
+    "previousImageUrl": "/public/images/places/dist-barguna.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-175.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-175",
+    "previousImageUrl": "/public/images/admin-uploads/4d6e85a9-8163-4171-b237-9998e98d6e66.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-175.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-176",
+    "previousImageUrl": "/public/images/places/dist-barguna.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-176.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-176",
+    "previousImageUrl": "/public/images/admin-uploads/05fbbb52-0b43-456b-a8c7-7e5255cca52f.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-176.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-182",
+    "previousImageUrl": "/public/images/places/dist-sylhet.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-182.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-182",
+    "previousImageUrl": "/public/images/admin-uploads/6af1791b-b3c1-4c14-81ed-21f290206e4f.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-182.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-194",
+    "previousImageUrl": "/public/images/places/dist-habiganj.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-194.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-194",
+    "previousImageUrl": "/public/images/admin-uploads/0c1d0698-37e6-405a-9f3b-49617b4dba2e.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-194.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-195",
+    "previousImageUrl": "/public/images/places/dist-habiganj.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-195.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-195",
+    "previousImageUrl": "/public/images/admin-uploads/b226793e-eef5-49ca-9cd3-718f06c54a64.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-195.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-198",
+    "previousImageUrl": "/public/images/places/dist-sunamganj.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-198.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-198",
+    "previousImageUrl": "/public/images/admin-uploads/f1898f17-c8ba-4795-89ea-98b216735f8e.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-198.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-204",
+    "previousImageUrl": "/public/images/places/dist-rangpur.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-204.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-204",
+    "previousImageUrl": "/public/images/admin-uploads/38b309b7-8c50-4c91-9627-c527f1fde90f.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-204.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-211",
+    "previousImageUrl": "/public/images/places/dist-thakurgaon.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-211.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-211",
+    "previousImageUrl": "/public/images/admin-uploads/ec5af2ac-969f-4cbc-993a-dec5fc139f87.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-211.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-212",
+    "previousImageUrl": "/public/images/places/dist-thakurgaon.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-212.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-212",
+    "previousImageUrl": "/public/images/admin-uploads/69e2cef9-39ac-4501-9049-747335f3c4f7.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-212.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-219",
+    "previousImageUrl": "/public/images/places/dist-nilphamari.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-219.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-219",
+    "previousImageUrl": "/public/images/admin-uploads/7cd94637-4500-4954-adbf-0d7978a40245.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-219.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-225",
+    "previousImageUrl": "/public/images/places/dist-kurigram.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-225.webp?photoContext=related"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-225",
+    "previousImageUrl": "/public/images/admin-uploads/9a4f0876-4b96-46aa-83d6-625b13273a6f.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-225.webp?photoContext=related"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-227",
+    "previousImageUrl": "/public/images/places/dist-gaibandha.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-227.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-227",
+    "previousImageUrl": "/public/images/admin-uploads/7428e3b5-e4bd-43fb-a27f-b891e599da45.webp",
+    "imageUrl": "/public/images/admin-import/dest-csv-227.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-228",
+    "previousImageUrl": "/public/images/places/dist-gaibandha.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-228.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-228",
+    "previousImageUrl": "/public/images/admin-uploads/a1c84395-11a6-479c-9134-a67215e880cf.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-228.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-231",
+    "previousImageUrl": "/public/images/places/dist-mymensingh.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-231.webp?photoContext=related"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-231",
+    "previousImageUrl": "/public/images/admin-uploads/6807f312-7576-4b0d-a3ad-4912f620ba83.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-231.webp?photoContext=related"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-233",
+    "previousImageUrl": "/public/images/places/dist-mymensingh.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-233.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-233",
+    "previousImageUrl": "/public/images/admin-uploads/c83553fa-03aa-4790-8006-28efbbf7863a.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-233.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-236",
+    "previousImageUrl": "/public/images/places/dist-netrokona.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-236.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-236",
+    "previousImageUrl": "/public/images/admin-uploads/97fa393c-a954-4ce8-b0bd-c3e3d064bf78.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-236.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-237",
+    "previousImageUrl": "/public/images/places/dist-jamalpur.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-237.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-237",
+    "previousImageUrl": "/public/images/admin-uploads/70429c39-1bb1-44df-a9b1-f3422d56c767.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-237.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-238",
+    "previousImageUrl": "/public/images/places/dist-jamalpur.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-238.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-238",
+    "previousImageUrl": "/public/images/admin-uploads/7459521c-b470-4946-9eeb-891fc058e0d1.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-238.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-241",
+    "previousImageUrl": "/public/images/places/dist-sherpur.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-241.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-241",
+    "previousImageUrl": "/public/images/admin-uploads/29eb7123-0a86-488c-8b1b-70bf771b5071.webp",
+    "imageUrl": "/public/images/admin-import/dest-csv-241.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-242",
+    "previousImageUrl": "/public/images/places/dist-sherpur.webp?photoContext=district",
+    "imageUrl": "/public/images/admin-import/dest-csv-242.webp"
+  },
+  {
+    "table": "destinations",
+    "id": "dest-csv-242",
+    "previousImageUrl": "/public/images/admin-uploads/ab8dd92b-0ee4-4d65-8ced-b0202fcc8ad2.jpg",
+    "imageUrl": "/public/images/admin-import/dest-csv-242.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-dhaka",
+    "previousImageUrl": "/public/images/places/dist-dhaka.webp",
+    "imageUrl": "/public/images/places/dest-39.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-gazipur",
+    "previousImageUrl": "/public/images/places/dist-gazipur.webp",
+    "imageUrl": "/public/images/places/dest-40.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-narayanganj",
+    "previousImageUrl": "/public/images/places/dist-narayanganj.webp",
+    "imageUrl": "/public/images/places/dest-37.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-tangail",
+    "previousImageUrl": "/public/images/places/dist-tangail.webp",
+    "imageUrl": "/public/images/places/dest-42.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-kishoreganj",
+    "previousImageUrl": "/public/images/places/dist-kishoreganj.webp",
+    "imageUrl": "/public/images/places/dest-41.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-manikganj",
+    "previousImageUrl": "/public/images/places/dist-manikganj.webp",
+    "imageUrl": "/public/images/places/dest-43.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-munshiganj",
+    "previousImageUrl": "/public/images/places/dist-munshiganj.webp",
+    "imageUrl": "/public/images/places/dest-csv-21.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-narsingdi",
+    "previousImageUrl": "/public/images/places/dist-narsingdi.webp",
+    "imageUrl": "/public/images/admin-import/dest-csv-17.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-faridpur",
+    "previousImageUrl": "/public/images/places/dist-faridpur.webp",
+    "imageUrl": "/public/images/places/dest-csv-26.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-madaripur",
+    "previousImageUrl": "/public/images/places/dist-madaripur.webp",
+    "imageUrl": "/public/images/places/dest-csv-31.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-rajbari",
+    "previousImageUrl": "/public/images/places/dist-rajbari.webp",
+    "imageUrl": "/public/images/admin-import/dest-csv-34.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-shariatpur",
+    "previousImageUrl": "/public/images/places/dist-shariatpur.webp",
+    "imageUrl": "/public/images/admin-import/dest-csv-35.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-chattogram",
+    "previousImageUrl": "/public/images/places/dist-chattogram.webp",
+    "imageUrl": "/public/images/places/dest-csv-51.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-cox-s-bazar",
+    "previousImageUrl": "/public/images/places/dist-cox-s-bazar.webp",
+    "imageUrl": "/public/images/places/dest-1.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-rangamati",
+    "previousImageUrl": "/public/images/places/dist-rangamati.webp",
+    "imageUrl": "/public/images/places/dest-2.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-bandarban",
+    "previousImageUrl": "/public/images/places/dist-bandarban.webp",
+    "imageUrl": "/public/images/places/dest-23-chosen.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-khagrachhari",
+    "previousImageUrl": "/public/images/places/dist-khagrachhari.webp",
+    "imageUrl": "/public/images/places/dest-29.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-cumilla",
+    "previousImageUrl": "/public/images/places/dist-cumilla.webp",
+    "imageUrl": "/public/images/places/dest-csv-81.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-feni",
+    "previousImageUrl": "/public/images/places/dist-feni.webp",
+    "imageUrl": "/public/images/places/dest-csv-85.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-noakhali",
+    "previousImageUrl": "/public/images/places/dist-noakhali.webp",
+    "imageUrl": "/public/images/places/dest-14.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-lakshmipur",
+    "previousImageUrl": "/public/images/places/dist-lakshmipur.webp",
+    "imageUrl": "/public/images/places/dest-csv-93.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-chandpur",
+    "previousImageUrl": "/public/images/places/dist-chandpur.webp",
+    "imageUrl": "/public/images/places/dest-csv-96.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-brahmanbaria",
+    "previousImageUrl": "/public/images/places/dist-brahmanbaria.webp",
+    "imageUrl": "/public/images/places/dest-csv-100-verified.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-sylhet",
+    "previousImageUrl": "/public/images/places/dist-sylhet.webp",
+    "imageUrl": "/public/images/places/dest-4.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-moulvibazar",
+    "previousImageUrl": "/public/images/places/dist-moulvibazar.webp",
+    "imageUrl": "/public/images/places/dest-7.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-sunamganj",
+    "previousImageUrl": "/public/images/places/dist-sunamganj.webp",
+    "imageUrl": "/public/images/places/dest-6.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-habiganj",
+    "previousImageUrl": "/public/images/places/dist-habiganj.webp",
+    "imageUrl": "/public/images/places/dest-csv-192.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-barishal",
+    "previousImageUrl": "/public/images/places/dist-barishal.webp",
+    "imageUrl": "/public/images/places/dest-csv-158.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-patuakhali",
+    "previousImageUrl": "/public/images/places/dist-patuakhali.webp",
+    "imageUrl": "/public/images/places/dest-12.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-bhola",
+    "previousImageUrl": "/public/images/places/dist-bhola.webp",
+    "imageUrl": "/public/images/places/dest-52.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-pirojpur",
+    "previousImageUrl": "/public/images/places/dist-pirojpur.webp",
+    "imageUrl": "/public/images/admin-import/dest-csv-169.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-jhalokati",
+    "previousImageUrl": "/public/images/places/dist-jhalokati.webp",
+    "imageUrl": "/public/images/places/dest-15.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-barguna",
+    "previousImageUrl": "/public/images/places/dist-barguna.webp",
+    "imageUrl": "/public/images/places/dest-csv-174-verified.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-khulna",
+    "previousImageUrl": "/public/images/places/dest-csv-129.webp",
+    "imageUrl": "/public/images/places/dest-3.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-bagerhat",
+    "previousImageUrl": "/public/images/places/dist-bagerhat.webp",
+    "imageUrl": "/public/images/places/dest-10.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-satkhira",
+    "previousImageUrl": "/public/images/places/dist-satkhira.webp",
+    "imageUrl": "/public/images/places/dest-csv-137.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-jashore",
+    "previousImageUrl": "/public/images/places/dist-jashore.webp",
+    "imageUrl": "/public/images/places/dest-csv-139-chosen.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-kushtia",
+    "previousImageUrl": "/public/images/places/dist-kushtia.webp",
+    "imageUrl": "/public/images/places/dest-51.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-jhenaidah",
+    "previousImageUrl": "/public/images/places/dist-jhenaidah.webp",
+    "imageUrl": "/public/images/places/dest-csv-143.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-chuadanga",
+    "previousImageUrl": "/public/images/places/dist-chuadanga.webp",
+    "imageUrl": "/public/images/places/dest-csv-153-verified.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-rajshahi",
+    "previousImageUrl": "/public/images/places/dist-rajshahi.webp",
+    "imageUrl": "/public/images/places/dest-48.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-bogura",
+    "previousImageUrl": "/public/images/places/dist-bogura.webp",
+    "imageUrl": "/public/images/places/dest-44.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-naogaon",
+    "previousImageUrl": "/public/images/places/dist-naogaon.webp",
+    "imageUrl": "/public/images/places/dest-11.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-natore",
+    "previousImageUrl": "/public/images/places/dist-natore.webp",
+    "imageUrl": "/public/images/places/dest-49.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-chapainawabganj",
+    "previousImageUrl": "/public/images/places/dist-chapainawabganj.webp",
+    "imageUrl": "/public/images/places/dest-csv-116.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-pabna",
+    "previousImageUrl": "/public/images/places/dist-pabna.webp",
+    "imageUrl": "/public/images/places/dest-csv-120.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-sirajganj",
+    "previousImageUrl": "/public/images/places/dist-sirajganj.webp",
+    "imageUrl": "/public/images/places/dest-csv-123.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-joypurhat",
+    "previousImageUrl": "/public/images/places/dist-joypurhat.webp",
+    "imageUrl": "/public/images/places/dest-csv-127.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-rangpur",
+    "previousImageUrl": "/public/images/places/dist-rangpur.webp",
+    "imageUrl": "/public/images/places/dest-46.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-panchagarh",
+    "previousImageUrl": "/public/images/places/dist-panchagarh.webp",
+    "imageUrl": "/public/images/places/dest-47.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-nilphamari",
+    "previousImageUrl": "/public/images/places/dist-nilphamari.webp",
+    "imageUrl": "/public/images/places/dest-csv-218.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-kurigram",
+    "previousImageUrl": "/public/images/places/dist-kurigram.webp",
+    "imageUrl": "/public/images/places/dest-csv-223-verified.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-gaibandha",
+    "previousImageUrl": "/public/images/places/dist-gaibandha.webp",
+    "imageUrl": "/public/images/places/dest-csv-226.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-mymensingh",
+    "previousImageUrl": "/public/images/places/dist-mymensingh.webp",
+    "imageUrl": "/public/images/places/dest-53.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-netrokona",
+    "previousImageUrl": "/public/images/places/dist-netrokona.webp",
+    "imageUrl": "/public/images/places/dest-13-ceramic.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-sherpur",
+    "previousImageUrl": "/public/images/places/dist-sherpur.webp",
+    "imageUrl": "/public/images/places/dest-csv-240.webp"
+  },
+  {
+    "table": "districts",
+    "id": "dist-jamalpur",
+    "previousImageUrl": "/public/images/places/dist-jamalpur.webp",
+    "imageUrl": "/public/images/admin-import/dest-csv-237.webp"
   }
 ]

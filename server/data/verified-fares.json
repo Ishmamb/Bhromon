@@ -1,0 +1,4 @@
+{
+  "description": "Manually checked, directional official rail fares. No fare has been independently verified for this release. See docs/trip-planner-update.md before adding entries.",
+  "fares": []
+}
