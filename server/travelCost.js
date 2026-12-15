@@ -51,20 +51,87 @@ export function resolveDistrict(query, districts) {
     const lower = nfkc(raw.toLowerCase());
     const squash = value => value.toLowerCase().replace(/[^a-z0-9]/g, '');
     const squashed = squash(raw);
-    let match = districts.find(d => d.id.toLowerCase() === lower || d.id.toLowerCase() === `dist-${lower}`);
-    if (!match)
-        match = districts.find(d => d.name.toLowerCase() === lower || nfkc(d.nameBn || '') === lower);
-    // Bengali names are compared on their nukta-stripped form, because
-    // "ঢ" + "ড়" and "ড়" are visually identical but not canonically equal.
-    if (!match && raw !== lower)
-        match = districts.find(d => nfkc(d.nameBn || '') === lower);
-    if (!match && squashed)
-        match = districts.find(d => squash(d.name) === squashed || squash(nfkc(d.nameBn || '')) === squashed);
-    if (!match && squashed)
-        match = districts.find(d => squash(d.id.replace(/^dist-/, '')) === squashed);
-    // Last resort: a district whose name contains the query (or vice versa).
-    if (!match && squashed.length >= 3)
-        match = districts.find(d => squash(d.name).includes(squashed) || (d.nameBn && nfkc(d.nameBn).includes(lower)));
+    const findMatch = candidate => {
+        if (!candidate) return null;
+        const cLower = nfkc(candidate.toLowerCase());
+        const cSquashed = squash(candidate);
+        let found = districts.find(d => d.id.toLowerCase() === cLower || d.id.toLowerCase() === `dist-${cLower}`);
+        if (!found)
+            found = districts.find(d => d.name.toLowerCase() === cLower || nfkc(d.nameBn || '') === cLower);
+        // Bengali names are compared on their nukta-stripped form, because
+        // "ঢ" + "ড়" and "ড়" are visually identical but not canonically equal.
+        if (!found && candidate !== cLower)
+            found = districts.find(d => nfkc(d.nameBn || '') === cLower);
+        if (!found && cSquashed)
+            found = districts.find(d => squash(d.name) === cSquashed || squash(nfkc(d.nameBn || '')) === cSquashed);
+        if (!found && cSquashed)
+            found = districts.find(d => squash(d.id.replace(/^dist-/, '')) === cSquashed);
+        // Last resort: a district whose name contains the query (or vice versa).
+        if (!found && cSquashed.length >= 3)
+            found = districts.find(d => squash(d.name).includes(cSquashed)
+                || (d.nameBn && nfkc(d.nameBn).includes(cLower))
+                // The reverse direction: the query carries extra words around
+                // the district name ("kothay sylhet e").
+                || cSquashed.includes(squash(d.name))
+                || cSquashed.includes(squash(d.id.replace(/^dist-/, ''))));
+        return found && validCoords(found) ? found : null;
+    };
+
+    let match = findMatch(raw);
+    if (!match) {
+        // Banglish attaches a locative particle to the place name
+        // ("Sylhet e", "Cox e Bazar"). The particle is not part of the
+        // district name, so it is trimmed and the match is retried.
+        const withoutParticle = raw.replace(/\s+(?:e|te|er|tai|ay|o|oi|to)$/i, '').trim();
+        if (withoutParticle && withoutParticle !== raw)
+            match = findMatch(withoutParticle);
+    }
+    if (!match) {
+        // The particle can also be written without a space ("Sylhete") or
+        // sit inside the name ("Cox e Bazar"). Both are retried by
+        // removing the particle and rejoining the remaining words.
+        const rejoined = raw.replace(/\s+(?:e|te|er|tai|ay|oi|to)\s+/gi, ' ').replace(/\s*(?:e|te|er|tai|ay|oi|to)$/i, '').trim();
+        if (rejoined && rejoined !== raw)
+            match = findMatch(rejoined);
+        if (!match) {
+            const squashedNoParticle = raw.replace(/\s+/g, '').replace(/(?:e|te|er|tai|ay|oi|to)$/i, '');
+            if (squashedNoParticle && squashedNoParticle !== raw)
+                match = findMatch(squashedNoParticle);
+        }
+    }
+    if (!match) {
+        // Common alternate spellings used in everyday Banglish and English.
+        // These are explicit pairs rather than fuzzy edits, so a wrong
+        // district is never matched by accident.
+        const variants = [
+            ['cox sbazar', 'coxsbazar'],
+            ['coxbazar', 'coxsbazar'],
+            ['comilla', 'cumilla'],
+            ['bogra', 'bogura'],
+            ['jossore', 'jashore'],
+            ['barisal', 'barishal'],
+            ['chattogong', 'chattogram'],
+        ];
+        // Each variant is tried against the raw query and against the forms
+        // left after the locative particle is removed, because the particle
+        // is usually written after the place name ("Bogra e").
+        const candidates = [raw];
+        const trimmed = raw.replace(/\s+(?:e|te|er|tai|ay|oi|to)$/i, '').trim();
+        if (trimmed && trimmed !== raw) candidates.push(trimmed);
+        // A particle can also sit inside the name ("Cox e Bazar").
+        const rejoined = raw.replace(/\s+(?:e|te|er|tai|ay|oi|to)\s+/gi, ' ').trim();
+        if (rejoined && rejoined !== raw) candidates.push(rejoined);
+        for (const candidate of candidates) {
+            const cSquashed = squash(candidate);
+            for (const [from, to] of variants) {
+                if (cSquashed === from) {
+                    match = districts.find(d => squash(d.id.replace(/^dist-/, '')) === to);
+                    if (match) break;
+                }
+            }
+            if (match) break;
+        }
+    }
     return match && validCoords(match) ? match : null;
 }
 

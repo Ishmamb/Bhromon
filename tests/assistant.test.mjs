@@ -102,8 +102,25 @@ test('the catalogue scan finds a route even without a trailing verb', () => {
 });
 
 test('place intent extracts the district name', () => {
-    assert.equal(findPlaceIntent('Sylhet e kothay ghura jay?').toLowerCase(), 'sylhet e');
+    // The Banglish locative particle is trimmed, so the extracted name
+    // matches a real district instead of "sylhet e".
+    assert.equal(findPlaceIntent('Sylhet e kothay ghura jay?').toLowerCase(), 'sylhet');
     assert.ok(findPlaceIntent('where can I visit in Sylhet').toLowerCase().includes('sylhet'));
+});
+
+test('district resolution tolerates the Banglish locative particle', () => {
+    // "Sylhet e" is the most common way to ask about a district, so the
+    // trailing particle must not stop the name from resolving.
+    assert.equal(resolveDistrict('Sylhet e', districts)?.id, 'dist-sylhet');
+    assert.equal(resolveDistrict('Sylhete', districts)?.id, 'dist-sylhet');
+    assert.equal(resolveDistrict('sylhet e', districts)?.id, 'dist-sylhet');
+    assert.equal(resolveDistrict('kothay sylhet e', districts)?.id, 'dist-sylhet');
+    assert.equal(resolveDistrict('Cox e Bazar', districts)?.id, 'dist-coxsbazar');
+});
+
+test('district resolution accepts common alternate spellings', () => {
+    assert.equal(resolveDistrict('Coxsbazar', districts)?.id, 'dist-coxsbazar');
+    assert.equal(resolveDistrict('Cox sbazar', districts)?.id, 'dist-coxsbazar');
 });
 
 test('the cost engine produces a consistent per-person and group total', () => {

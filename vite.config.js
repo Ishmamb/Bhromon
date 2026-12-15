@@ -16,6 +16,18 @@ export default defineConfig(() => {
             hmr: process.env.DISABLE_HMR !== 'true',
             // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
             watch: process.env.DISABLE_HMR === 'true' ? null : {},
+            // When Vite runs standalone ("npx vite"), the API lives on the
+            // Express server instead of the same origin. Without this proxy
+            // /api/* falls through to the SPA fallback, the browser receives
+            // HTML where it expected JSON, and the request fails to parse.
+            // The Express dev server ("npm run dev") uses Vite in middleware
+            // mode, where the API is already same-origin and this is unused.
+            proxy: {
+                '/api': {
+                    target: `http://localhost:${process.env.PORT || 3000}`,
+                    changeOrigin: true,
+                },
+            },
         },
     };
 });

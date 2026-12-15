@@ -431,7 +431,11 @@ export function findPlaceIntent(message) {
     ];
     for (const pattern of patterns) {
         const match = text.match(pattern);
-        if (match && match[1]) return match[1].trim();
+        if (match && match[1]) {
+            // Banglish attaches a locative particle to the place name
+            // ("Sylhet e"), which is not part of the district name.
+            return match[1].trim().replace(/\s+(?:e|te|er|tai|ay|oi|to)$/i, '').trim();
+        }
     }
     return text;
 }
