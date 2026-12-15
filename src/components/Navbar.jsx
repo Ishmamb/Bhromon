@@ -205,13 +205,13 @@ export const Navbar = ({ currentPage, onNavigate, lang, onToggleLang, user, over
 
             {/* Admin bar */}
             {user?.role === 'ADMIN' && (
-                <div className="no-print border-b border-emerald-100 bg-emerald-50">
+                <div className="no-print fixed inset-x-0 top-[68px] z-40 border-b border-emerald-100 bg-emerald-50 lg:top-[76px]">
                     <div className="editorial-shell flex items-center justify-between gap-3 py-2 text-xs text-[#006A4E]">
                         <button
                             type="button"
                             onClick={() => onNavigate('admin')}
                             aria-current={currentPage === 'admin' ? 'page' : undefined}
-                            className="flex items-center gap-2 rounded-lg bg-[#006A4E] px-3 py-2 font-semibold whitespace-nowrap cursor-pointer"
+                            className="flex items-center gap-2 rounded-lg bg-[#006A4E] px-3 py-2 font-semibold whitespace-nowrap cursor-pointer text-white transition-colors hover:bg-[#00493a]"
                         >
                             <Shield className="h-4 w-4" />
                             <span>{lang === 'bn' ? 'অ্যাডমিন ড্যাশবোর্ড' : 'Admin Dashboard'}</span>

@@ -148,6 +148,11 @@ export default function App() {
     return (<div className="min-h-screen flex flex-col bg-[#FAFBF9] text-[#111827]">
       <Navbar currentPage={page} onNavigate={handleNavigate} lang={lang} onToggleLang={handleToggleLang} user={user} overlay/>
 
+      {/* The admin bar is fixed directly beneath the header, so it no longer
+          takes up flow space. Reserve that height here so page content is
+          never hidden underneath it. */}
+      {user?.role === 'ADMIN' && <div aria-hidden="true" className="no-print h-[49px] lg:h-[49px]" />}
+
       <main className="flex-1">
         {page !== 'home' && canGoBack && (
           <div className="page-shell pt-5 -mb-3 no-print">
