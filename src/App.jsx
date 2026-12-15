@@ -4,6 +4,7 @@ import { translations } from './i18n/translations.js';
 import { createBrowserNavigation } from './utils/navigationHistory.js';
 import { Navbar } from './components/Navbar.jsx';
 import { SiteFooter } from './components/SiteFooter.jsx';
+import { GhurAiAssistant } from './components/landing/GhurAiAssistant.jsx';
 import { HomePage } from './pages/HomePage.jsx';
 import { ExplorePage } from './pages/ExplorePage.jsx';
 import { DistrictDetailPage } from './pages/DistrictDetailPage.jsx';
@@ -178,6 +179,9 @@ export default function App() {
       </main>
 
       <SiteFooter lang={lang} onNavigate={handleNavigate}/>
+
+      {/* GhurAi travel assistant — available on every page. */}
+      <GhurAiAssistant lang={lang} t={translations[lang]}/>
 
       {/* Toast Notification */}
       {toast && (<div role="status" className="fixed bottom-20 lg:bottom-6 right-6 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold">

@@ -8,7 +8,6 @@ import { ExperiencesSection } from '../components/landing/ExperiencesSection.jsx
 import { FoodSection } from '../components/landing/FoodSection.jsx';
 import { JourneysSection } from '../components/landing/JourneysSection.jsx';
 import { GallerySection } from '../components/landing/GallerySection.jsx';
-import { GhurAiAssistant } from '../components/landing/GhurAiAssistant.jsx';
 
 /**
  * The Bhromon landing page.
@@ -57,8 +56,6 @@ export const HomePage = ({ lang, destinations, districts, foods, onNavigate, onQ
             <JourneysSection lang={lang} t={t} onNavigate={onNavigate} />
 
             <GallerySection lang={lang} t={t} />
-
-            <GhurAiAssistant lang={lang} t={t} />
         </div>
     );
 };

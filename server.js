@@ -8,11 +8,13 @@ import { AdminValidationError } from './server/adminValidation.js';
 import { initDb } from './server/db.js';
 import { createAuthMiddleware, createAuthRateLimit, securityHeaders, configureProxy, requireAuth, requireAdmin } from './server/security.js';
 import { RequestValidationError } from './server/validation.js';
+import { GeminiError } from './server/gemini.js';
 import { registerAuthRoutes } from './server/routes/auth.js';
 import { registerCatalogueRoutes } from './server/routes/catalogue.js';
 import { registerJourneyRoutes } from './server/routes/journey.js';
 import { registerAdminRoutes } from './server/routes/admin.js';
 import { registerExportRoutes } from './server/routes/exports.js';
+import { registerAssistantRoutes } from './server/routes/assistant.js';
 
 const JWT_SECRET = process.env.JWT_SECRET || randomBytes(32).toString('hex');
 const production = process.argv.includes('--production') || process.env.NODE_ENV === 'production';
@@ -65,6 +67,7 @@ async function startServer() {
     registerJourneyRoutes(app, { requireAuth, writeHandler });
     registerAdminRoutes(app, { requireAdmin, writeHandler, uploadDir });
     registerExportRoutes(app);
+    registerAssistantRoutes(app, { writeHandler });
 
     // Machine-readable OpenAPI documentation, without external dependencies.
     const openapi = JSON.parse(await readFile(new URL('./docs/openapi.json', import.meta.url), 'utf8'));
@@ -90,6 +93,10 @@ async function startServer() {
     app.use((err, _req, res, _next) => {
         if (res.headersSent) return _next(err);
         if (err instanceof AdminValidationError || err instanceof RequestValidationError) return res.status(400).json({ error: err.message });
+        if (err instanceof GeminiError) {
+            console.error('Assistant failure:', err.code);
+            return res.status(err.status).json({ error: err.message, code: err.code });
+        }
         if (err.type === 'entity.parse.failed') return res.status(400).json({ error: 'Malformed JSON request.' });
         if (err.status === 413) return res.status(413).json({ error: 'File or request is too large (image limit: 5 MB).' });
         console.error('Request failed:', err.name, err.code || '');

@@ -131,6 +131,17 @@ export const translations = {
         ghuraiNotify: 'Notify me when it opens',
         ghuraiNotified: 'We will let you know.',
         ghuraiClose: 'Close the assistant panel',
+        ghuraiRestore: 'Bring back the GhurAi travel assistant',
+        // --- GhurAi assistant (live) -------------------------------------
+        ghuraiGreeting: "Hi! I'm GhurAi, Bhromon's travel assistant. Ask me about destinations, routes, transport options or travel budgets anywhere in Bangladesh.",
+        ghuraiSuggestions: 'Try one of these',
+        ghuraiPlaceholder: 'Ask about a destination or route…',
+        ghuraiSend: 'Send message',
+        ghuraiThinking: 'Thinking…',
+        ghuraiClear: 'Start a new conversation',
+        ghuraiCalculated: 'Calculated estimate',
+        ghuraiError: 'The assistant is unavailable right now. Please try again.',
+        ghuraiDisclaimer: 'AI-generated estimates. Fares and schedules change — confirm before travelling.',
 
         // --- Footer ------------------------------------------------------
         footerAbout: 'ভ্রমণ is an independent discovery platform for Bangladesh — built by people who grew up among these rivers, hills and tea gardens, for travellers who want more than a checklist.',
@@ -292,6 +303,17 @@ export const translations = {
         ghuraiNotify: 'চালু হলে জানান',
         ghuraiNotified: 'আমরা আপনাকে জানাব।',
         ghuraiClose: 'সহকারী প্যানেল বন্ধ করুন',
+        ghuraiRestore: 'ঘুরAI ভ্রমণ সহকারী আবার দেখান',
+        // --- GhurAi assistant (live) -------------------------------------
+        ghuraiGreeting: 'হ্যালো! আমি ঘুরAI — ভ্রমণের সহকারী। বাংলাদেশের যেকোনো গন্তব্য, পথ, যাতায়াতের উপায় বা ভ্রমণ বাজেট নিয়ে জিজ্ঞাসা করুন।',
+        ghuraiSuggestions: 'একটি চেষ্টা করুন',
+        ghuraiPlaceholder: 'গন্তব্য বা পথ নিয়ে জিজ্ঞাসা করুন…',
+        ghuraiSend: 'বার্তা পাঠান',
+        ghuraiThinking: 'ভাবছি…',
+        ghuraiClear: 'নতুন কথোপকথন শুরু করুন',
+        ghuraiCalculated: 'গণনা করা আনুমানিক হিসাব',
+        ghuraiError: 'সহকারী এখনো উপলব্ধ নয়। অনুগ্রহ করে আবার চেষ্টা করুন।',
+        ghuraiDisclaimer: 'AI-ভিত্তিক আনুমানিক হিসাব। ভাড়া ও সময়সূচি পরিবর্তন হয় — যাত্রার আগে যাচাই করে নিন।',
 
         // --- Footer ------------------------------------------------------
         footerAbout: 'ভ্রমণ বাংলাদেশের জন্য একটি স্বাধীন গন্তব্য আবিষ্কার প্ল্যাটফর্ম — এই নদী, পাহাড় ও চা বাগানের মাঝে যারা বড় হয়েছেন, তাদের তৈরি, তাদের জন্য যারা চেকলিস্টের চেয়ে বেশি খুঁজতে চান।',
