@@ -62,7 +62,7 @@ export const LeafletMap = ({ center = [23.685, 90.3563], zoom = 7, markers = [],
                 fillOpacity: 0.9,
             });
             const popupContent = `
-        <div style="min-width:140px;font-family:'Plus Jakarta Sans',sans-serif;">
+        <div style="min-width:140px;font-family:'Inter','DM Sans','Hind Siliguri',sans-serif;">
           <strong style="font-size:13px;color:#111827;">${m.title}</strong>
           ${m.subtitle ? `<div style="font-size:11px;color:#4B5563;margin-top:2px;">${m.subtitle}</div>` : ''}
         </div>

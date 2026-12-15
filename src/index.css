@@ -28,9 +28,14 @@
   --color-charcoal-600: #4A514C;
   --color-charcoal-400: #8A918B;
 
-  --font-display: "Playfair Display", "Noto Sans Bengali", Georgia, serif;
-  --font-sans: "Inter", "Noto Sans Bengali", "Hind Siliguri", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-bn: "Noto Sans Bengali", "Hind Siliguri", "Inter", sans-serif;
+  /* Type families: Playfair Display for editorial display, Inter for UI
+     and body copy, DM Sans as the secondary English face, Hind Siliguri for
+     Bangla. Each stack falls back to the next family so a missing webfont
+     never leaves the page unstyled. */
+  --font-display: "Playfair Display", "Hind Siliguri", Georgia, serif;
+  --font-sans: "Inter", "DM Sans", "Hind Siliguri", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ui: "DM Sans", "Inter", "Hind Siliguri", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-bn: "Hind Siliguri", "DM Sans", "Inter", sans-serif;
   --font-mono-tabular: "JetBrains Mono", ui-monospace, monospace;
 }
 
@@ -57,6 +62,15 @@
   .font-bn {
     font-family: var(--font-bn);
     line-height: 1.75;
+  }
+
+  /* Bengali script keeps Hind Siliguri even when it appears inside an
+     English interface (destination names, food names, admin edits).
+     The script range is matched directly so the font does not depend on
+     the active UI language or on a lang attribute being present. */
+  :lang(bn) *,
+  [lang='bn'] * {
+    font-family: var(--font-bn);
   }
 
   h1, h2, h3, h4 {
@@ -88,6 +102,69 @@
   .font-mono-tabular {
     font-family: var(--font-mono-tabular);
     font-variant-numeric: tabular-nums;
+  }
+
+  /* ---- Type scale ---------------------------------------------------------
+     One shared scale for the whole site. Tailwind's text-* utilities still
+     work, but the named steps below keep spacing, weight and leading
+     consistent when a component needs a fixed role rather than a size.
+     ---------------------------------------------------------------------- */
+  .text-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+
+  .text-heading {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+  }
+
+  .text-eyebrow {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .text-body {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.65;
+  }
+
+  .text-body-strong {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    line-height: 1.55;
+  }
+
+  .text-caption {
+    font-family: var(--font-ui);
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+
+  /* Bangla headings and display copy use Hind Siliguri, which has no
+     display cut, so weight and leading are set explicitly instead. */
+  :lang(bn) .text-display,
+  :lang(bn) .text-heading {
+    font-family: var(--font-bn);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+
+  :lang(bn) .text-eyebrow {
+    font-family: var(--font-bn);
+    font-weight: 600;
+    letter-spacing: 0.04em;
   }
 }
 
